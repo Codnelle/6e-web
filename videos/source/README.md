@@ -1,4 +1,24 @@
-# Hero film: "Someone's always watching"
+# Hero film: Vista-style location film (current)
+
+Modelled on the vistaenergy.com hero (15 s loop, ~2.5 s shots, wide aerials, one anonymous hard-hat hero, golden/blue hour).
+Cut: `./edit-vista.sh DIR 2.8 0.5 c1.mp4 c2.mp4 c6.mp4 c7.mp4 c3.mp4 c4.mp4 c5.mp4` (16.1 s loop).
+Keyframes: GPT Image 2.6. Motion: Cinematic Studio 3.0, 1080p, keyframe as start image.
+
+| Order | Clip | Shot | Keyframe job | Video job |
+|---|---|------|--------------|-----------|
+| 1 | c1 | Dawn, misty Western Ghats, tower on ridge | 3e558f2a-5a7d-41ee-8764-859a536184c3 | bb88c44b-8034-425a-a6af-78ff57953926 |
+| 2 | c2 | Sunrise, tower in paddy fields | cff42b5b-866f-4e76-bd73-af4f0d12d871 | 828d0da6-8f6e-47dd-ac8f-537421ff61d5 |
+| 3 | c6 | Hard-hat technician silhouette facing the tower | e0a6fb1b-6b23-4a49-8c10-6f9058623e72 | d917eb22-0b35-4e45-af6d-b39a92d68272 |
+| 4 | c7 | Aerial: crew + pickup working at tower site | 3265e6d2-1b3f-4f09-898f-9a047d983ea1 | debf362d-a6d9-458a-939f-89ad5fa4dc15 |
+| 5 | c3 | Sunrise glide over city rooftops (HVAC, solar) | a71e4455-e603-483e-984b-c0cd9e48774e | 54b4eea1-a020-4cd3-8fb5-0513755a2c9d |
+| 6 | c4 | Dusk street with bank branch / ATM | 03557f31-10b3-4535-8f22-50571cb46aa9 | 9e0090c9-ceaa-4d9e-ab40-30da9bc24584 |
+| 7 | c5 | Blue hour, data centre campus | f033bf86-ed6d-41b8-9c78-58bd7a25996a | 8ba1bda6-5431-40e8-b3e7-fca49ff73b38 |
+
+---
+
+## Earlier cut (documentary night-shift film, replaced)
+
+### "Someone's always watching"
 
 One night in 6E's world, shot like a documentary (35mm look, handheld, practical light). Cut: `./edit.sh . 6 4.4 0.8` (21.6 s loop).
 
