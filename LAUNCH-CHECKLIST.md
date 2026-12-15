@@ -66,5 +66,5 @@ To drop a video in, add `data-src="videos/name.mp4"` (and optional `data-poster`
 - [ ] Add a privacy policy link in the popup and forms
 
 ## Hero video
-- [x] `videos/hero.mp4` replaced with AI-generated cinematic footage (Higgsfield): city at blue hour, data centre, telecom tower, solar farm, command centre. 18 s seamless loop, 7.4 MB. Details in `videos/source/README.md`.
+- [x] `videos/hero.mp4` replaced with AI-generated cinematic footage (Higgsfield): telecom tower at golden hour, solar farm at sunset, data centre at dusk, city at blue hour. 22 s seamless loop, 6.5 MB. Details in `videos/source/README.md`.
 - [ ] Optional: swap in real footage of 6th Energy sites later (same file name, no code change).

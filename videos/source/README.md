@@ -1,19 +1,14 @@
 # Hero video source
 
-`videos/hero.mp4` is 5 shots generated with Higgsfield (Cinema Studio Video 3.0, 1080p, 5 s each, no audio), using the prompts in `../HIGGSFIELD-PROMPTS.md`, then cut together by `edit.sh`:
+`videos/hero.mp4` is 4 shots generated with Higgsfield (Cinema Studio Video 3.0, 1080p, 7 s each, no audio), in the style of a calm corporate energy-company hero (wide, warm, slow aerial footage), then cut together by `edit.sh`:
 
-1. City skyline at blue hour (job 085d1d37-fee0-4b74-99ca-b33ec0a4a1e9)
-2. Data centre campus with rooftop cooling (job d9c4d819-f22c-425e-8044-53d1e194c0f0)
-3. Telecom tower at sunset (job 19049a47-6d90-4ff0-a3f8-a1cb4c222e3f)
-4. Solar farm at golden hour (job 7f6a51b7-a9d8-4acc-801e-455f73186f57)
-5. 24x7 command centre (job ab0790bd-af4d-4717-9fc1-5ba9bb9fccab)
+1. Telecom tower in open fields at golden hour (job cf44681f-f663-4ed4-a774-8f79169aa260)
+2. Solar farm at sunset (job 211909f4-a159-4662-b88c-39ac32178adc)
+3. Data centre campus at dusk, lights coming on (job 0998b9d2-4926-4d39-ae92-bc8c42d3b9b0)
+4. City skyline at blue hour (job e27e4aa9-df51-4478-8bfb-64cb08225897)
 
-The clips are in the Higgsfield workspace's generation history. The final video is an 18 s seamless loop at 1920x1080, 25 fps, 7.4 MB, with 0.8 s crossfades, a light cool grade, no audio, and the end fading back into the start. `videos/hero-poster.jpg` is the still shown before the video loads.
+The prompts are in each job's details in the Higgsfield workspace history. The final video is a 22 s seamless loop at 1920x1080, 25 fps, 6.5 MB: 6.5 s of each shot, 1 s crossfades, a slightly darker natural grade so the headline reads, no audio, and the end fading back into the start. `videos/hero-poster.jpg` is the still shown before the video loads.
 
-To re-cut: download the 5 clips as `s1.mp4` … `s5.mp4` into a folder, run `./edit.sh FOLDER`, then compress:
+An earlier 5-shot version (city, data centre, telecom tower, solar farm, command centre) is also in the Higgsfield history.
 
-```bash
-ffmpeg -i FOLDER/hero.mp4 -c:v libx264 -preset slow -crf 25 -maxrate 3.4M -bufsize 6.8M -pix_fmt yuv420p -movflags +faststart -an hero.mp4
-```
-
-To change a shot, regenerate it in Higgsfield with its prompt, replace that clip and re-run.
+To re-cut: download the 4 clips as `s1.mp4` … `s4.mp4` into a folder and run `./edit.sh FOLDER 4 6.5 1.0`.
