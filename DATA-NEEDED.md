@@ -4,6 +4,31 @@ Everything on the site that is still a draft, a placeholder or a guess. For each
 
 Mark each item **Confirmed** (with the final value), **Change to …** or **Remove**. Figures that can't be confirmed come off the site.
 
+## What the call with Dan answered (15 Dec 2026)
+
+From the presales walkthrough with Dan. Only what matters for the website. Revenue, deal stages, funding and internal issues from the call are left out on purpose.
+
+**Changes the website needs**
+
+- **Verticals: Dan says there are five.** Banking, data centres, multi-site retail, telecom tower sites and enterprise buildings. The site lists 8 industries (including healthcare, energy & utilities, industrial and transport) and has no telecom tower solution. ATMs belong under banking, and racks under data centres.
+- **Protocols.** Dan named Modbus (RS-485 and TCP/IP), SNMP and BACnet/IP. The site claims "140+ protocols" and also names OPC UA and MQTT, so those still need confirming (2.1).
+- **"Any OEM" needs a qualifier.** Integration needs the OEM's protocol documentation; 6th Energy won't reverse-engineer protocols. Suggested wording: "any device from any OEM with a documented protocol".
+- **Platform structure.** Three core platforms: BMS, DCIM and Energy Management. Modules: ticketing, asset management, workflow automation, workforce management and battery health monitoring (BHMS). They all link up and can sit inside the core platforms. The site's application list (2.11) lacks ticketing, asset management, workflow and workforce management.
+- **Two ways customers buy.** (1) Customers with hardware only get the full 6th Energy platform. (2) Customers that already have platforms, even from large players like Eaton or Schneider, add the modules they're missing. Examples: BHMS, which those players don't offer, or the **Next Generation Command and Control Centre (NGCC)**, a "dashboard of dashboards" that pulls 15–20 vendors' systems into one view. The site doesn't say this. It's a strong message: "Already have a BMS? Add what's missing."
+- **Who builds what.** Hardware is designed and built in-house (R&D, production). ScaleData and the AI layer are developed by Pearl (Chennai), the group's platform company, and sold under the 6th Energy brand. The site says "Our own hardware, data platform and applications. Nothing stitched together." Rajan should confirm that wording is OK.
+- **AI (Tryxi).** It's Pearl's AI layer and still "in the pipeline", so "in development" on the site is right. The spelling is still unconfirmed (2.9).
+- **How a project runs** (new content for the discovery-call page or a "How we work" section): discovery call → site survey → solution design with expected ROI → technical presentation → proof of concept (POC) with agreed success criteria → installation and commissioning sign-off → handover to product delivery → 24x7 monitoring by the remote monitoring centre (RMC/NOC), or a dedicated project manager for large accounts. "Start with a POC" could be a call to action.
+- **Banking detail for the banking solution.** A branch typically has about 16 cameras, plus about 4 in the gold loan section, which RBI norms require to have its own cameras, recorder and devices. Telecom tower sites have 1–4 cameras. Same hardware across verticals; the scale and the platform setup differ.
+- **Logos.** Ask Sales which recurring banking customers would agree to show their logo (4.1). Don't name customers that are still at POC stage.
+
+**Lessons from the old website**
+
+- The old site's white-paper pages had open comment sections that filled with spam, once including explicit content. The new site has no comment sections. Its forms should get spam protection (a hidden "honeypot" field, or HubSpot's CAPTCHA).
+- The newsletter was paused after a bug in the in-house system sent about 10,000 emails. Any newsletter sign-up on the new site should go through HubSpot, not the in-house system.
+- Leads come almost only through Rajan's personal network today. Getting inbound leads from the website is the goal, which is why the HubSpot setup (8.1) matters.
+
+**Still open after the call:** 2.6 (which business systems we integrate with), 2.7 (what we can control remotely), and all the numbers in sections 1 and 3.
+
 ## 1. Company numbers (homepage "UNiLENZ in numbers" and elsewhere)
 
 Source today: 6E introduction deck v23.0. Owner: Ops / Strategy.
@@ -25,17 +50,17 @@ Owner: Product (Dan for integration and remote-control claims).
 
 | # | Claim on the site | Where | Question | Owner | Status |
 |---|---|---|---|---|---|
-| 2.1 | 140+ protocols (BACnet, Modbus, OPC UA, SNMP, MQTT…) | How it works, Portfolio, chat | Confirm the count and the named protocols | Product | |
+| 2.1 | 140+ protocols (BACnet, Modbus, OPC UA, SNMP, MQTT…) | How it works, Portfolio, chat | Confirm the count and the named protocols | Product | Dan named Modbus RS-485/TCP, SNMP, BACnet/IP. 140+, OPC UA and MQTT unconfirmed |
 | 2.2 | 50B+ data points a month | Portfolio (ScaleData) | Confirm | Product | |
 | 2.3 | 20+ sensor types, 8 camera types incl. thermal, 7 gateway variants | Portfolio (Devices) | Confirm the counts | Product | |
 | 2.4 | SCALE X connects over Wi-Fi, cellular, LoRa, Ethernet; decides locally if the connection drops | Portfolio, How it works | Confirm | Product | |
 | 2.5 | ScaleData runs on private cloud, public cloud or on-premises; "you own your data"; role-based access, audit trails | Portfolio, chat | Confirm. Any certifications (ISO 27001, SOC 2) we can name? | Product, IT security | |
-| 2.6 | Live data joins with business systems (ERP etc.) "in real time" | Hero sub-heading, How it works, CIO row, chat | What exactly do we integrate with today? | Dan | |
-| 2.7 | What we control remotely ("remote control", "resolved remotely", "autonomous HVAC control", "remote load cut-off") | How it works, Solutions, sample feed | Which equipment can we really control remotely? | Dan | |
+| 2.6 | Live data joins with business systems (ERP etc.) "in real time" | Hero sub-heading, How it works, CIO row, chat | What exactly do we integrate with today? | Dan | Call covered OEM devices and third-party platforms, not business systems (ERP). Still open |
+| 2.7 | What we control remotely ("remote control", "resolved remotely", "autonomous HVAC control", "remote load cut-off") | How it works, Solutions, sample feed | Which equipment can we really control remotely? | Dan | Not covered on 15 Dec call |
 | 2.8 | Acts "before a fault stops business" | Hero, How it works, Command centre | OK to promise this? | Ravi Kumar | |
-| 2.9 | Tryxi (AI engine), "in development" | Menu, How it works, Portfolio, chat | Spelled "Tryxi" or "Tricksy"? OK to show while it's in development? | Product | |
-| 2.10 | Vendor neutral, works with any OEM, brownfield and greenfield, no rip-and-replace | How it works, chat | Confirm | Product | |
-| 2.11 | List of applications: BMS, EMS, DCIM, HVAC & cooling AI, battery health, power quality, fire & life safety, access control, CCTV analytics, solar & BESS, EV charging, ESG | Portfolio | Correct and complete? | Product | |
+| 2.9 | Tryxi (AI engine), "in development" | Menu, How it works, Portfolio, chat | Spelled "Tryxi" or "Tricksy"? OK to show while it's in development? | Product | Pearl's AI layer, in the pipeline (Dan). Spelling still open |
+| 2.10 | Vendor neutral, works with any OEM, brownfield and greenfield, no rip-and-replace | How it works, chat | Confirm | Product | Yes, but only with the OEM's protocol documentation. Reword |
+| 2.11 | List of applications: BMS, EMS, DCIM, HVAC & cooling AI, battery health, power quality, fire & life safety, access control, CCTV analytics, solar & BESS, EV charging, ESG | Portfolio | Correct and complete? | Product | Add ticketing, asset management, workflow automation, workforce management, NGCC. Core = BMS, DCIM, EMS |
 
 ## 3. Results and impact figures
 
@@ -63,8 +88,8 @@ Owner: Sales / Marketing.
 | 4.1 | Customer logos we have permission to show (5 or more), as SVG or PNG files | Customers ("Trusted by teams that run at scale") | 5 empty placeholder boxes | |
 | 4.2 | 3 real testimonials: quote, person's name or title, company type, and one result each | Customers | Demo quotes marked "Demo content" (e.g. "38% fewer site visits", "2x faster response") | |
 | 4.3 | Case studies, written or video (optional) | Customers, Resources | None. The chat says "being added" | |
-| 4.4 | Confirm the industries we serve: Data centres, Commercial buildings, Industrial & manufacturing, Energy & utilities, Infrastructure & transport, Telecom, Healthcare, Retail & banking | "Built for businesses that run on locations" strip, chat | From the deck; needs a check | |
-| 4.5 | Confirm the 8 solutions are the ones to lead with (Data centres; Banks & retail; Smart buildings; Airports; Solar/BESS/DG; Chillers; ESG; Retail energy) | Solutions | From the deck | |
+| 4.4 | Confirm the industries we serve: Data centres, Commercial buildings, Industrial & manufacturing, Energy & utilities, Infrastructure & transport, Telecom, Healthcare, Retail & banking | "Built for businesses that run on locations" strip, chat | From the deck; needs a check | Dan: five verticals (banking, data centres, multi-site retail, telecom towers, enterprise buildings) |
+| 4.5 | Confirm the 8 solutions are the ones to lead with (Data centres; Banks & retail; Smart buildings; Airports; Solar/BESS/DG; Chillers; ESG; Retail energy) | Solutions | From the deck | Telecom tower sites missing; Dan treats ATMs as part of banking |
 
 ## 5. Videos and images
 
