@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNiLENZ by 6th Energy | Lower operating costs and downtime</title>
+<meta name="description" content="UNiLENZ brings every machine and system at every location into your business data in real time, with a command centre that acts on it 24x7.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@200;300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="loader"><div class="logo"><svg viewBox="0 0 40 40" fill="none" stroke="#52d56a" stroke-width="2"><circle cx="20" cy="20" r="4" fill="#52d56a"/><path d="M20 2v10M20 28v10M2 20h10M28 20h10M7 7l7 7M26 26l7 7M33 7l-7 7M14 26l-7 7"/></svg>UNiLENZ</div></div>
+
+<div id="bar"></div>
+<header id="top">
+  <a href="#home" class="logo"><svg viewBox="0 0 40 40" fill="none" stroke="#52d56a" stroke-width="2"><circle cx="20" cy="20" r="4" fill="#52d56a"/><path d="M20 2v10M20 28v10M2 20h10M28 20h10M7 7l7 7M26 26l7 7M33 7l-7 7M14 26l-7 7"/></svg>UNiLENZ <span style="font-weight:300;font-size:.75rem;letter-spacing:.14em;color:var(--muted);margin-left:4px">by 6th Energy</span></a>
+  <nav id="nav"><ul class="mn">
+    <li class="has"><button class="nb" aria-expanded="false">Platform <svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <div class="mega"><div class="mcols">
+        <div><h5>The UNiLENZ stack</h5>
+          <a href="#platform"><b>How it works</b><span>Sense, collect, analyse, learn, execute</span></a>
+          <a href="#portfolio"><b>SCALE X</b><span>Intelligent edge, 140+ protocols</span></a>
+          <a href="#portfolio"><b>ScaleData</b><span>Unified data platform</span></a>
+          <a href="#portfolio"><b>Tryxi</b><span>AI engine, in development</span></a></div>
+        <div><h5>Applications</h5>
+          <a href="#portfolio"><b>Energy &amp; sustainability</b><span>EMS, solar, BESS, ESG reporting</span></a>
+          <a href="#portfolio"><b>Buildings &amp; data centres</b><span>BMS, DCIM, HVAC and cooling AI</span></a>
+          <a href="#portfolio"><b>Safety &amp; security</b><span>Fire, access control, CCTV analytics</span></a></div>
+        <a href="#portfolio" class="feat"><div class="vph sm" data-label="UNiLENZ in two minutes"></div><b>Take the portfolio tour</b><span>Six products, one scroll →</span></a>
+      </div></div></li>
+    <li class="has"><button class="nb" aria-expanded="false">Solutions <svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <div class="mega"><div class="mcols">
+        <div><h5>By industry</h5>
+          <a href="#solutions"><b>Data centres, MSCs &amp; exchanges</b></a>
+          <a href="#solutions"><b>Banks &amp; multi-site retail</b></a>
+          <a href="#solutions"><b>Smart buildings</b></a>
+          <a href="#solutions"><b>Airports &amp; tenant energy</b></a></div>
+        <div><h5>By outcome</h5>
+          <a href="#solutions"><b>Solar, BESS &amp; DG optimisation</b></a>
+          <a href="#solutions"><b>Chiller optimisation</b></a>
+          <a href="#solutions"><b>Sustainability &amp; ESG</b></a>
+          <a href="#solutions"><b>Retail store energy</b></a></div>
+        <div><h5>By role</h5>
+          <a href="#teams"><b>CEO &amp; CFO</b><span>Cost and payback</span></a>
+          <a href="#teams"><b>COO</b><span>Downtime and site visits</span></a>
+          <a href="#teams"><b>CIO &amp; ESG</b><span>Integration and reporting</span></a></div>
+      </div></div></li>
+    <li><a href="#command-centre">Command centre</a></li>
+    <li><a href="#customers">Customers</a></li>
+    <li><a href="resources.html">Resources</a></li>
+    <li class="has"><button class="nb" aria-expanded="false">Company <svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <div class="mega narrow"><div class="mcols one">
+          <a href="#presence"><b>About 6th Energy</b><span>22+ years, 18 countries</span></a>
+          <a href="#"><b>Careers</b><span>Join the team</span></a>
+          <a href="#contact"><b>Contact</b><span>Talk to a human</span></a></div></div></li>
+  </ul></nav>
+  <div class="hr"><a href="#" class="login">Login</a><a href="discovery-call.html" class="btn">Book a free demo</a></div>
+  <button class="menu" id="menu" aria-label="Menu"><i></i><i></i></button>
+</header>
+
+<section class="hero" id="home">
+  <video id="heroVid" muted loop playsinline autoplay preload="auto"><source src="videos/hero.mp4" type="video/mp4" onerror="this.parentNode.remove()"></video>
+  <div class="hero-shade"></div>
+  <canvas id="net"></canvas>
+  <div class="hero-in">
+  <div class="wrap">
+    <span class="eyebrow">UNiLENZ by 6th Energy · Harnessing the unseen</span>
+    <h1 data-blur><span>Lower operating costs</span> <span>and downtime across</span> <span><em>every location</em> you run.</span></h1>
+    
+  </div>
+  <div class="hero-foot"><p class="sub" data-blur>UNiLENZ is the platform that brings every machine and system at every location into your business data in real time. You see what each location costs, which equipment needs attention, and our command centre acts on it 24x7, before a fault stops business.</p>
+    <div class="cta"><a href="discovery-call.html" class="btn">Book a free demo →</a><a href="#platform" class="btn ghost">See how it works ↓</a></div></div>
+  <div class="scroll">Explore</div>
+  
+  </div>
+  <div id="heroFade"></div>
+</section>
+
+<section class="statement">
+  <span class="eyebrow reveal">Operations that never stop</span>
+  <h2 class="reveal">Every location you run, in one live view.</h2>
+  <p class="reveal">From stores and branches to ATM sites and plants, the cost and uptime of your operations are decided at the places you run. We connect them, watch them and act on them, so your teams stop chasing problems site by site.</p>
+  <a href="#platform" class="link reveal">Learn how UNiLENZ works →</a>
+</section>
+
+<section class="numbers" id="numbers">
+  <div class="head reveal"><div><span class="eyebrow">UNiLENZ in numbers</span><h2>Relevant indicators</h2></div></div>
+  <!-- TODO before launch: every figure below is awaiting sign-off (Ops, Strategy, Ravi Kumar) -->
+  <div class="grid4 reveal">
+    <div class="stat"><div class="n"><span data-count="45000">0</span><small>+</small></div><p>Sites deployed</p></div>
+    <div class="stat"><div class="n"><span data-count="500000">0</span><small>+</small></div><p>Sensors connected</p></div>
+    <div class="stat"><div class="n"><span data-count="400">0</span><small>+</small></div><p>End customers across 18 countries</p></div>
+    <div class="stat"><div class="n">&lt;<span data-count="1">0</span><small>min</small></div><p>Average alert acknowledgement, 24x7</p></div>
+  </div>
+  <p class="fine">Figures are from the 6E introduction deck (v23.0) and pending verification before launch.</p>
+</section>
+
+<!-- ============ HOW IT WORKS: scroll-pinned walkthrough ============ -->
+<section class="pin" id="platform" data-pin="5" style="--n:5">
+  <div class="pin-in">
+    <div class="pcopy">
+      <span class="eyebrow">How UNiLENZ works</span>
+      <h2 class="ptitle">From a machine on site to an action, in five steps.</h2>
+      <div class="txts">
+        <div class="txt" data-s="1"><b>01 · Sense</b><h3>Capture what every machine and system is doing.</h3><p>Sensors, meters, cameras, generators, UPS, HVAC and business systems all feed in. More than 500,000 sensors are connected today. Any site, any system, any OEM.</p></div>
+        <div class="txt" data-s="2"><b>02 · Collect</b><h3>Bring it together at the edge.</h3><p>SCALE X speaks 140+ protocols, so legacy and new equipment join without rip-and-replace. It decides locally, so a lost connection doesn't stop control.</p></div>
+        <div class="txt" data-s="3"><b>03 · Analyse</b><h3>Turn raw signals into one trusted picture.</h3><p>ScaleData cleans, reconciles and adds context: which asset, which site, which cost. You see what each location costs and which equipment needs attention.</p></div>
+        <div class="txt" data-s="4"><b>04 · Learn</b><h3>Spot patterns before they become faults.</h3><p>Rules and AI learn from history and live data to predict problems and recommend what to do. Tryxi, our AI engine, is in development.</p></div>
+        <div class="txt" data-s="5"><b>05 · Execute</b><h3>Act on it, 24x7.</h3><p>Alerts, work orders and remote control run through governed workflows. Our command centre acknowledges alerts in under a minute, before a fault stops business.</p></div>
+      </div>
+      <div class="rail"><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i></div>
+    </div>
+    <div class="pstage">
+      <div class="tier" data-s="1"><h4>Sense <em>Machines &amp; systems</em></h4><div class="chips2"><span>HVAC</span><span>Generators</span><span>UPS &amp; batteries</span><span>Meters</span><span>Cameras</span><span>Sensors</span></div></div>
+      <div class="link"></div>
+      <div class="tier" data-s="2"><h4>Collect <em>SCALE X intelligent edge</em></h4><div class="chips2"><span>140+ protocols</span><span>Local control</span><span>Secure</span></div></div>
+      <div class="link"></div>
+      <div class="tier" data-s="3"><h4>Analyse <em>ScaleData platform</em></h4><div class="chips2"><span>Clean</span><span>Reconcile</span><span>Contextualise</span><span>Govern</span></div></div>
+      <div class="link"></div>
+      <div class="tier" data-s="4"><h4>Learn <em>Rules &amp; AI (Tryxi, in development)</em></h4><div class="chips2"><span>Predict</span><span>Prescribe</span><span>Recommend</span></div></div>
+      <div class="link"></div>
+      <div class="tier" data-s="5"><h4>Execute <em>Command centre &amp; workflows</em></h4><div class="chips2"><span>Alert &lt;1 min</span><span>Work order</span><span>Remote control</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PORTFOLIO TOUR: scroll-pinned, one chapter per product ============ -->
+<section class="pin tour" id="portfolio" data-pin="6" style="--n:6">
+  <div class="pin-in">
+    <div class="pcopy">
+      <span class="eyebrow">Portfolio tour</span>
+      <h2 class="ptitle">Our own hardware, data platform and applications. Nothing stitched together.</h2>
+      <div class="txts">
+        <div class="txt" data-s="1"><b>01 / 06 · Devices</b><h3>Sensors, cameras and meters.</h3><p>Proprietary hardware built in-house: 20+ sensor types (environmental, thermal, electrical), 8 camera types including thermal, power-quality meters and 7 gateway variants.</p></div>
+        <div class="txt" data-s="2"><b>02 / 06 · Edge</b><h3>SCALE X, the intelligent edge.</h3><p>Local intelligence and real-time decisions at the site. Connects over Wi-Fi, cellular, LoRa and Ethernet, and speaks BACnet, Modbus, OPC UA, SNMP, MQTT and more.</p></div>
+        <div class="txt" data-s="3"><b>03 / 06 · Data</b><h3>ScaleData, one trusted foundation.</h3><p>Ingests, validates, maps and contextualises data from machines and business systems. Deploy on private cloud, public cloud or on-premises. You own your data.</p></div>
+        <div class="txt" data-s="4"><b>04 / 06 · Intelligence</b><h3>Tryxi, the AI engine.</h3><p>Predictive and prescriptive intelligence: find the root cause, forecast failures and recommend governed actions. In development.</p></div>
+        <div class="txt" data-s="5"><b>05 / 06 · Applications</b><h3>UNiLENZ applications for every asset.</h3><p>Ready-to-use applications you configure rather than build, on one dashboard and one mobile app.</p></div>
+        <div class="txt" data-s="6"><b>06 / 06 · People</b><h3>The 24x7 command centre.</h3><p>Real people on watch with runbooks and remote diagnostics. Faster triage, fewer site visits, less downtime.</p></div>
+      </div>
+      <div class="rail"><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i></div>
+    </div>
+    <div class="vstage">
+      <div class="vwrap" data-s="1"><div class="vph" data-label="Devices: sensors, cameras and meters"></div><div class="chips2"><span>Environmental</span><span>Thermal</span><span>Electrical</span><span>AI cameras</span><span>Gateways</span></div></div>
+      <div class="vwrap" data-s="2"><div class="vph" data-label="SCALE X: the intelligent edge"></div><div class="chips2"><span>BACnet</span><span>Modbus</span><span>OPC UA</span><span>SNMP</span><span>MQTT</span><span>140+ protocols</span></div></div>
+      <div class="vwrap" data-s="3"><div class="vph" data-label="ScaleData: the unified data platform"></div><div class="chips2"><span>Ingest</span><span>Validate</span><span>Normalise</span><span>Contextualise</span><span>50B+ data points a month</span></div></div>
+      <div class="vwrap" data-s="4"><div class="vph" data-label="Tryxi: the AI engine (in development)"></div><div class="chips2"><span>Predict</span><span>Prescribe</span><span>Root cause</span><span>Governed actions</span></div></div>
+      <div class="vwrap" data-s="5"><div class="vph" data-label="UNiLENZ applications: one dashboard, one app"></div><div class="chips2"><span>BMS</span><span>EMS</span><span>DCIM</span><span>HVAC &amp; cooling AI</span><span>Battery health</span><span>Power quality</span><span>Fire &amp; life safety</span><span>Access control</span><span>CCTV analytics</span><span>Solar &amp; BESS</span><span>EV charging</span><span>ESG</span></div></div>
+      <div class="vwrap" data-s="6"><div class="vph" data-label="The 24x7 command centre"></div><div class="chips2"><span>&lt;1 min acknowledgement</span><span>Runbooks</span><span>Remote diagnostics</span><span>Dispatch</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOLUTIONS ============ -->
+<section class="solutions" id="solutions">
+  <span class="eyebrow reveal">Solutions in action</span>
+  <h2 class="reveal">See it where you run.</h2>
+  <p class="lead reveal">The same platform, configured for the places your business runs. Each solution has its own walkthrough video.</p>
+  <div class="sgrid">
+    <article class="scard reveal"><div class="vph sm" data-label="Data centres, MSCs and exchanges"></div><h3>Data centres, MSCs &amp; exchanges</h3><p>Energy, environment, cooling, fire safety, intrusion and asset monitoring from DG sets to racks, on one platform.</p></article>
+    <article class="scard reveal"><div class="vph sm" data-label="Banks and multi-site retail"></div><h3>Banks &amp; multi-site retail</h3><p>Energy, HVAC, safety and security for every branch and store, with autonomous HVAC control and early fire detection.</p></article>
+    <article class="scard reveal"><div class="vph sm" data-label="Next-gen building monitoring"></div><h3>Smart buildings</h3><p>24x7 monitoring of HVAC, lighting, energy, water ingress, fire safety and CCTV, with predictive analytics.</p></article>
+    <article class="scard reveal"><div class="vph sm" data-label="Prepaid and postpaid energy at airports"></div><h3>Airports &amp; tenant energy</h3><p>Tenant-wise energy allocation, prepaid and postpaid billing, remote load cut-off and reconciliation.</p></article>
+    <article class="scard reveal"><div class="vph sm" data-label="Solar, BESS and DG optimisation"></div><h3>Solar, BESS &amp; DG optimisation</h3><p>Lowest-cost, reliable energy by scheduling batteries, generators and solar against load and tariffs.</p></article>
+    <article class="scard reveal"><div class="vph sm" data-label="Chiller optimisation and control"></div><h3>Chiller optimisation</h3><p>Optimise and control chillers to cut cooling cost without risking uptime.</p></article>
+    <article class="scard reveal"><div class="vph sm" data-label="Sustainability and ESG"></div><h3>Sustainability &amp; ESG</h3><p>Monitor, analyse, optimise and report: manage energy and emissions 24x7, with audit-ready ESG reporting.</p></article>
+    <article class="scard reveal"><div class="vph sm" data-label="Retail store energy management"></div><h3>Retail store energy</h3><p>Correlate energy with occupancy, sales and weather, then adjust HVAC and lighting automatically.</p></article>
+  </div>
+</section>
+
+<section class="impact" id="impact">
+  <span class="eyebrow reveal">Measurable impact</span>
+  <h2 class="reveal">Real outcomes for the locations we run.</h2>
+  <div class="impgrid">
+    <div class="reveal"><b>Up to 30%</b><span>reduction in energy consumption</span></div>
+    <div class="reveal"><b>40–60%</b><span>fewer field visits</span></div>
+    <div class="reveal"><b>35%</b><span>fewer service calls through predictive maintenance</span></div>
+    <div class="reveal"><b>99%</b><span>alert accuracy through multimodal sensor fusion</span></div>
+    <div class="reveal"><b>3,000+</b><span>bank branches with autonomous HVAC control</span></div>
+    <div class="reveal"><b>500+</b><span>potential fire incidents flagged early</span></div>
+  </div>
+  <p class="fine reveal">Draft figures from the 6E introduction deck, pending sign-off by the CFO's team before launch.</p>
+</section>
+
+<section class="presence" id="presence">
+  <div>
+    <span class="eyebrow reveal">Global presence</span>
+    <h2 class="reveal">22+ years running mission-critical operations. 18 countries.</h2>
+    <p class="reveal">Built in India. Ready for the world.</p>
+  </div>
+  <div class="chips reveal"><span>India</span><span>Nepal</span><span>Maldives</span><span>Myanmar</span><span>Thailand</span><span>Indonesia</span><span>Philippines</span><span>South Korea</span><span>Iraq</span><span>Kuwait</span><span>Qatar</span><span>Oman</span><span>Algeria</span><span>Tunisia</span><span>Kenya</span><span>Congo</span><span>Liberia</span><span>Lesotho</span></div>
+</section>
+
+<section class="cc" id="command-centre">
+  <div>
+    <span class="eyebrow reveal">Command centre</span>
+    <h2 class="reveal">We catch it before it costs you.</h2>
+    <p class="reveal">A team of people behind the platform, on watch around the clock. They pick up alarms, diagnose and dispatch, so a fault at one location never becomes downtime across your network.</p>
+    <a href="#contact" class="link reveal">Talk to our team →</a>
+    <p class="reveal" style="margin-top:26px;font-size:.95rem"><b>99%+</b> infrastructure uptime · <b>10–20%</b> lower operating costs · <b>30–50%</b> faster resolution. <span style="color:#7b86a8">Draft figures, pending sign-off.</span></p>
+  </div>
+  <div class="reveal">
+    <div class="console">
+      <div class="bar"><span>Command centre · all locations</span><span class="live">Live</span></div>
+      <ul id="feed"></ul>
+    </div>
+    <p class="note">Illustrative feed. Not live customer data.</p>
+  </div>
+</section>
+
+<section class="roles" id="teams">
+  <span class="eyebrow reveal">Who it's for</span>
+  <h2 class="reveal">One platform. Every leader gets the answer they ask for.</h2>
+  <div class="rolelist">
+    <div class="role reveal"><b>CEO</b><span>Footprint, cost control</span><p>Lower operating costs across every location you run.</p></div>
+    <div class="role reveal"><b>CFO</b><span>Opex, payback</span><p>See what each location costs, and where the money goes.</p></div>
+    <div class="role reveal"><b>COO</b><span>Downtime, site visits</span><p>Know which equipment needs attention, and cut avoidable visits.</p></div>
+    <div class="role reveal"><b>CIO</b><span>Integration, real-time</span><p>Every machine and system joined to your business data in real time.</p></div>
+    <div class="role reveal"><b>Admin / ESG</b><span>Single view, breakdowns</span><p>One view of every machine and system at every location.</p></div>
+  </div>
+</section>
+
+<section class="ind" id="industries">
+  <span class="eyebrow">Built for businesses that run on locations</span>
+  <div class="track" aria-hidden="true">
+    <span>Data centres</span><span>Commercial buildings</span><span>Industrial & manufacturing</span><span>Energy & utilities</span><span>Infrastructure & transport</span><span>Telecom</span><span>Healthcare</span><span>Retail & banking</span>
+    <span>Data centres</span><span>Commercial buildings</span><span>Industrial & manufacturing</span><span>Energy & utilities</span><span>Infrastructure & transport</span><span>Telecom</span><span>Healthcare</span><span>Retail & banking</span>
+  </div>
+</section>
+
+<section class="testi" id="customers">
+  <!-- DEMO CONTENT: replace the three quotes below with real, approved customer quotes (Sales to supply, written approval) before launch. -->
+  <div class="tw">
+    <div class="thead"><span class="eyebrow reveal">Customers</span><span class="demo-tag">Demo content</span></div>
+    <div class="tstage" id="tstage">
+      <figure class="tq active"><blockquote>We stopped finding out about problems from our customers. Now we hear about them from UNiLENZ first.</blockquote><figcaption><b>Operations Head</b><span>Retail bank, 400+ branches</span></figcaption><div class="tres"><strong>38%</strong><span>fewer site visits for routine faults</span></div></figure>
+      <figure class="tq"><blockquote>One screen showed what every location costs us. It changed how we plan maintenance.</blockquote><figcaption><b>Facilities Director</b><span>Multi-site retail chain</span></figcaption><div class="tres"><strong>2x</strong><span>faster response to equipment alerts</span></div></figure>
+      <figure class="tq"><blockquote>The command centre acts at 3 a.m. so our team does not have to.</blockquote><figcaption><b>Head of Infrastructure</b><span>Data centre operator</span></figcaption><div class="tres"><strong>24x7</strong><span>coverage without extra headcount</span></div></figure>
+    </div>
+    <div class="tdots" id="tdots"><button class="on" aria-label="Quote 1"></button><button aria-label="Quote 2"></button><button aria-label="Quote 3"></button></div>
+  </div>
+</section>
+
+<section class="trust">
+  <span class="eyebrow">Trusted by teams that run at scale</span>
+  <!-- TODO before launch: customer logos pending Sales sign-off -->
+  <div class="logos"><div>Customer logo</div><div>Customer logo</div><div>Customer logo</div><div>Customer logo</div><div>Customer logo</div></div>
+</section>
+
+
+
+<section class="lm" id="resources">
+  <span class="eyebrow reveal">Free resources</span>
+  <h2 class="reveal">Guides and briefs for people who run multi-site operations.</h2>
+  <div class="lgrid">
+<article class="rcard reveal"><div class="rcover"><i>Overview</i><h3>UNiLENZ platform overview</h3></div><div class="rbody"><p>How UNiLENZ unifies IT and physical infrastructure: SCALE X, ScaleData and the command centre.</p><a href="resources.html" class="btn">Get it free</a></div></article><article class="rcard reveal"><div class="rcover"><i>Guide</i><h3>From energy audits to 24x7 optimisation</h3></div><div class="rbody"><p>Why periodic audits miss savings, and how to monitor, analyse, optimise and report continuously.</p><a href="resources.html" class="btn">Get it free</a></div></article><article class="rcard reveal"><div class="rcover"><i>Solution brief</i><h3>Banks and multi-site retail brief</h3></div><div class="rbody"><p>Energy, HVAC, safety and security across every branch and store, on one platform.</p><a href="resources.html" class="btn">Get it free</a></div></article>
+  </div>
+  <a href="resources.html" class="link more reveal">See all resources →</a>
+</section>
+
+<section class="dband">
+  <div><h2>Thirty minutes. We map the locations you run.</h2><p>A discovery call with our team: what you run, what it costs you, and what UNiLENZ would see.</p></div>
+  <a href="discovery-call.html" class="btn">Book a discovery call →</a>
+</section>
+
+<section class="contact" id="contact">
+  <div>
+    <span class="eyebrow reveal">Let's get started</span>
+    <h2 class="reveal">Run every location better.</h2>
+    <p class="reveal">Tell us about the locations you run. We'll show you what UNiLENZ would see across them.</p>
+  </div>
+  <form id="form" class="reveal">
+    <label>Name<input required name="name" autocomplete="name"></label>
+    <label>Work email<input required type="email" name="email" autocomplete="email"></label>
+    <label>Company<input name="company" autocomplete="organization"></label>
+    <label>Locations you run
+      <select name="size"><option>Under 100</option><option>100 – 1,000</option><option>1,000 – 10,000</option><option>10,000+</option></select>
+    </label>
+    <button class="btn" type="submit">Request a demo →</button>
+    <div id="ok" role="status"></div>
+  </form>
+</section>
+
+<footer>
+  <div class="fgrid">
+    <div><a href="#home" class="logo"><svg viewBox="0 0 40 40" fill="none" stroke="#52d56a" stroke-width="2"><circle cx="20" cy="20" r="4" fill="#52d56a"/><path d="M20 2v10M20 28v10M2 20h10M28 20h10M7 7l7 7M26 26l7 7M33 7l-7 7M14 26l-7 7"/></svg>UNiLENZ</a><p style="color:var(--muted);margin-top:14px;max-width:30ch;font-weight:300">By 6th Energy. Harnessing the unseen. Built in India. Ready for the world.</p></div>
+    <div><h4>Navigation</h4><ul><li><a href="#platform">How it works</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#solutions">Solutions</a></li><li><a href="#command-centre">Command centre</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="#">About 6th Energy</a></li><li><a href="#">Careers</a></li><li><a href="#">LinkedIn</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="#contact">Request a demo</a></li><li><a href="#">hello@6thenergy.com</a></li></ul></div>
+  </div>
+  <div class="legal"><span>© 6th Energy. All rights reserved 2026</span><span>Legal · Privacy</span></div>
+</footer>
+
+
+<button id="chat-fab" aria-label="Chat with us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="dot"></span></button>
+<div id="chat-tip"></div>
+<div id="chat" role="dialog" aria-label="UNiLENZ assistant">
+  <header><b>UNiLENZ assistant</b><small>Ask about what you're viewing</small><button id="chat-x" aria-label="Close">×</button></header>
+  <div class="ctx" id="ctx"></div>
+  <div id="msgs"></div>
+  <div id="sugg"></div>
+  <form id="cform"><input id="cin" placeholder="Ask a question…" autocomplete="off"><button aria-label="Send">➤</button></form>
+</div>
+<button data-open-playbook id="pbTrig" hidden aria-hidden="true" tabindex="-1"></button>
+<script>(function(){const q=[...document.querySelectorAll('#tstage .tq')],d=[...document.querySelectorAll('#tdots button')];if(!q.length)return;let i=0,t;const go=n=>{i=(n+q.length)%q.length;q.forEach((e,k)=>e.classList.toggle('active',k===i));d.forEach((e,k)=>e.classList.toggle('on',k===i))},run=()=>{clearInterval(t);t=setInterval(()=>go(i+1),6500)};d.forEach((b,k)=>b.onclick=()=>{go(k);run()});run()})()</script>
+<script src="popup.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lenis/1.1.13/lenis.min.js"></script>
+<script>
+// loader
+setTimeout(()=>document.getElementById('loader').classList.add('done'),900);
+// header
+const header=document.getElementById('top');
+addEventListener('scroll',()=>header.classList.toggle('scrolled',scrollY>40),{passive:true});
+document.getElementById('menu').onclick=()=>document.getElementById('nav').classList.toggle('open');
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+// reveal + counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
+  e.target.querySelectorAll('[data-count]').forEach(c=>{const t=+c.dataset.count,s=performance.now();
+    (function f(n){const p=Math.min((n-s)/1600,1);c.textContent=Math.round(t*(1-Math.pow(1-p,3))).toLocaleString('en-IN');if(p<1)requestAnimationFrame(f)})(s)});
+  io.unobserve(e.target)}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// active nav
+const secs=[...document.querySelectorAll('section[id]')],links=[...document.querySelectorAll('nav a')];
+addEventListener('scroll',()=>{let cur='home';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id});
+  links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+cur))},{passive:true});
+
+
+// Lenis smooth scroll (as on the reference site)
+if(window.Lenis&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const lenis=new Lenis({lerp:.09});(function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(0);
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{offset:0})}}))}
+const hv=document.getElementById('heroVid');if(hv){const on=()=>document.querySelector('.hero').classList.add('has-video');if(hv.readyState>=2)on();else hv.addEventListener('loadeddata',on);hv.play&&hv.play().catch(()=>{});}
+// hero: headline drifts up and the whole hero fades into the next section as you scroll
+const hero=document.querySelector('.hero'),hf=document.getElementById('heroFade'),hh=hero.querySelector('h1'),hn=document.getElementById('net');
+addEventListener('scroll',()=>{const p=Math.min(1,Math.max(0,scrollY/(innerHeight*.62)));hf.style.opacity=(p*p*(3-2*p)).toFixed(3)},{passive:true});
+document.querySelectorAll('[data-blur]').forEach(el=>{if(!el.closest('.reveal'))setTimeout(()=>el.classList.add('in'),1100)});
+document.querySelectorAll('.nb').forEach(b=>b.addEventListener('click',()=>{if(innerWidth<=960)b.parentElement.classList.toggle('open')}));
+document.querySelectorAll('.mega a').forEach(a=>a.addEventListener('click',()=>{document.getElementById('nav').classList.remove('open');document.activeElement&&document.activeElement.blur()}));
+// scroll progress bar
+const bar=document.getElementById('bar');
+addEventListener('scroll',()=>{bar.style.transform='scaleX('+(scrollY/(document.documentElement.scrollHeight-innerHeight))+')'},{passive:true});
+// video placeholders. To use a real video, set data-src on the .vph element, e.g. <div class="vph" data-src="videos/scalex.mp4" data-poster="videos/scalex.jpg">
+document.querySelectorAll('.vph').forEach(v=>{
+  if(v.dataset.src){const m=document.createElement('video');m.src=v.dataset.src;if(v.dataset.poster)m.poster=v.dataset.poster;m.muted=true;m.loop=true;m.playsInline=true;m.autoplay=true;m.controls=true;v.textContent='';v.appendChild(m);return}
+  v.innerHTML='<div><div class="play"></div><small>Product video</small><span class="t">'+v.dataset.label+'</span></div>'});
+// scroll-pinned walkthroughs
+const pins=[...document.querySelectorAll('[data-pin]')];
+function updPins(){if(innerWidth<=960)return;
+  pins.forEach(sec=>{const n=+sec.dataset.pin,r=sec.getBoundingClientRect(),total=sec.offsetHeight-innerHeight;
+    if(r.bottom<0||r.top>innerHeight)return;
+    const p=Math.min(.9999,Math.max(0,-r.top/total)),idx=Math.floor(p*n),frac=p*n-idx;
+    sec.querySelectorAll('[data-s]').forEach(e=>{const k=+e.dataset.s-1;e.classList.toggle('active',k===idx);e.classList.toggle('done',k<idx)});
+    sec.querySelectorAll('.rail i').forEach((i,k)=>i.style.setProperty('--f',k<idx?1:k===idx?frac:0))})}
+addEventListener('scroll',updPins,{passive:true});addEventListener('resize',updPins);updPins();
+
+// ===== Chat assistant: knows which section/chapter the visitor is on =====
+// To use a real LLM, set CHAT_ENDPOINT to a server route that takes {question, page} and returns {answer}. Never put an API key in this file.
+const CHAT_ENDPOINT='';
+(()=>{
+const $=id=>document.getElementById(id);
+const fab=$('chat-fab'),box=$('chat'),msgs=$('msgs'),sugg=$('sugg'),tip=$('chat-tip'),ctx=$('ctx');
+const chapters=['devices (sensors, cameras, meters)','SCALE X, the intelligent edge','ScaleData, the data platform','Tryxi, the AI engine','UNiLENZ applications','the 24x7 command centre'];
+const PAGES={
+ home:{name:'the homepage',tip:'Want a 30-second overview of UNiLENZ?',q:['What is UNiLENZ?','Who is it for?','Book a discovery call']},
+ statement:{name:'Operations overview',tip:'Curious how it works across locations?',q:['What is UNiLENZ?','How does it work?','Which industries?']},
+ numbers:{name:'UNiLENZ in numbers',tip:'Want to know what these numbers mean?',q:['Where do these numbers come from?','How many customers?','Book a discovery call']},
+ platform:{name:'How it works',tip:'Stuck on a step? Ask me.',q:['How does it work?','What is SCALE X?','Do I need new hardware?']},
+ portfolio:{name:'Portfolio tour',tip:'Ask me about any product in the tour.',q:['What is ScaleData?','What is SCALE X?','What is Tryxi?']},
+ solutions:{name:'Solutions',tip:'Not sure which solution fits you?',q:['Which industries?','Banks and retail','Data centres']},
+ 'command-centre':{name:'Command centre',tip:'Questions about our 24x7 team?',q:['How fast do you respond?','What does the command centre do?','Book a discovery call']},
+ teams:{name:'Who it\'s for',tip:'Tell me your role and I\'ll show what matters.',q:['I am a CFO','I am a COO','I am a CIO']},
+ industries:{name:'Industries',tip:'Is your industry covered?',q:['Which industries?','Banks and retail','Data centres']},
+ customers:{name:'Customers',tip:'Want to hear from customers?',q:['Do you have case studies?','Book a discovery call','Which industries?']},
+ resources:{name:'Free resources',tip:'Looking for a guide or brief?',q:['What resources do you have?','Book a discovery call','What is UNiLENZ?']},
+ contact:{name:'Request a demo',tip:'Need help with the form?',q:['What happens after I request a demo?','Where are you based?','Talk to a human']}
+};
+const KB=[
+ [/what is unilenz|about unilenz|overview|what do you do/,'UNiLENZ is the platform that brings every machine and system at every location into your business data in real time. You see what each location costs and which equipment needs attention, and our command centre acts on it 24x7, before a fault stops business.'],
+ [/how (does|do) it work|how it works|steps/,'Five steps: Sense (capture data from machines and systems), Collect (SCALE X edge, 140+ protocols), Analyse (ScaleData adds context), Learn (rules and AI predict problems), Execute (alerts, work orders and remote control, 24x7). Scroll to "How it works" to see it animate.'],
+ [/scale ?x|edge/,'SCALE X is our intelligent edge. It runs local intelligence and real-time decisions at the site, connects over Wi-Fi, cellular, LoRa and Ethernet, and speaks 140+ protocols including BACnet, Modbus, OPC UA, SNMP and MQTT.'],
+ [/scale ?data|data platform|data/,'ScaleData is our unified data platform. It ingests, validates, normalises and adds context to data from machines and business systems. It can run on private cloud, public cloud or on-premises, and you keep ownership of your data.'],
+ [/tryxi|tricksy|\bai\b|artificial|predict/,'Tryxi is our AI engine for predictive and prescriptive intelligence. It is still in development. Today, rules and analytics on ScaleData already flag anomalies and recommend actions.'],
+ [/hardware|new equipment|rip|legacy|oem|vendor|brownfield|greenfield/,'No rip-and-replace. UNiLENZ is vendor neutral and hardware agnostic, works with any OEM, and fits both existing (brownfield) and new (greenfield) sites.'],
+ [/industr|sector|segment/,'We serve data centres, commercial buildings, industrial and manufacturing, energy and utilities, infrastructure and transport, telecom, healthcare, and retail and banking.'],
+ [/bank|retail|branch|store|atm/,'For banks and multi-site retail we monitor energy, HVAC, safety and security at every branch and store, with autonomous HVAC control and early fire detection. See the Solutions section.'],
+ [/data cent|msc|exchange/,'For data centres, MSCs and exchanges we monitor energy, environment, cooling, fire safety, intrusion and assets, from DG sets and UPS to racks, on one platform.'],
+ [/airport|tenant|prepaid|postpaid/,'At airports we handle tenant-wise energy allocation, prepaid and postpaid billing, remote load cut-off and reconciliation.'],
+ [/solar|bess|battery|\bdg\b|esg|sustainab|emission|energy/,'We monitor, analyse, optimise and report energy across grid, solar, batteries, generators, HVAC and chillers, with audit-ready ESG reporting. Several customers see up to 30% lower energy consumption (figure pending verification).'],
+ [/respond|how fast|response|alert|uptime|24/,'Our command centre runs 24x7 and averages under a minute to acknowledge an alert (figure pending verification). It acts with runbooks and remote diagnostics, before a fault stops business.'],
+ [/command centre|command center|team behind/,'Our command centre is a team of people on watch around the clock. They pick up alarms, diagnose, and dispatch, so one fault at one location does not become downtime across your network.'],
+ [/customer|how many|client|number|where do these/,'The figures on this page (45,000+ sites, 500,000+ sensors, 400+ customers in 18 countries) come from our company deck and are being verified before launch. Our team can share current references on a call.'],
+ [/ceo/,'For CEOs: lower operating costs across every location you run, with one view of your whole footprint.'],
+ [/cfo|finance/,'For CFOs: see what each location costs and where the money goes, so you can cut opex and track payback.'],
+ [/coo|operations/,'For COOs: know which equipment needs attention, and cut downtime and avoidable site visits (40-60% fewer field visits in deployments, pending verification).'],
+ [/cio|\bit\b|integrat|erp/,'For CIOs: every machine and system joins your business data in real time. ScaleData integrates IT and OT, supports 140+ protocols, and you control where it is deployed.'],
+ [/secur|privacy|own my data|compliance/,'You own your data. Deploy on-premises, private or public cloud, with role-based access, audit trails and governance for regulated industries.'],
+ [/where|based|office|india|countr/,'6th Energy is built in India and deployed in 18 countries across 4 continents. Share your details in the demo form and our team will tell you who is closest.'],
+ [/after|what happens|next step/,'Our team will contact you to understand the locations you run, then show what UNiLENZ would see across them.'],
+ [/discovery|book a call|schedule|30.?min|meeting/,'A discovery call is 30 minutes with our team: you tell us about the locations you run, we map what UNiLENZ would see, and we outline next steps. <a href="discovery-call.html">Book one here</a>.'],
+ [/playbook|audit|scorecard|self.?assess/,'Our free Multi-Site Audit Playbook is an 8-page self-audit: baseline worksheet, six-area scorecard, on-site checklist and a 30-60-90 day plan. <a data-popup="1">Get it free</a>.'],
+ [/resource|guide|brief|download|ebook|checklist|whitepaper|case stud/,'We have guides and solution briefs, free with your work email. <a href="resources.html">Browse resources</a>. Case studies are being added; our team can share references on a discovery call.'],
+ [/demo|talk|human|contact|price|cost|pricing|quote/,'Happy to connect you with the team. <a data-go="contact">Open the demo form</a> and share your details.']
+];
+const open=()=>{box.classList.add('open');fab.classList.remove('nudge');tip.classList.remove('show');if(!msgs.children.length)greet();$('cin').focus()};
+const add=(t,who,html)=>{const d=document.createElement('div');d.className='m '+who;html?d.innerHTML=t:d.textContent=t;msgs.appendChild(d);msgs.scrollTop=1e9;return d};
+function page(){const secs=[...document.querySelectorAll('section[id]')];let cur='home';secs.forEach(x=>{if(x.getBoundingClientRect().top<innerHeight*.5)cur=x.id});
+  let key=PAGES[cur]?cur:'home',name=PAGES[key].name;
+  if(cur==='portfolio'){const i=[...document.querySelectorAll('#portfolio .vwrap')].findIndex(e=>e.classList.contains('active'));if(i>=0)name='Portfolio tour: '+chapters[i]}
+  return {key,name}}
+function setSugg(list){sugg.innerHTML='';list.forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=()=>ask(q);sugg.appendChild(b)})}
+function refresh(){const pg=page();ctx.textContent='You\'re viewing: '+pg.name;
+  let q=PAGES[pg.key].q;if(pg.key==='portfolio'){const i=[...document.querySelectorAll('#portfolio .vwrap')].findIndex(e=>e.classList.contains('active'));const m=['What sensors do you make?','What is SCALE X?','What is ScaleData?','What is Tryxi?','Which applications?','What does the command centre do?'][i];if(m)q=[m,'Do I need new hardware?','Book a discovery call']}
+  setSugg(q);return pg}
+function greet(){const pg=refresh();add('Hi, I\'m the UNiLENZ assistant. I can see you\'re on '+pg.name+'. Ask me anything, or pick a question below.','bot')}
+async function ask(q){add(q,'me');sugg.innerHTML='';const pg=page();
+  const t=document.createElement('div');t.className='m bot typing';t.innerHTML='<i></i><i></i><i></i>';msgs.appendChild(t);msgs.scrollTop=1e9;
+  let a='',html=false;
+  if(CHAT_ENDPOINT){try{const r=await fetch(CHAT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,page:pg.name})});a=(await r.json()).answer}catch(e){a=''}}
+  if(!a){const l=q.toLowerCase();let hit=KB.find(k=>k[0].test(l));
+    if(/portfolio|chapter|this|here/.test(l)&&!hit&&pg.key==='portfolio'){}
+    if(hit){a=hit[1];html=/<a /.test(a)}else{a='I\'m not sure about that one. <a data-go="contact">Request a demo</a> and our team will answer properly, or try one of the questions below.';html=true}}
+  await new Promise(r=>setTimeout(r,500));t.remove();add(a,'bot',html);setTimeout(()=>setSugg(PAGES[page().key].q),50)}
+msgs.addEventListener('click',e=>{if(e.target.closest('[data-popup]')){box.classList.remove('open');const b=document.querySelector('[data-open-playbook]');b&&b.click();return}const g=e.target.closest('[data-go]');if(g){box.classList.remove('open');document.getElementById(g.dataset.go)&&document.getElementById(g.dataset.go).scrollIntoView({behavior:'smooth'})}});
+$('cform').addEventListener('submit',e=>{e.preventDefault();const v=$('cin').value.trim();if(v){$('cin').value='';ask(v)}});
+fab.onclick=()=>box.classList.contains('open')?box.classList.remove('open'):open();$('chat-x').onclick=()=>box.classList.remove('open');tip.onclick=open;
+// refresh suggestions as the visitor moves between sections; nudge once per new section after a pause
+let last='',nt,seen=new Set();
+addEventListener('scroll',()=>{const pg=page();if(pg.name===last)return;last=pg.name;
+  if(box.classList.contains('open')){refresh()}
+  clearTimeout(nt);if(!box.classList.contains('open')&&!seen.has(pg.key)&&pg.key!=='home')nt=setTimeout(()=>{seen.add(pg.key);tip.textContent=PAGES[pg.key].tip;tip.classList.add('show');fab.classList.add('nudge');setTimeout(()=>tip.classList.remove('show'),6000)},5000)},{passive:true});
+})();
+// form
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').textContent='Thanks. Our team will be in touch shortly.';e.target.reset()});
+// network canvas: locations connected into one live system
+(()=>{const c=document.getElementById('net'),x=c.getContext('2d');let W,H,pts=[],mouse={x:-999,y:-999};
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function size(){const r=c.parentElement.getBoundingClientRect();W=c.width=r.width*devicePixelRatio;H=c.height=r.height*devicePixelRatio;
+    const n=Math.round(Math.min(90,r.width/14));pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25*devicePixelRatio,vy:(Math.random()-.5)*.25*devicePixelRatio,p:Math.random()*6}))}
+  size();addEventListener('resize',size);
+  c.parentElement.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();mouse.x=(e.clientX-r.left)*devicePixelRatio;mouse.y=(e.clientY-r.top)*devicePixelRatio});
+  const D=170*devicePixelRatio;
+  function draw(t){x.clearRect(0,0,W,H);
+    for(const a of pts){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1}
+    for(let i=0;i<pts.length;i++){const a=pts[i];
+      for(let j=i+1;j<pts.length;j++){const b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+        if(d<D){x.strokeStyle=`rgba(96,150,255,${(1-d/D)*.35})`;x.lineWidth=devicePixelRatio;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+      const m=Math.hypot(a.x-mouse.x,a.y-mouse.y);if(m<D*1.3){x.strokeStyle=`rgba(82,213,106,${(1-m/(D*1.3))*.6})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(mouse.x,mouse.y);x.stroke()}
+      const pulse=(Math.sin(t/700+a.p)+1)/2;x.fillStyle=`rgba(82,213,106,${.4+pulse*.6})`;x.beginPath();x.arc(a.x,a.y,(1.6+pulse*1.4)*devicePixelRatio,0,7);x.fill()}
+    if(!reduce)requestAnimationFrame(draw)}
+  requestAnimationFrame(draw)})();
+// illustrative command-centre feed
+(()=>{const feed=document.getElementById('feed');
+  const ev=[['Store 0412 · Mumbai','Compressor temperature rising','warn'],['Command centre','Alarm picked up in 38s','act'],['Branch 118 · Pune','Power back on backup, grid restored','ok'],['Site 2209 · Jaipur','Fault pattern detected, engineer dispatched','act'],['Outlet 077 · Chennai','Energy use 14% above peers','warn'],['Plant 03 · Hosur','All systems normal','ok'],['Store 1530 · Delhi','Cooling fault resolved remotely','ok'],['Site 0871 · Kolkata','Battery health low, visit scheduled','warn']];
+  let i=0;const add=()=>{const [w,m,k]=ev[i++%ev.length],li=document.createElement('li'),d=new Date();
+    li.innerHTML=`<time>${d.toTimeString().slice(0,8)}</time><span><b style="font-weight:600">${w}</b><br><span style="color:var(--muted)">${m}</span></span><span class="tag ${k}">${{ok:'Resolved',warn:'Attention',act:'Acting'}[k]}</span>`;
+    feed.prepend(li);while(feed.children.length>6)feed.lastChild.remove()};
+  for(let n=0;n<5;n++)add();setInterval(add,2600)})();
+</script>
+</body>
+</html>
