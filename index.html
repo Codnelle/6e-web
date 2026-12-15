@@ -306,6 +306,7 @@
 </div>
 <button data-open-playbook id="pbTrig" hidden aria-hidden="true" tabindex="-1"></button>
 <script>(function(){const q=[...document.querySelectorAll('#tstage .tq')],d=[...document.querySelectorAll('#tdots button')];if(!q.length)return;let i=0,t;const go=n=>{i=(n+q.length)%q.length;q.forEach((e,k)=>e.classList.toggle('active',k===i));d.forEach((e,k)=>e.classList.toggle('on',k===i))},run=()=>{clearInterval(t);t=setInterval(()=>go(i+1),6500)};d.forEach((b,k)=>b.onclick=()=>{go(k);run()});run()})()</script>
+<script src="leads.js"></script>
 <script src="popup.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lenis/1.1.13/lenis.min.js"></script>
 <script>
@@ -432,7 +433,7 @@ addEventListener('scroll',()=>{const pg=page();if(pg.name===last)return;last=pg.
   clearTimeout(nt);if(!box.classList.contains('open')&&!seen.has(pg.key)&&pg.key!=='home')nt=setTimeout(()=>{seen.add(pg.key);tip.textContent=PAGES[pg.key].tip;tip.classList.add('show');fab.classList.add('nudge');setTimeout(()=>tip.classList.remove('show'),6000)},5000)},{passive:true});
 })();
 // form
-document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').textContent='Thanks. Our team will be in touch shortly.';e.target.reset()});
+document.getElementById('form').addEventListener('submit',async e=>{e.preventDefault();const ok=document.getElementById('ok');ok.textContent='';if(!await window.submitLead(e.target,{type:'demo',...Object.fromEntries(new FormData(e.target))}))return;ok.textContent='Thanks. Our team will be in touch shortly.';e.target.reset()});
 // network canvas: locations connected into one live system
 (()=>{const c=document.getElementById('net'),x=c.getContext('2d');let W,H,pts=[],mouse={x:-999,y:-999};
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;

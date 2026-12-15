@@ -69,12 +69,13 @@
   </div>
   <div class="legal"><span>© 6th Energy. All rights reserved 2026</span><span>Legal · Privacy</span></div>
 </footer>
+<script src="leads.js"></script>
 <script src="page.js"></script>
 <script src="popup.js"></script>
 <script>
 (()=>{const m=document.getElementById('modal');let cur={};
 document.querySelectorAll('.get').forEach(b=>b.onclick=()=>{cur={title:b.dataset.title,file:b.dataset.file};document.getElementById('mt').textContent=b.dataset.title;document.getElementById('mform').hidden=false;document.getElementById('mdone').hidden=true;m.classList.add('open')});
 const close=()=>m.classList.remove('open');document.getElementById('mx').onclick=close;m.addEventListener('click',e=>{if(e.target===m)close()});addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-document.getElementById('lf').addEventListener('submit',async e=>{e.preventDefault();await window.sendLead({type:'lead_magnet',resource:cur.title,...Object.fromEntries(new FormData(e.target))});document.getElementById('mform').hidden=true;document.getElementById('mdone').hidden=false;document.getElementById('dl').href=cur.file;e.target.reset()})})();
+document.getElementById('lf').addEventListener('submit',async e=>{e.preventDefault();if(!await window.submitLead(e.target,{type:'lead_magnet',resource:cur.title,...Object.fromEntries(new FormData(e.target))}))return;document.getElementById('mform').hidden=true;document.getElementById('mdone').hidden=false;document.getElementById('dl').href=cur.file;e.target.reset()})})();
 </script>
 </body></html>

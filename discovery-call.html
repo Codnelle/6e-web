@@ -88,6 +88,7 @@
   </div>
   <div class="legal"><span>© 6th Energy. All rights reserved 2026</span><span>Legal · Privacy</span></div>
 </footer>
+<script src="leads.js"></script>
 <script src="page.js"></script>
 <script>
 (()=>{const days=document.getElementById('days'),slots=document.getElementById('slots'),btn=document.getElementById('bsubmit');let day=null,time=null;
@@ -101,7 +102,7 @@ document.getElementById('bform').addEventListener('submit',async e=>{e.preventDe
   const f=Object.fromEntries(new FormData(e.target)),focus=[...document.querySelectorAll('#focus .on')].map(b=>b.textContent);
   const [h,mi]=time.split(':').map(Number),utc=Date.UTC(day.getFullYear(),day.getMonth(),day.getDate(),h-5,mi-30);
   const lead={type:'discovery_call',slot:fmt(day)+' '+time+' IST',focus,...f};
-  await window.sendLead(lead);
+  if(!await window.submitLead(e.target,lead)){upd();return}
   const z=t=>new Date(t).toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
   const ics=['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','DTSTART:'+z(utc),'DTEND:'+z(utc+30*60000),'SUMMARY:UNiLENZ discovery call','DESCRIPTION:30-minute discovery call with 6th Energy','END:VEVENT','END:VCALENDAR'].join('\r\n');
   const dn=document.getElementById('done');dn.hidden=false;document.getElementById('bk').hidden=true;

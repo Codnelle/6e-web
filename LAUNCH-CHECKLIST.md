@@ -37,7 +37,7 @@ Source: UNiLENZ positioning 1.1, page 12 ("Check before launch") and page 13 ("W
 - [ ] Remove the `TODO before launch` HTML comments
 - [ ] Replace the guessed industry list (Retail, Quick-service restaurants, Banking & ATMs, Logistics, Telecom, Healthcare, Manufacturing, Hospitality)
 - [ ] Replace `hello@6thenergy.com` with the real contact address
-- [ ] Connect the demo form to a real backend or CRM
+- [x] Connect the demo form to a real backend or CRM (HubSpot, see above)
 - [ ] Add About, Careers, LinkedIn, Legal and Privacy links
 - [ ] Add real photography or video for the hero, if wanted
 - [ ] Final logo and brand colours (the mint and navy palette is a placeholder)
@@ -52,7 +52,9 @@ To drop a video in, add `data-src="videos/name.mp4"` (and optional `data-poster`
 ## Discovery calls, lead magnets, testimonials
 
 - [ ] Discovery call page (`discovery-call.html`): availability is placeholder. Connect a real calendar (Calendly, Cal.com, Google Calendar) before launch
-- [ ] Set `LEAD_ENDPOINT` in `page.js` so bookings and downloads reach your CRM. Until then leads are only saved in the visitor's own browser
+- [x] Forms connected to HubSpot via `leads.js` (demo form, bookings, downloads, popup)
+- [ ] Add your HubSpot `portalId` and `formId` to `leads.js` (steps in `HUBSPOT-SETUP.md`). Until then leads are only saved in the visitor's own browser
+- [ ] Send one test lead from each form and check it arrives in HubSpot
 - [ ] Lead magnets: 6 draft PDFs are in `downloads/`, written from the 6E deck with no statistics. Have Marketing and Product review the copy, and swap in real designed versions if you have them
 - [ ] Testimonials (homepage): replace the placeholder quotes with real, approved customer quotes and results. Add a customer story video
 - [ ] Add a privacy policy link to the forms (they say "agree to be contacted")
