@@ -1,0 +1,68 @@
+<!doctype html><html><body style="margin:0;background:#08143f">
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+const W=1920,H=1080,T=12,TAU=Math.PI*2;
+const c=document.getElementById('c'),g=c.getContext('2d');
+// seeded random so every frame sees the same world
+let s=7;const R=()=>(s=(s*16807)%2147483647)/2147483647;
+const gauss=()=>{let u=0;for(let i=0;i<6;i++)u+=R();return u/6-.5};
+// cities: clusters of sites on a ground plane (x: -1600..1600, z: 0..3200)
+const cities=[];for(let i=0;i<26;i++)cities.push({x:(R()-.5)*3400,z:-250+R()*3600,n:20+Math.floor(R()*110),r:80+R()*260});
+const sites=[];cities.forEach((ci,k)=>{for(let j=0;j<ci.n;j++)sites.push({x:ci.x+gauss()*ci.r*2.2,z:ci.z+gauss()*ci.r*2.2,b:.35+R()*.65,ph:R(),f:1+Math.floor(R()*3),city:k})});
+for(let i=0;i<500;i++)sites.push({x:(R()-.5)*4200,z:-300+R()*4500,b:.15+R()*.35,ph:R(),f:1+Math.floor(R()*2),city:-1});
+// faults: a few sites go amber then back to green, once per loop, staggered
+const faults=[];for(let i=0;i<9;i++){const ci=cities[Math.floor(R()*cities.length)];faults.push({x:ci.x+gauss()*ci.r,z:ci.z+gauss()*ci.r,t0:R(),len:.22+R()*.12})}
+// arcs between cities with travelling pulses, all periodic in T
+const arcs=[];for(let i=0;i<34;i++){const a=cities[Math.floor(R()*cities.length)],b=cities[Math.floor(R()*cities.length)];if(a===b)continue;
+  arcs.push({a,b,h:120+Math.hypot(a.x-b.x,a.z-b.z)*.17,off:R(),sp:1+Math.floor(R()*2),blue:R()<.35})}
+const stars=[];for(let i=0;i<160;i++)stars.push({x:R()*W,y:R()*H*.21,r:R()*1.2+.2,ph:R()});
+
+function cam(t){const p=t/T*TAU;return{yaw:Math.sin(p)*.09,cx:Math.sin(p)*140,cz:-900+Math.sin(p*2)*0+Math.cos(p)*90,h:620+Math.sin(p)*25}}
+function proj(C,x,y,z){// world -> screen. camera looks along +z, tilted down
+  let dx=x-C.cx,dz=z-C.cz;const cs=Math.cos(C.yaw),sn=Math.sin(C.yaw);
+  const rx=dx*cs-dz*sn,rz=dx*sn+dz*cs,ry=y-C.h;
+  const pitch=.22,cp=Math.cos(pitch),sp=Math.sin(pitch);
+  const yz=rz*cp-ry*sp,yy=rz*sp+ry*cp;// rotate down
+  if(yz<30)return null;const f=1100/yz;
+  return{x:W/2+rx*f,y:H*.45-yy*f,f,d:yz}}
+
+function dot(x,y,r,col,a){const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,`rgba(${col},${a})`);gr.addColorStop(1,`rgba(${col},0)`);g.fillStyle=gr;g.fillRect(x-r,y-r,2*r,2*r)}
+
+function draw(t){
+  const C=cam(t),ph=t/T;
+  // sky and horizon glow
+  let bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#050d2c');bg.addColorStop(.15,'#0b1c5c');bg.addColorStop(.225,'#1f4bc0');bg.addColorStop(.30,'#0d1d5a');bg.addColorStop(1,'#060f33');
+  g.fillStyle=bg;g.fillRect(0,0,W,H);
+  g.globalCompositeOperation='lighter';
+  dot(W*.62,H*.24,1000,'47,123,255',.16);
+  stars.forEach(st=>{const a=.25+.35*Math.sin(TAU*(ph*2+st.ph));g.fillStyle=`rgba(200,215,255,${Math.max(0,a)})`;g.fillRect(st.x+Math.sin(ph*TAU)*-20,st.y,st.r,st.r)});
+  // ground grid
+  g.lineWidth=1;
+  for(let gx=-2600;gx<=2600;gx+=200){g.beginPath();let first=true;for(let gz=-600;gz<=4600;gz+=100){const p=proj(C,gx,0,gz);if(!p)continue;first?g.moveTo(p.x,p.y):g.lineTo(p.x,p.y);first=false}
+    g.strokeStyle='rgba(82,140,255,.07)';g.stroke()}
+  for(let gz=-600;gz<=4600;gz+=200){g.beginPath();let first=true;for(let gx=-2600;gx<=2600;gx+=100){const p=proj(C,gx,0,gz);if(!p)continue;first?g.moveTo(p.x,p.y):g.lineTo(p.x,p.y);first=false}
+    const fade=Math.max(0,1-gz/4600);g.strokeStyle=`rgba(82,140,255,${.08*fade})`;g.stroke()}
+  // city halos
+  cities.forEach(ci=>{const p=proj(C,ci.x,0,ci.z);if(p)dot(p.x,p.y,ci.r*p.f*2.4,'82,213,106',.07)});
+  // sites
+  sites.forEach(si=>{const p=proj(C,si.x,0,si.z);if(!p||p.x<-20||p.x>W+20)return;
+    const tw=.75+.25*Math.sin(TAU*(ph*si.f+si.ph)),fog=Math.max(0,1-p.d/4800),a=si.b*tw*fog;
+    const r=Math.max(1.2,5*p.f);dot(p.x,p.y,r*3,'82,213,106',a*.45);g.fillStyle=`rgba(190,255,200,${a})`;g.fillRect(p.x-r*.3,p.y-r*.3,r*.6,r*.6)});
+  // arcs and pulses
+  arcs.forEach(ar=>{const pts=[];for(let i=0;i<=40;i++){const u=i/40,x=ar.a.x+(ar.b.x-ar.a.x)*u,z=ar.a.z+(ar.b.z-ar.a.z)*u,y=Math.sin(Math.PI*u)*ar.h;const p=proj(C,x,y,z);pts.push(p)}
+    const col=ar.blue?'47,123,255':'82,213,106';
+    g.beginPath();let st=false;pts.forEach(p=>{if(!p){st=false;return}st?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y);st=true});g.strokeStyle=`rgba(${col},.10)`;g.lineWidth=1;g.stroke();
+    const head=((ph*ar.sp+ar.off)%1)*1.3,tail=.16,at=u=>{const x=ar.a.x+(ar.b.x-ar.a.x)*u,z=ar.a.z+(ar.b.z-ar.a.z)*u;return proj(C,x,Math.sin(Math.PI*u)*ar.h,z)};
+    let prev=null;const N=30;for(let k=0;k<=N;k++){const u=head-tail*k/N;if(u<0||u>1){prev=null;continue}const q=at(u);if(!q){prev=null;continue}
+      if(prev){g.beginPath();g.moveTo(prev.x,prev.y);g.lineTo(q.x,q.y);g.strokeStyle=`rgba(${col},${.9*(1-k/N)})`;g.lineWidth=Math.max(1,3.2*q.f*(1-k/N));g.lineCap='round';g.stroke()}prev=q}
+    if(head<=1){const q=at(head);if(q)dot(q.x,q.y,18*Math.max(.5,q.f)+6,col,.55)}});
+  // faults: amber pulse, then resolved green ring
+  faults.forEach(fa=>{const p=proj(C,fa.x,0,fa.z);if(!p)return;let u=((ph-fa.t0)%1+1)%1;if(u>fa.len)return;u/=fa.len;
+    if(u<.55){const k=Math.sin(u/.55*Math.PI*4)*.5+.5;dot(p.x,p.y,34*p.f+14,'255,176,64',.35+.4*k);g.fillStyle='rgba(255,210,140,.9)';g.fillRect(p.x-2,p.y-2,4,4)}
+    else{const v=(u-.55)/.45;g.beginPath();g.arc(p.x,p.y,(10+60*v)*Math.max(.5,p.f),0,TAU);g.strokeStyle=`rgba(82,213,106,${.8*(1-v)})`;g.lineWidth=2;g.stroke();dot(p.x,p.y,24*p.f+10,'82,213,106',.6*(1-v))}});
+  g.globalCompositeOperation='source-over';
+  // vignette
+  const vg=g.createRadialGradient(W/2,H/2,H*.35,W/2,H/2,H*1.05);vg.addColorStop(0,'rgba(5,12,40,0)');vg.addColorStop(1,'rgba(5,12,40,.75)');g.fillStyle=vg;g.fillRect(0,0,W,H);
+}
+window.draw=draw;window.T=T;
+</script></body></html>

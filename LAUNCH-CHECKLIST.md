@@ -63,5 +63,6 @@ To drop a video in, add `data-src="videos/name.mp4"` (and optional `data-poster`
 - [ ] Popup (`popup.js`) opens once per visitor after 45 s, at 60% scroll, or on exit intent. Confirm those timings are right for you
 - [ ] Add a privacy policy link in the popup and forms
 
-## TEMPORARY hero video (must replace before launch)
-- `videos/hero.mp4` is a **placeholder copied from vistaenergy.com** (third-party copyright). Do NOT publish with it. Replace with own/licensed footage (or a generated clip) of the same name; no code change needed.
+## Hero video
+- [x] `videos/hero.mp4` replaced with an original animated loop (12 s, 1920x1080, 3.8 MB): a night map of connected locations, with faults flashing amber then resolving green. Source and re-render steps are in `videos/source/`.
+- [ ] Optional: swap for real command-centre footage later (same file name, no code change).
