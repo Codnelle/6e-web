@@ -88,8 +88,8 @@ Owner: Sales / Marketing.
 | 4.1 | Customer logos we have permission to show (5 or more), as SVG or PNG files | Customers ("Trusted by teams that run at scale") | 5 empty placeholder boxes | |
 | 4.2 | 3 real testimonials: quote, person's name or title, company type, and one result each | Customers | Demo quotes marked "Demo content" (e.g. "38% fewer site visits", "2x faster response") | |
 | 4.3 | Case studies, written or video (optional) | Customers, Resources | None. The chat says "being added" | |
-| 4.4 | Confirm the industries we serve: Data centres, Commercial buildings, Industrial & manufacturing, Energy & utilities, Infrastructure & transport, Telecom, Healthcare, Retail & banking | "Built for businesses that run on locations" strip, chat | From the deck; needs a check | Dan: five verticals (banking, data centres, multi-site retail, telecom towers, enterprise buildings) |
-| 4.5 | Confirm the 8 solutions are the ones to lead with (Data centres; Banks & retail; Smart buildings; Airports; Solar/BESS/DG; Chillers; ESG; Retail energy) | Solutions | From the deck | Telecom tower sites missing; Dan treats ATMs as part of banking |
+| 4.4 | Confirm the industries we serve: Data centres, Commercial buildings, Industrial & manufacturing, Energy & utilities, Infrastructure & transport, Telecom, Healthcare, Retail & banking | "Built for businesses that run on locations" strip, chat | From the deck; needs a check | Done: the strip now shows Dan's five verticals |
+| 4.5 | Confirm the 8 solutions are the ones to lead with (Data centres; Banks & retail; Smart buildings; Airports; Solar/BESS/DG; Chillers; ESG; Retail energy) | Solutions | From the deck | Done: Solutions rebuilt as Dan's five verticals (Banking & ATMs, Data centres, Multi-site retail, Telecom tower sites, Enterprise buildings) |
 
 ## 5. Videos and images
 

@@ -450,3 +450,13 @@ body.has-bar header#top{top:28px}
 @media(max-width:800px){.tstage{min-height:470px}.tq{grid-template-columns:1fr;grid-template-areas:"q" "c" "r";gap:22px}.tq blockquote::before{left:0;top:-.9em}.tq blockquote{padding-top:.5em}}
 
 .hero h1 span{display:block;white-space:nowrap}
+/* Solutions: five verticals (2 large + 3) */
+.sgrid.s5{grid-template-columns:repeat(6,1fr)}
+.sgrid.s5 .scard{grid-column:span 2}.sgrid.s5 .scard:nth-child(-n+2){grid-column:span 3}
+.sgrid.s5 .scard{transition-delay:0s}.sgrid.s5 .scard:nth-child(2),.sgrid.s5 .scard:nth-child(4){transition-delay:.08s}.sgrid.s5 .scard:nth-child(5){transition-delay:.16s}
+.scard{scroll-margin-top:110px}
+.stags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0}
+.stags li{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#33406b;border:1px solid rgba(8,20,63,.15);border-radius:999px;padding:4px 10px}
+@media(max-width:1100px){.sgrid.s5{grid-template-columns:repeat(2,1fr)}.sgrid.s5 .scard,.sgrid.s5 .scard:nth-child(-n+2){grid-column:auto}}
+@media(max-width:600px){.sgrid.s5{grid-template-columns:1fr}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
