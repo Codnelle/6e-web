@@ -66,5 +66,5 @@ To drop a video in, add `data-src="videos/name.mp4"` (and optional `data-poster`
 - [ ] Add a privacy policy link in the popup and forms
 
 ## Hero video
-- [x] `videos/hero.mp4` replaced with an original animated loop (12 s, 1920x1080, 3.8 MB): a night map of connected locations, with faults flashing amber then resolving green. Source and re-render steps are in `videos/source/`.
+- [x] `videos/hero.mp4` replaced with an original animated loop (12 s, 1920x1080, 4.5 MB): a city at blue hour with office towers, data centres, solar roofs and telecom towers, with green rooftop status lights. Source and re-render steps are in `videos/source/`.
 - [ ] Optional: swap for real command-centre footage later (same file name, no code change).
