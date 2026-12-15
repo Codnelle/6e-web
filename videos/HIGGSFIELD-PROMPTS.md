@@ -2,6 +2,8 @@
 
 The goal is a 20-second background loop in the style of a corporate energy-company hero: slow, cinematic drone footage at dusk, made up of five shots cut together, with no text or logos. The site dims and tints it navy, so shots should be rich but not busy.
 
+**Model:** use **Cinema Studio Video 3.0** (`cinematic_studio_3_0`), Higgsfield's cinema-grade model: 16:9, 1080p, 5 s, genre `auto`, audio off. A cheaper alternative is **Seedance 2.5** (`seedance_2_5`): mode `t2v`, 16:9, 1080p, 5 s, `generate_audio` off. To keep credit use low, make 480p drafts first and finalize only the ones you like.
+
 **Settings for every shot:** 16:9, 1080p or higher, 5 seconds, no audio. Use the slowest camera motion available. A drone or aerial preset suits shots 1–4; use a slow dolly-in for shot 5.
 
 **Add to the end of every prompt:**
