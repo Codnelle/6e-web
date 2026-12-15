@@ -1,12 +1,19 @@
 # Hero video source
 
-`hero.mp4` is an original animation drawn in `hero-city.html`: a city at blue hour with office towers, data centres with rooftop cooling units, solar roofs and telecom towers with blinking aviation lights. Mint-green status lights pulse on rooftops, as if each site is connected and watched 24x7. The camera drifts slowly. It's a 12 s seamless loop at 1920x1080, 25 fps, with no audio.
+`videos/hero.mp4` is 5 shots generated with Higgsfield (Cinema Studio Video 3.0, 1080p, 5 s each, no audio), using the prompts in `../HIGGSFIELD-PROMPTS.md`, then cut together by `edit.sh`:
 
-To re-render after changing the scene (needs Node with Playwright, and ffmpeg). The first command renders 14 s of frames; the second blends the last 2 s into the start so the loop has no jump:
+1. City skyline at blue hour (job 085d1d37-fee0-4b74-99ca-b33ec0a4a1e9)
+2. Data centre campus with rooftop cooling (job d9c4d819-f22c-425e-8044-53d1e194c0f0)
+3. Telecom tower at sunset (job 19049a47-6d90-4ff0-a3f8-a1cb4c222e3f)
+4. Solar farm at golden hour (job 7f6a51b7-a9d8-4acc-801e-455f73186f57)
+5. 24x7 command centre (job ab0790bd-af4d-4717-9fc1-5ba9bb9fccab)
+
+The clips are in the Higgsfield workspace's generation history. The final video is an 18 s seamless loop at 1920x1080, 25 fps, 7.4 MB, with 0.8 s crossfades, a light cool grade, no audio, and the end fading back into the start. `videos/hero-poster.jpg` is the still shown before the video loads.
+
+To re-cut: download the 5 clips as `s1.mp4` … `s5.mp4` into a folder, run `./edit.sh FOLDER`, then compress:
 
 ```bash
-node render.js full frames 14
-ffmpeg -framerate 25 -i frames/f%04d.jpg -filter_complex "[0]split[a][b];[a]trim=start_frame=0:end_frame=300,setpts=PTS-STARTPTS[main];[b]trim=start_frame=300:end_frame=350,setpts=PTS-STARTPTS[tail];[main]split[m1][m2];[m1]trim=start_frame=0:end_frame=50,setpts=PTS-STARTPTS[head];[m2]trim=start_frame=50,setpts=PTS-STARTPTS[rest];[tail][head]blend=all_expr='A*(1-N/50)+B*(N/50)'[x];[x][rest]concat=n=2:v=1[v]" -map "[v]" -c:v libx264 -preset slow -crf 21 -pix_fmt yuv420p -movflags +faststart -an ../hero.mp4
+ffmpeg -i FOLDER/hero.mp4 -c:v libx264 -preset slow -crf 25 -maxrate 3.4M -bufsize 6.8M -pix_fmt yuv420p -movflags +faststart -an hero.mp4
 ```
 
-To preview one still at a given second: `node render.js preview prev 4`.
+To change a shot, regenerate it in Higgsfield with its prompt, replace that clip and re-run.
