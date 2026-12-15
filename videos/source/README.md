@@ -1,3 +1,5 @@
+> **Live now:** the 6-shot portfolio cut (restored from commit 9cf8fb8). The Vista-style and night-shift cuts below were rejected; kept for reference only.
+
 # Hero film: Vista-style location film (current)
 
 Modelled on the vistaenergy.com hero (15 s loop, ~2.5 s shots, wide aerials, one anonymous hard-hat hero, golden/blue hour).
