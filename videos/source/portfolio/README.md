@@ -27,3 +27,5 @@ The live-action clips above were replaced. The tour now uses five product-only i
 | 03 ScaleData | illustrated/03-data.png | 9ff14094-539d-4dbb-b808-8eeb7154cd49 |
 | 04 Applications | illustrated/04-apps.png | 3c969815-74c6-4add-ac2d-8d305711cd70 |
 | 05 Command centre | illustrated/05-command.png | 3d2c403b-7b1d-43ac-8025-d48dc62c8f01 |
+
+01 Devices now uses a real Higgsfield animation (cinematic_studio_3_0, 5 s, 720p, same still as start and end frame, job 1deb7974-b060-492e-902a-f17d8c9c1d11), raw in `illustrated/01-devices-motion-raw.mp4`. Clips 02–05 still use the free drift.
