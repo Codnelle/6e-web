@@ -32,5 +32,5 @@ The live-action clips above were replaced. The tour now uses five product-only i
 
 ## Current version (live): Devices video + Magnific stills
 
-- 01 Devices: Higgsfield animation (see above).
+- 01 Devices: Magnific still (`magnific/01-devices.jpg`). The Higgsfield motion clip is kept in `illustrated/01-devices-motion-raw.mp4` but no longer used.
 - 02–05: still images made in Magnific (free plan), shown as plain images in the tour. Sources in `magnific/`; 02 and 03 were remade from the earlier illustrated stills so the products match the deck (`02-edge-v2.jpg`, `03-data-v2.jpg`). The first 02/03 attempts (`02-edge.jpg`, `03-data.jpg`) had the wrong products and are not used.
