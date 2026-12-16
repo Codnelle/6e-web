@@ -12,7 +12,9 @@ function close(){el.classList.remove('open');set('pop_done','1');prev&&prev.focu
 el.querySelector('.px').onclick=close;el.addEventListener('click',e=>{if(e.target===el)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&el.classList.contains('open'))close()});
 el.querySelector('#pf').addEventListener('submit',async e=>{e.preventDefault();if(!await window.submitLead(e.target,{type:'lead_magnet',resource:TITLE,source:'popup',...Object.fromEntries(new FormData(e.target))}))return;set('pop_done','1');el.querySelector('#p1').hidden=true;el.querySelector('#p2').hidden=false});
 // slim announcement bar instead of auto-popup; click opens the form modal
-if(!get('bar_x')){const bar=document.createElement('div');bar.className='abar';
+// Parked for now: set SHOW_BAR=true to bring the Free Playbook bar back.
+const SHOW_BAR=false;
+if(SHOW_BAR&&!get('bar_x')){const bar=document.createElement('div');bar.className='abar';
 bar.innerHTML='<a href="#" data-open-playbook><b>Free playbook</b> The Multi-Site Audit Playbook: find where your locations lose money and uptime <span>Get it &rarr;</span></a><button aria-label="Dismiss">&times;</button>';
 document.body.prepend(bar);document.body.classList.add('has-bar');
 bar.querySelector('button').onclick=()=>{bar.remove();document.body.classList.remove('has-bar');set('bar_x','1')}}
