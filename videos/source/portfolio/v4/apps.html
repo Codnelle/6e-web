@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1600px;height:900px;overflow:hidden;font-family:"Titillium Web",sans-serif;color:#e8ecf8;
+ background:radial-gradient(900px 520px at 58% 46%,#16307f 0%,#0d1d5a 45%,#08143f 100%);position:relative}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 55% 50%,#000 30%,transparent 75%)}
+.win{position:absolute;left:120px;top:118px;width:1040px;height:664px;border-radius:18px;background:#0a1647;border:1px solid rgba(255,255,255,.12);
+ box-shadow:0 40px 120px rgba(0,0,0,.55),0 0 0 1px rgba(82,213,106,.06);overflow:hidden;display:flex}
+.side{width:210px;background:#081240;border-right:1px solid rgba(255,255,255,.08);padding:22px 18px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:.06em;font-size:17px;margin-bottom:26px}
+.brand i{width:12px;height:12px;border-radius:50%;background:#52d56a;box-shadow:0 0 12px #52d56a}
+.nav div{font-size:14px;color:#9aa6c7;padding:8px 10px;border-radius:8px;margin-bottom:3px;display:flex;align-items:center;gap:10px}
+.nav div b{width:7px;height:7px;border-radius:2px;background:#3a4a86}
+.nav .on{background:rgba(82,213,106,.12);color:#e8ecf8}.nav .on b{background:#52d56a}
+.lab{font-size:11px;letter-spacing:.18em;color:#5f6c97;margin:18px 10px 8px;text-transform:uppercase}
+.main{flex:1;padding:24px 28px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.top h1{font-weight:300;font-size:26px}.top span{font-size:13px;color:#9aa6c7}
+.pill{font-size:12px;padding:5px 12px;border-radius:99px;border:1px solid rgba(82,213,106,.4);color:#52d56a}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.k{background:#0f1f5e;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:14px 16px}
+.k small{font-size:12px;color:#9aa6c7;letter-spacing:.04em}.k div{font-size:30px;font-weight:300;margin-top:2px}
+.k em{font-style:normal;font-size:12px;color:#52d56a}
+.row{display:grid;grid-template-columns:1.6fr 1fr;gap:14px}
+.card{background:#0f1f5e;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:14px 16px}
+.card h3{font-size:14px;font-weight:600;margin-bottom:8px;display:flex;justify-content:space-between}
+.card h3 span{font-weight:400;color:#9aa6c7;font-size:12px}
+.site{display:flex;align-items:center;justify-content:space-between;font-size:13px;padding:8px 0;border-top:1px solid rgba(255,255,255,.06)}
+.site:first-of-type{border-top:0}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:9px;background:#52d56a}
+.dot.w{background:#f5b642}.site span{color:#9aa6c7}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.app{background:#0f1f5e;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:12px 14px;font-size:13px}
+.app b{display:block;font-size:20px;font-weight:300;margin-top:2px}
+.bar{height:4px;border-radius:4px;background:#1c2d70;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:#52d56a}
+/* phone */
+.ph{position:absolute;left:1180px;top:220px;width:270px;height:556px;border-radius:40px;background:#050b2a;border:2px solid #2a3a78;
+ box-shadow:0 40px 100px rgba(0,0,0,.6);padding:14px}
+.scr{width:100%;height:100%;border-radius:28px;background:#0a1647;overflow:hidden;padding:44px 16px 16px;position:relative}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:84px;height:22px;border-radius:20px;background:#050b2a}
+.ph h4{font-weight:300;font-size:20px;margin-bottom:4px}.ph p{font-size:12px;color:#9aa6c7;margin-bottom:14px}
+.al{background:#13245f;border:1px solid rgba(245,182,66,.45);border-radius:14px;padding:12px 13px;margin-bottom:10px}
+.al small{font-size:11px;letter-spacing:.12em;color:#f5b642}.al div{font-size:15px;margin:3px 0 2px}.al span{font-size:12px;color:#9aa6c7}
+.btn{margin-top:10px;background:#52d56a;color:#08143f;font-weight:700;font-size:13px;text-align:center;border-radius:10px;padding:8px}
+.ok{background:#0f1f5e;border:1px solid rgba(82,213,106,.35);border-radius:14px;padding:12px 13px;font-size:13px;margin-bottom:10px}
+.ok b{color:#52d56a;font-weight:600}
+.glow{position:absolute;left:520px;top:780px;width:700px;height:80px;background:radial-gradient(ellipse,rgba(82,213,106,.22),transparent 70%);filter:blur(10px)}
+</style></head><body>
+<div class="grid"></div><div class="glow"></div>
+<div class="win">
+ <div class="side">
+  <div class="brand"><i></i>UNiLENZ</div>
+  <div class="nav">
+   <div class="on"><b></b>Portfolio</div><div><b></b>Sites</div><div><b></b>Alerts</div><div><b></b>Reports</div>
+   <div class="lab">Applications</div>
+   <div><b></b>BMS</div><div><b></b>EMS</div><div><b></b>DCIM</div><div><b></b>HVAC &amp; cooling</div><div><b></b>Battery health</div><div><b></b>Fire &amp; life safety</div><div><b></b>CCTV analytics</div>
+  </div>
+ </div>
+ <div class="main">
+  <div class="top"><div><h1>Portfolio overview</h1><span>All sites · live</span></div><div class="pill">● Live</div></div>
+  <div class="kpis">
+   <div class="k"><small>Sites online</small><div>246 / 248</div><em>2 need attention</em></div>
+   <div class="k"><small>Energy today</small><div>18.4 MWh</div><em>−6% vs last week</em></div>
+   <div class="k"><small>Open alerts</small><div>3</div><em>All acknowledged</em></div>
+   <div class="k"><small>Uptime, 30 days</small><div>99.98%</div><em>On target</em></div>
+  </div>
+  <div class="row">
+   <div class="card"><h3>Energy, last 7 days <span>kWh</span></h3>
+    <svg width="100%" height="196" viewBox="0 0 560 196" preserveAspectRatio="none">
+     <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#52d56a" stop-opacity=".35"/><stop offset="1" stop-color="#52d56a" stop-opacity="0"/></linearGradient></defs>
+     <g stroke="rgba(255,255,255,.06)"><line x1="0" y1="40" x2="560" y2="40"/><line x1="0" y1="90" x2="560" y2="90"/><line x1="0" y1="140" x2="560" y2="140"/></g>
+     <path d="M0,120 C40,100 70,70 110,82 S180,130 220,108 S290,52 330,64 S400,118 440,96 S510,58 560,70 L560,196 L0,196Z" fill="url(#g)"/>
+     <path d="M0,120 C40,100 70,70 110,82 S180,130 220,108 S290,52 330,64 S400,118 440,96 S510,58 560,70" fill="none" stroke="#52d56a" stroke-width="3"/>
+     <path d="M0,150 C50,140 90,128 140,134 S230,150 280,138 S370,112 420,124 S500,140 560,128" fill="none" stroke="#2f7bff" stroke-width="2.5" stroke-dasharray="6 6" opacity=".8"/>
+    </svg>
+   </div>
+   <div class="card"><h3>Sites <span>by status</span></h3>
+    <div class="site"><div><i class="dot w"></i>Site 114 · Telecom</div><span>DG fuel low</span></div>
+    <div class="site"><div><i class="dot w"></i>Site 087 · Data centre</div><span>Rack temp high</span></div>
+    <div class="site"><div><i class="dot"></i>Site 052 · Retail</div><span>Normal</span></div>
+    <div class="site"><div><i class="dot"></i>Site 031 · Bank branch</div><span>Normal</span></div>
+    <div class="site"><div><i class="dot"></i>Site 019 · Factory</div><span>Normal</span></div>
+   </div>
+  </div>
+  <div class="apps">
+   <div class="app">Battery health<b>96% healthy</b><div class="bar"><i style="width:96%"></i></div></div>
+   <div class="app">HVAC &amp; cooling<b>PUE 1.42</b><div class="bar"><i style="width:72%"></i></div></div>
+   <div class="app">Power quality<b>0.98 PF</b><div class="bar"><i style="width:88%"></i></div></div>
+  </div>
+ </div>
+</div>
+<div class="ph"><div class="scr"><div class="notch"></div>
+ <h4>Alerts</h4><p>UNiLENZ mobile</p>
+ <div class="al"><small>WARNING</small><div>DG fuel low</div><span>Site 114 · Telecom · 2 min ago</span><div class="btn">Acknowledge</div></div>
+ <div class="ok"><b>✓ Resolved</b><br><span style="color:#9aa6c7;font-size:12px">Rack temp · Site 087 · Command centre</span></div>
+ <div class="ok"><b>✓ Resolved</b><br><span style="color:#9aa6c7;font-size:12px">UPS on battery · Site 052</span></div>
+</div></div>
+</body></html>
