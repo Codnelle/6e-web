@@ -145,7 +145,7 @@
       <div class="rail"><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i></div>
     </div>
     <div class="vstage">
-      <div class="vwrap" data-s="1"><div class="vph" data-label="Devices: sensors, cameras and meters"></div><div class="chips2"><span>Environmental</span><span>Thermal</span><span>Electrical</span><span>AI cameras</span><span>Gateways</span></div></div>
+      <div class="vwrap" data-s="1"><div class="vph" data-label="Devices: sensors, cameras and meters" data-src="videos/portfolio/01-devices.mp4" data-ambient="1" data-poster="videos/portfolio/01-devices-poster.jpg"></div><div class="chips2"><span>Environmental</span><span>Thermal</span><span>Electrical</span><span>AI cameras</span><span>Gateways</span></div></div>
       <div class="vwrap" data-s="2"><div class="vph" data-label="SCALE X: the intelligent edge"></div><div class="chips2"><span>BACnet</span><span>Modbus</span><span>OPC UA</span><span>SNMP</span><span>MQTT</span><span>140+ protocols</span></div></div>
       <div class="vwrap" data-s="3"><div class="vph" data-label="ScaleData: the unified data platform"></div><div class="chips2"><span>Ingest</span><span>Validate</span><span>Normalise</span><span>Contextualise</span><span>50B+ data points a month</span></div></div>
       <div class="vwrap" data-s="4"><div class="vph" data-label="Tryxi: the AI engine (in development)"></div><div class="chips2"><span>Predict</span><span>Prescribe</span><span>Root cause</span><span>Governed actions</span></div></div>
@@ -354,7 +354,7 @@ const bar=document.getElementById('bar');
 addEventListener('scroll',()=>{bar.style.transform='scaleX('+(scrollY/(document.documentElement.scrollHeight-innerHeight))+')'},{passive:true});
 // video placeholders. To use a real video, set data-src on the .vph element, e.g. <div class="vph" data-src="videos/scalex.mp4" data-poster="videos/scalex.jpg">
 document.querySelectorAll('.vph').forEach(v=>{
-  if(v.dataset.src){const m=document.createElement('video');m.src=v.dataset.src;if(v.dataset.poster)m.poster=v.dataset.poster;m.muted=true;m.loop=true;m.playsInline=true;m.autoplay=true;m.controls=true;v.textContent='';v.appendChild(m);return}
+  if(v.dataset.src){const m=document.createElement('video');m.src=v.dataset.src;if(v.dataset.poster)m.poster=v.dataset.poster;m.muted=true;m.loop=true;m.playsInline=true;m.autoplay=true;m.controls=!v.dataset.ambient;v.textContent='';v.setAttribute('aria-label',v.dataset.label);v.appendChild(m);return}
   v.innerHTML='<div><div class="play"></div><small>Product video</small><span class="t">'+v.dataset.label+'</span></div>'});
 // scroll-pinned walkthroughs
 const pins=[...document.querySelectorAll('[data-pin]')];
