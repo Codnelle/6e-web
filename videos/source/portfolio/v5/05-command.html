@@ -1,0 +1,40 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css"></head><body><div class="grid"></div>
+<div class="win"><div class="bar"><div class="brand"><i></i>UNiLENZ</div><div class="tabs"><span class=""><b>01</b>Devices</span><span class=""><b>02</b>Edge</span><span class=""><b>03</b>Data</span><span class=""><b>04</b>Applications</span><span class="on"><b>05</b>Command centre</span></div><div class="live">● Live</div></div>
+<div class="body"><style>
+.cols{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;flex:1}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:#08143f}
+.inc{border-color:rgba(245,182,66,.45)}
+.inc small{font-size:13px;letter-spacing:.14em;color:#f5b642}.inc h3{font-weight:300;font-size:28px;margin:4px 0 2px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.kv div{background:#0a1647;border-radius:10px;padding:10px 13px;font-size:14px;color:#9aa6c7}.kv b{display:block;font-size:19px;font-weight:400;color:#e8ecf8}
+.sla{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.sla div{font-size:14px;color:#9aa6c7}.sla b{display:block;font-size:26px;font-weight:300;color:#52d56a}
+.tl{position:relative;padding-left:34px}
+.tl::before{content:"";position:absolute;left:11px;top:10px;bottom:10px;width:2px;background:#52d56a}
+.ev{position:relative;margin-bottom:11px;background:#0a1647;border-radius:12px;padding:10px 16px}
+.ev::before{content:"";position:absolute;left:-29px;top:15px;width:12px;height:12px;border-radius:50%;background:#52d56a}
+.ev .h{display:flex;justify-content:space-between;font-size:17px;font-weight:600}
+.ev .h span{font-weight:400;font-size:14px;color:#9aa6c7}
+.ev p{font-size:15px;color:#9aa6c7}.ev p b{color:#e8ecf8}
+.ev.last{box-shadow:inset 0 0 0 1px rgba(82,213,106,.5)}.ev.last .h{color:#52d56a}
+</style>
+<div class="head"><div><h1>The 24x7 command centre</h1><p>Real people on watch, with runbooks and remote diagnostics</p></div>
+ <div style="display:flex;align-items:center;gap:10px" class="m">On shift now <div class="av" style="background:#52d56a">AK</div><div class="av" style="background:#7fb2ff">RS</div><div class="av" style="background:#f5b642">MD</div></div></div>
+<div class="cols">
+ <div style="display:flex;flex-direction:column">
+  <div class="card inc"><small>WARNING · P2</small><h3>Rack inlet temperature high</h3><div class="m">Site 087 · Data centre · Rack B4</div>
+   <div class="kv"><div>Reading<b>31.8 °C</b></div><div>Threshold<b>30 °C</b></div><div>Cause<b>CRAC-2 fan fault</b></div><div>Owner<b>Asha K.</b></div></div></div>
+  <div class="card sla"><div>Acknowledged<b>42 s</b></div><div>Resolved<b>18 min</b></div><div>Night call-out<b style="color:#e8ecf8">Avoided</b></div></div>
+ </div>
+ <div class="card"><div class="lab" style="margin-bottom:14px">What the team did</div>
+  <div class="tl">
+   <div class="ev"><div class="h">Alert raised <span class="mono">02:14:06</span></div><p>Inlet temp 31.8 °C on Rack B4</p></div>
+   <div class="ev"><div class="h">Acknowledged <span class="mono">02:14:48</span></div><p><b>Asha K.</b> picked it up in under a minute</p></div>
+   <div class="ev"><div class="h">Runbook <span class="mono">02:15:30</span></div><p>“High rack temperature”: check cooling first</p></div>
+   <div class="ev"><div class="h">Remote diagnostics <span class="mono">02:19:12</span></div><p>CRAC-2 fan stopped · load moved to CRAC-3</p></div>
+   <div class="ev last"><div class="h">Resolved · repair dispatched <span class="mono">02:32:40</span></div><p>Back to 24.6 °C · fan fix booked for day shift</p></div>
+  </div></div>
+</div>
+</div></div></body></html>

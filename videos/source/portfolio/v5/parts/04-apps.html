@@ -1,0 +1,36 @@
+<style>
+.cols{display:grid;grid-template-columns:230px 1fr 270px;gap:18px;flex:1;min-height:0}
+.nav div{font-size:16px;color:#9aa6c7;padding:7px 12px;border-radius:9px;display:flex;align-items:center;gap:10px}
+.nav div b{width:8px;height:8px;border-radius:2px;background:#3a4a86}
+.nav .on{background:rgba(82,213,106,.14);color:#e8ecf8}.nav .on b{background:#52d56a}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+.kp .card small{font-size:14px;color:#9aa6c7}.kp .card div{font-size:30px;font-weight:300}
+.ph{background:#050b2a;border:2px solid #2a3a78;border-radius:36px;padding:12px}
+.scr{background:#0a1647;border-radius:26px;height:100%;padding:34px 16px 16px;position:relative}
+.scr::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:76px;height:18px;border-radius:12px;background:#050b2a}
+.al{background:#13245f;border:1px solid rgba(245,182,66,.45);border-radius:14px;padding:12px 14px;margin-top:12px}
+.al small{font-size:12px;letter-spacing:.12em;color:#f5b642}.al div{font-size:16px}.al span{font-size:13px;color:#9aa6c7}
+.btn{margin-top:10px;background:#52d56a;color:#08143f;font-weight:700;font-size:14px;text-align:center;border-radius:10px;padding:8px}
+.okk{background:#0f1f5e;border:1px solid rgba(82,213,106,.35);border-radius:14px;padding:11px 14px;margin-top:10px;font-size:14px}
+</style>
+<div class="head"><div><h1>Applications for every asset</h1><p>Configure, don't build: one dashboard and one mobile app</p></div><div class="m" style="font-size:15px">All sites</div></div>
+<div class="cols">
+ <div class="card nav" style="padding:14px 10px"><div class="lab" style="margin:0 12px 8px">Applications</div>
+  <div class="on"><b></b>DCIM</div><div><b></b>BMS</div><div><b></b>EMS</div><div><b></b>HVAC &amp; cooling</div><div><b></b>Battery health</div><div><b></b>Power quality</div><div><b></b>Fire &amp; life safety</div><div><b></b>Access control</div><div><b></b>CCTV analytics</div><div><b></b>Solar &amp; BESS</div></div>
+ <div style="display:flex;flex-direction:column;min-height:0">
+  <div class="kp"><div class="card"><small>Sites online</small><div>246 / 248</div></div><div class="card"><small>Open alerts</small><div class="a">3</div></div><div class="card"><small>Uptime, 30 days</small><div class="g">99.98 %</div></div></div>
+  <div class="card" style="flex:1"><div style="display:flex;justify-content:space-between;font-weight:600;font-size:17px">Rack inlet temperature, Site 087<span class="m" style="font-weight:400;font-size:14px">last 24 h · °C</span></div>
+   <svg width="100%" height="250" viewBox="0 0 600 250" preserveAspectRatio="none" style="margin-top:8px">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#52d56a" stop-opacity=".35"/><stop offset="1" stop-color="#52d56a" stop-opacity="0"/></linearGradient></defs>
+    <g stroke="rgba(255,255,255,.07)"><line x1="0" y1="50" x2="600" y2="50"/><line x1="0" y1="125" x2="600" y2="125"/><line x1="0" y1="200" x2="600" y2="200"/></g>
+    <line x1="0" y1="80" x2="600" y2="80" stroke="#f5b642" stroke-dasharray="6 6" stroke-width="1.5" opacity=".8"/>
+    <path d="M0,160 C60,150 100,170 160,155 S250,140 300,120 S350,60 380,62 S420,130 470,150 S560,155 600,150 L600,250 L0,250Z" fill="url(#g)"/>
+    <path d="M0,160 C60,150 100,170 160,155 S250,140 300,120 S350,60 380,62 S420,130 470,150 S560,155 600,150" fill="none" stroke="#52d56a" stroke-width="3"/>
+   </svg>
+   <div class="m" style="font-size:14px">Dashed line: 30 °C alert threshold</div></div>
+ </div>
+ <div class="ph"><div class="scr"><div style="font-size:20px;font-weight:300">Alerts</div><div class="m" style="font-size:13px">UNiLENZ mobile</div>
+  <div class="al"><small>WARNING</small><div>Rack temp high</div><span>Site 087 · Rack B4</span><div class="btn">Acknowledge</div></div>
+  <div class="okk"><b class="g">✓ Resolved</b><br><span class="m">DG fuel low · Site 114</span></div>
+  <div class="okk"><b class="g">✓ Resolved</b><br><span class="m">UPS on battery · Site 052</span></div></div></div>
+</div>

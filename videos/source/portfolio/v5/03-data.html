@@ -1,0 +1,36 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css"></head><body><div class="grid"></div>
+<div class="win"><div class="bar"><div class="brand"><i></i>UNiLENZ</div><div class="tabs"><span class=""><b>01</b>Devices</span><span class=""><b>02</b>Edge</span><span class="on"><b>03</b>Data</span><span class=""><b>04</b>Applications</span><span class=""><b>05</b>Command centre</span></div><div class="live">● Live</div></div>
+<div class="body"><style>
+.cols{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:18px;flex:1}
+.src{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid rgba(255,255,255,.07)}
+.src:first-of-type{border-top:0}
+.src .ic{width:40px;height:40px;border-radius:10px}
+.src b{display:block;font-weight:600;font-size:16px}.src span{font-size:14px;color:#9aa6c7}
+.core{border-color:rgba(82,213,106,.4);box-shadow:0 0 60px rgba(82,213,106,.08)}
+.core h2{font-weight:300;font-size:30px}.core h2 span{font-size:16px;color:#9aa6c7;margin-left:8px}
+.stp{display:flex;gap:14px;align-items:center;background:#0a1647;border-radius:12px;padding:12px 16px;margin-top:11px}
+.stp i{font-style:normal;width:32px;height:32px;border-radius:50%;border:1.5px solid #52d56a;color:#52d56a;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.stp b{font-weight:600;font-size:17px;display:block}.stp .mono{font-size:14px;color:#b8c3e6}
+.tree div{display:flex;align-items:center;gap:9px;font-size:16px;line-height:2}.tree div::before{content:"";width:8px;height:8px;border-radius:2px;background:#52d56a}
+</style>
+<div class="head"><div><h1>ScaleData, one trusted foundation</h1><p>Machine and business data, cleaned and mapped to the right asset</p></div><div class="m" style="font-size:15px">50B+ data points a month</div></div>
+<div class="cols">
+ <div class="card"><div class="lab" style="margin-bottom:8px">Comes in from</div>
+  <div class="src"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#52d56a" stroke-width="2"><path d="M12 3v10"/><circle cx="12" cy="17" r="4"/></svg></div><div><b>Sensors &amp; meters</b><span>via SCALE X</span></div></div>
+  <div class="src"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#52d56a" stroke-width="2"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="m16 11 5-3v8l-5-3"/></svg></div><div><b>Cameras</b><span>events, analytics</span></div></div>
+  <div class="src"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#52d56a" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8"/></svg></div><div><b>BMS &amp; controllers</b><span>existing equipment</span></div></div>
+  <div class="src"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#52d56a" stroke-width="2"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/></svg></div><div><b>Business systems</b><span>ERP, ticketing, billing</span></div></div></div>
+ <div class="card core"><h2>One reading, start to finish</h2>
+  <div class="stp"><i>1</i><div><b>Ingest</b><span class="mono">sensor 7F2 · temp_raw=0x1A3F</span></div></div>
+  <div class="stp"><i>2</i><div><b>Validate</b><span class="mono">in range <span class="g">✓</span> · spikes &amp; gaps <span class="a">flagged</span></span></div></div>
+  <div class="stp"><i>3</i><div><b>Normalise</b><span class="mono">temperature = <span class="g">27.4 °C</span></span></div></div>
+  <div class="stp"><i>4</i><div><b>Contextualise</b><span class="mono">Site 087 › Rack B4 › Inlet temp</span></div></div></div>
+ <div class="card"><div class="lab" style="margin-bottom:10px">One data model</div>
+  <div class="tree"><div>Site 087 · Data centre</div><div style="padding-left:18px">Rack B4</div><div style="padding-left:36px">Inlet temp · 27.4 °C</div></div>
+  <div class="lab" style="margin:24px 0 12px">Runs where you choose</div>
+  <span class="chip">Private cloud</span><span class="chip">Public cloud</span><span class="chip">On-premises</span>
+  <div style="margin-top:12px;font-size:17px;font-weight:600">You own your data.</div></div>
+</div>
+</div></div></body></html>

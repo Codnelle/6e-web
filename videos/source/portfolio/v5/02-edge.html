@@ -1,0 +1,34 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css"></head><body><div class="grid"></div>
+<div class="win"><div class="bar"><div class="brand"><i></i>UNiLENZ</div><div class="tabs"><span class=""><b>01</b>Devices</span><span class="on"><b>02</b>Edge</span><span class=""><b>03</b>Data</span><span class=""><b>04</b>Applications</span><span class=""><b>05</b>Command centre</span></div><div class="live">● Live</div></div>
+<div class="body"><style>
+.cols{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:18px;flex:1}
+.cn .row b{font-weight:400;color:#52d56a;font-size:15px}
+.sx{border-color:rgba(82,213,106,.4);box-shadow:0 0 60px rgba(82,213,106,.08)}
+.sx h2{font-weight:300;font-size:30px}.sx h2 span{font-size:16px;color:#9aa6c7;margin-left:8px}
+.st{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:16px 0 18px}
+.st div{background:#0a1647;border-radius:12px;padding:12px 14px;font-size:14px;color:#9aa6c7}.st b{display:block;font-size:24px;font-weight:300;color:#e8ecf8}
+.ev{background:#0a1647;border-radius:12px;padding:14px 16px;margin-bottom:10px;font-size:16px;line-height:1.5}
+.ev .mono{font-size:14px;color:#7d8ab5}
+.ar{color:#52d56a;font-weight:600}
+</style>
+<div class="head"><div><h1>SCALE X, the intelligent edge</h1><p>Local intelligence and real-time decisions at the site</p></div><div class="m" style="font-size:15px">Site 087 · edge node</div></div>
+<div class="cols">
+ <div class="card cn"><div class="lab" style="margin-bottom:10px">Connects over</div>
+  <div class="row"><div><i class="dot"></i>Wi-Fi</div><b>Connected</b></div>
+  <div class="row"><div><i class="dot"></i>Cellular</div><b>Connected</b></div>
+  <div class="row"><div><i class="dot"></i>LoRa</div><b>Connected</b></div>
+  <div class="row"><div><i class="dot"></i>Ethernet</div><b>Connected</b></div>
+  <div class="lab" style="margin:22px 0 8px">If the cloud link drops</div>
+  <div style="font-size:16px;line-height:1.5" class="m">Rules keep running on site. Data is buffered and sent when the link returns.</div></div>
+ <div class="card sx"><h2>Decided on site<span>no cloud round-trip</span></h2>
+  <div class="st"><div>Local rules<b>24</b></div><div>Avg decision<b>38 ms</b></div><div>Devices<b>123</b></div></div>
+  <div class="ev"><div class="mono">02:14:06 · Rack B4</div>Inlet temp <b class="a">31.8 °C</b> &gt; 30 °C <span class="ar">→ start CRAC-3</span></div>
+  <div class="ev"><div class="mono">01:52:40 · DG room</div>Fuel level <b class="a">18 %</b> <span class="ar">→ alert command centre</span></div>
+  <div class="ev"><div class="mono">01:07:13 · Entrance</div>Door open after hours <span class="ar">→ camera clip + alarm</span></div></div>
+ <div class="card"><div class="lab" style="margin-bottom:14px">Speaks</div>
+  <span class="chip">BACnet</span><span class="chip">Modbus</span><span class="chip">OPC UA</span><span class="chip">SNMP</span><span class="chip">MQTT</span>
+  <div style="margin-top:14px;font-size:40px;font-weight:300">140+</div><div class="m">protocols, so existing equipment from any maker plugs in</div></div>
+</div>
+</div></div></body></html>

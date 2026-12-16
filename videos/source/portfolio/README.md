@@ -40,3 +40,8 @@ Folder `v3/`. Live files come from: 01-devices.jpg, 02-edge.jpg, 03-data-b.png, 
 Steps 03, 04 and 05 replaced in v4: `v4/data.html`, `v4/apps.html`, `v4/people.html` rendered with Playwright at 2x, downsized to 1600x900 (`v4/*.jpg`), linked `?v=4`. Figures and names in them are illustrative examples.
 (resized, JPEG q82, into `videos/portfolio/`, linked with `?v=3`). `01-devices-b.jpg`, `03-data.png`, `05-command.png` are unused retries/firsts.
 References: `ref-deck-devices.png` (Devices), `magnific/02-edge-v2.jpg` (Edge).
+
+## v5 (live): one coded set for all five steps
+Folder `v5/`: `base.css` (shared window, tabs, colours), `parts/NN-*.html` (each screen's content), `build.py` (wraps parts in the shared
+window and renders 1600x900 JPGs; run `SHOT=path/to/shot.js python3 build.py`, shot.js = Playwright screenshot at 2x).
+All five follow one example incident at Site 087 (Rack B4 inlet temp). Figures, names and times are illustrative, not real data.
