@@ -469,3 +469,4 @@ body.has-bar header#top{top:28px}
 @media(max-width:900px){.smore-g{grid-template-columns:1fr 1fr}}@media(max-width:600px){.smore-g{grid-template-columns:1fr}}
 .vph:has(video)::before{display:none}.vph:has(video){cursor:default}
 .vwrap .vph[data-ambient]{height:auto;aspect-ratio:16/9}
+.vph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.vph:has(img)::before{display:none}.vph:has(img){cursor:default}

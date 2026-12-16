@@ -29,3 +29,8 @@ The live-action clips above were replaced. The tour now uses five product-only i
 | 05 Command centre | illustrated/05-command.png | 3d2c403b-7b1d-43ac-8025-d48dc62c8f01 |
 
 01 Devices now uses a real Higgsfield animation (cinematic_studio_3_0, 5 s, 720p, same still as start and end frame, job 1deb7974-b060-492e-902a-f17d8c9c1d11), raw in `illustrated/01-devices-motion-raw.mp4`. Clips 02–05 still use the free drift.
+
+## Current version (live): Devices video + Magnific stills
+
+- 01 Devices: Higgsfield animation (see above).
+- 02–05: still images made in Magnific (free plan), shown as plain images in the tour. Sources in `magnific/`; 02 and 03 were remade from the earlier illustrated stills so the products match the deck (`02-edge-v2.jpg`, `03-data-v2.jpg`). The first 02/03 attempts (`02-edge.jpg`, `03-data.jpg`) had the wrong products and are not used.
