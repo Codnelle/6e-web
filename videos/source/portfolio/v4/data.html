@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1600px;height:900px;overflow:hidden;font-family:"Titillium Web",sans-serif;color:#e8ecf8;
+ background:radial-gradient(900px 520px at 52% 50%,#16307f 0%,#0d1d5a 45%,#08143f 100%);position:relative}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 50%,#000 30%,transparent 75%)}
+svg.wires{position:absolute;inset:0}
+.lab{position:absolute;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#7d8ab5}
+.src{position:absolute;left:90px;width:300px;height:72px;border-radius:14px;background:#0f1f5e;border:1px solid rgba(255,255,255,.09);display:flex;align-items:center;gap:14px;padding:0 18px}
+.ic{width:38px;height:38px;border-radius:10px;background:#17297a;display:grid;place-items:center;flex:none}
+.src b{display:block;font-weight:600;font-size:16px}.src span{font-size:12.5px;color:#9aa6c7;font-family:ui-monospace,Menlo,monospace}
+.core{position:absolute;left:520px;top:240px;width:560px;height:420px;border-radius:22px;background:#0a1647;border:1px solid rgba(82,213,106,.35);
+ box-shadow:0 40px 120px rgba(0,0,0,.5),0 0 80px rgba(82,213,106,.10);padding:28px 30px}
+.core h2{font-weight:300;font-size:30px;display:flex;align-items:center;gap:12px}
+.core h2 i{width:12px;height:12px;border-radius:50%;background:#52d56a;box-shadow:0 0 12px #52d56a}
+.core p.s{font-size:13px;color:#9aa6c7;margin:2px 0 20px}
+.st{display:flex;gap:16px;align-items:stretch;margin-bottom:12px}
+.n{width:34px;flex:none;display:flex;flex-direction:column;align-items:center}
+.n b{width:34px;height:34px;border-radius:50%;border:1.5px solid #52d56a;color:#52d56a;display:grid;place-items:center;font-size:14px;font-weight:700;background:#0a1647}
+.n i{flex:1;width:1.5px;background:linear-gradient(#52d56a,rgba(82,213,106,.15));margin-top:4px}
+.bx{flex:1;background:#0f1f5e;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:10px 14px}
+.bx h4{font-size:15px;font-weight:600;display:flex;justify-content:space-between}
+.bx h4 em{font-style:normal;font-weight:400;font-size:12px;color:#52d56a}
+.bx code{display:block;margin-top:4px;font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#b8c3e6}
+.bx code s{text-decoration:none;color:#f5b642}.bx code u{text-decoration:none;color:#52d56a}
+.out{position:absolute;left:1210px;width:300px;border-radius:14px;background:#0f1f5e;border:1px solid rgba(255,255,255,.09);padding:16px 18px}
+.out b{font-weight:600;font-size:16px;display:block}.out span{font-size:13px;color:#9aa6c7}
+.tree{margin-top:10px;font-size:13.5px;line-height:1.75}
+.tree div{display:flex;align-items:center;gap:8px}.tree div::before{content:"";width:7px;height:7px;border-radius:2px;background:#52d56a}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips i{font-style:normal;font-size:12.5px;padding:4px 11px;border-radius:99px;border:1px solid rgba(82,213,106,.4);color:#cfe9d5}
+</style></head><body>
+<div class="grid"></div>
+<svg class="wires" width="1600" height="900">
+ <defs><linearGradient id="w" x1="0" x2="1"><stop offset="0" stop-color="#2f7bff" stop-opacity=".5"/><stop offset="1" stop-color="#52d56a" stop-opacity=".9"/></linearGradient></defs>
+ <g fill="none" stroke="url(#w)" stroke-width="2">
+  <path d="M390,226 C460,226 460,300 520,330"/>
+  <path d="M390,320 C460,320 470,340 520,360"/>
+  <path d="M390,414 C460,414 470,400 520,400"/>
+  <path d="M390,508 C460,508 470,440 520,440"/>
+  <path d="M390,602 C460,602 460,480 520,470"/>
+  <path d="M1080,340 C1140,340 1150,300 1210,300"/>
+  <path d="M1080,560 C1140,560 1150,620 1210,620"/>
+ </g>
+ <g fill="#52d56a"><circle cx="455" cy="262" r="4"/><circle cx="468" cy="333" r="4"/><circle cx="470" cy="404" r="4"/><circle cx="462" cy="470" r="4"/><circle cx="452" cy="548" r="4"/><circle cx="1150" cy="312" r="4"/><circle cx="1150" cy="604" r="4"/></g>
+</svg>
+
+<div class="lab" style="left:92px;top:156px">Machines &amp; business systems</div>
+<div class="src" style="top:190px"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#52d56a" stroke-width="2"><path d="M12 3v10"/><circle cx="12" cy="17" r="4"/></svg></div><div><b>Sensors</b><span>temp_raw=0x1A3F</span></div></div>
+<div class="src" style="top:284px"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#52d56a" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><div><b>Energy meters</b><span>kWh, V, A, PF</span></div></div>
+<div class="src" style="top:378px"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#52d56a" stroke-width="2"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="m16 11 5-3v8l-5-3"/></svg></div><div><b>Cameras</b><span>events, video analytics</span></div></div>
+<div class="src" style="top:472px"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#52d56a" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></div><div><b>BMS &amp; controllers</b><span>Modbus, BACnet, SNMP</span></div></div>
+<div class="src" style="top:566px"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#52d56a" stroke-width="2"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/></svg></div><div><b>Business systems</b><span>ERP, ticketing, billing</span></div></div>
+
+<div class="core">
+ <h2><i></i>ScaleData</h2>
+ <p class="s">One reading, followed through the pipeline</p>
+ <div class="st"><div class="n"><b>1</b><i></i></div><div class="bx"><h4>Ingest <em>any protocol</em></h4><code>sensor 7F2 · temp_raw=0x1A3F</code></div></div>
+ <div class="st"><div class="n"><b>2</b><i></i></div><div class="bx"><h4>Validate <em>checked</em></h4><code>27.4 · in range <u>✓</u> · gaps &amp; spikes <s>flagged</s></code></div></div>
+ <div class="st"><div class="n"><b>3</b><i></i></div><div class="bx"><h4>Normalise <em>one unit, one name</em></h4><code>temperature = <u>27.4 °C</u></code></div></div>
+ <div class="st"><div class="n"><b>4</b><i style="opacity:0"></i></div><div class="bx"><h4>Contextualise <em>mapped to the asset</em></h4><code>Site 087 › Rack B4 › Inlet temp</code></div></div>
+</div>
+
+<div class="lab" style="left:1212px;top:206px">Trusted data</div>
+<div class="out" style="top:240px"><b>One data model</b><span>Every site, asset and point</span>
+ <div class="tree"><div>Site 087 · Data centre</div><div style="padding-left:16px">Rack B4</div><div style="padding-left:32px">Inlet temp · 27.4 °C</div></div></div>
+<div class="lab" style="left:1212px;top:530px">Runs where you choose</div>
+<div class="out" style="top:564px"><b>You own your data</b>
+ <div class="chips"><i>Private cloud</i><i>Public cloud</i><i>On-premises</i></div></div>
+</body></html>

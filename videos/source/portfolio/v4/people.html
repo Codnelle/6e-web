@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1600px;height:900px;overflow:hidden;font-family:"Titillium Web",sans-serif;color:#e8ecf8;
+ background:radial-gradient(900px 520px at 50% 50%,#16307f 0%,#0d1d5a 45%,#08143f 100%);position:relative}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 50%,#000 30%,transparent 75%)}
+.win{position:absolute;left:130px;top:140px;width:1340px;height:620px;border-radius:18px;background:#0a1647;border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 120px rgba(0,0,0,.55);overflow:hidden}
+.bar{height:64px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:space-between;padding:0 26px;background:#081240}
+.bar .t{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.06em;font-size:16px}
+.bar .t i{width:11px;height:11px;border-radius:50%;background:#52d56a;box-shadow:0 0 12px #52d56a}
+.bar .t span{font-weight:400;letter-spacing:.02em;color:#9aa6c7;font-size:14px}
+.ops{display:flex;align-items:center;gap:10px;font-size:13px;color:#9aa6c7}
+.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#08143f}
+.body{display:grid;grid-template-columns:1fr 1.25fr;gap:0;height:calc(100% - 64px)}
+.l{padding:24px 26px;border-right:1px solid rgba(255,255,255,.08)}
+.r{padding:24px 30px}
+.lab{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#7d8ab5;margin-bottom:12px}
+.inc{background:#0f1f5e;border:1px solid rgba(245,182,66,.45);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+.inc small{font-size:12px;letter-spacing:.14em;color:#f5b642}
+.inc h3{font-weight:300;font-size:26px;margin:4px 0 2px}.inc p{font-size:14px;color:#9aa6c7}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.kv div{background:#0a1647;border-radius:10px;padding:9px 12px;font-size:12px;color:#9aa6c7}.kv b{display:block;font-size:17px;font-weight:400;color:#e8ecf8}
+.sla{display:flex;gap:10px}
+.sla div{flex:1;background:#0f1f5e;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:12px 14px;font-size:12px;color:#9aa6c7}
+.sla b{display:block;font-size:22px;font-weight:300;color:#52d56a}
+.tl{position:relative;padding-left:34px}
+.tl::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:linear-gradient(#52d56a,#52d56a 78%,rgba(82,213,106,.2))}
+.ev{position:relative;margin-bottom:14px;background:#0f1f5e;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:11px 16px}
+.ev::before{content:"";position:absolute;left:-29px;top:15px;width:12px;height:12px;border-radius:50%;background:#0a1647;border:2px solid #52d56a}
+.ev.done::before{background:#52d56a}
+.ev .h{display:flex;justify-content:space-between;font-size:15px;font-weight:600}
+.ev .h span{font-weight:400;font-size:13px;color:#9aa6c7;font-family:ui-monospace,Menlo,monospace}
+.ev p{font-size:13.5px;color:#9aa6c7;margin-top:2px}.ev p b{color:#e8ecf8;font-weight:600}
+.ev.last{border-color:rgba(82,213,106,.5)}.ev.last .h{color:#52d56a}
+.tag{display:inline-block;font-size:11px;letter-spacing:.08em;padding:2px 8px;border-radius:99px;border:1px solid rgba(82,213,106,.4);color:#52d56a;margin-left:8px;vertical-align:middle;font-weight:600}
+</style></head><body>
+<div class="grid"></div>
+<div class="win">
+ <div class="bar"><div class="t"><i></i>COMMAND CENTRE <span>· 24x7 · all sites</span></div>
+  <div class="ops">On shift
+   <div class="av" style="background:#52d56a">AK</div><div class="av" style="background:#7fb2ff">RS</div><div class="av" style="background:#f5b642">MD</div></div></div>
+ <div class="body">
+  <div class="l">
+   <div class="lab">Incident</div>
+   <div class="inc"><small>WARNING · P2</small><h3>Rack inlet temperature high</h3><p>Site 087 · Data centre · Rack B4</p>
+    <div class="kv"><div>Reading<b>31.8 °C</b></div><div>Threshold<b>27 °C</b></div><div>Cause<b>CRAC-2 fan fault</b></div><div>Owner<b>Asha K.</b></div></div></div>
+   <div class="sla"><div>Acknowledged in<b>42 s</b></div><div>Resolved in<b>18 min</b></div><div>Night call-out<b style="color:#e8ecf8">Avoided</b></div></div>
+  </div>
+  <div class="r">
+   <div class="lab">What the team did</div>
+   <div class="tl">
+    <div class="ev done"><div class="h">Alert raised <span>02:14:06</span></div><p>Inlet temp 31.8 °C on Rack B4, rising</p></div>
+    <div class="ev done"><div class="h">Acknowledged <span class="t">02:14:48</span></div><p><b>Asha K.</b> picked it up <span class="tag">&lt;1 MIN</span></p></div>
+    <div class="ev done"><div class="h">Runbook opened <span>02:15:30</span></div><p>“High rack temperature”: check cooling units first</p></div>
+    <div class="ev done"><div class="h">Remote diagnostics <span>02:19:12</span></div><p>CRAC-2 fan stopped · switched load to CRAC-3 remotely</p></div>
+    <div class="ev done last"><div class="h">Resolved <span>02:32:40</span></div><p>Temp back to 24.6 °C · fan repair dispatched for the day shift</p></div>
+   </div>
+  </div>
+ </div>
+</div>
+</body></html>
