@@ -45,3 +45,8 @@ References: `ref-deck-devices.png` (Devices), `magnific/02-edge-v2.jpg` (Edge).
 Folder `v5/`: `base.css` (shared window, tabs, colours), `parts/NN-*.html` (each screen's content), `build.py` (wraps parts in the shared
 window and renders 1600x900 JPGs; run `SHOT=path/to/shot.js python3 build.py`, shot.js = Playwright screenshot at 2x).
 All five follow one example incident at Site 087 (Rack B4 inlet temp). Figures, names and times are illustrative, not real data.
+
+## v7 candidate: licensed real photography (Freepik stock via Magnific), one shared grade
+`v7/orig/` = downloads, `v7/grade.py` = 16:9 crop + navy grade + vignette, `v7/*.jpg` = graded 1600x900.
+Stock IDs: 01 181479700 (electrical panel), 02 5265554 (network switch, fibre), 03 31177856 (data-centre corridor),
+04 418944443 (tablet in facility), 05 418614010 (operator at monitors). Free-licence items: check Freepik attribution terms before launch.
