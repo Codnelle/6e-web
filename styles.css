@@ -468,4 +468,4 @@ body.has-bar header#top{top:28px}
 .smore-i span{color:#33406b;font-size:.9rem;font-weight:300}
 @media(max-width:900px){.smore-g{grid-template-columns:1fr 1fr}}@media(max-width:600px){.smore-g{grid-template-columns:1fr}}
 .vph:has(video)::before{display:none}.vph:has(video){cursor:default}
-.vph[data-ambient] video{object-position:72% 50%}
+.vwrap .vph[data-ambient]{height:auto;aspect-ratio:16/9}

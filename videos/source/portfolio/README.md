@@ -15,3 +15,15 @@ Six clips for the homepage "Portfolio tour" section (`videos/portfolio/`).
 | 04 Tryxi | 5758b5ed-c96d-44a9-bb1c-1cf2cbd3dd43 | 031676e1-9042-4ad0-afe2-02cac9f5bdbc | b981e41a-0d50-4997-9eb7-579b7f2ed16b |
 | 05 Apps | 0e4a1f3b-3d5f-4401-82b3-a497e822d9db | 01995bc7-368c-4f7c-8e8e-c3673e1793ea | 035ad9cd-7fba-4184-a3d0-846da4966b11 |
 | 06 People | dd5cc54d-9f68-4f0a-b6c0-007f6285967a | 474f5840-7316-41f9-919a-6715dcb94156 | 0fee761e-d887-4ab2-aad8-5cad56b95251 |
+
+## Current version: illustrated, product only (live)
+
+The live-action clips above were replaced. The tour now uses five product-only illustrated stills in `illustrated/`, animated for free on this machine with `illustrated/drift.sh STILL OUT [SECONDS]`: a 12 s slow circular camera drift with a gentle breathing zoom. The path is one full cycle, so the last frame meets the first and there is no visible loop point. No Higgsfield video credits used.
+
+| # | Still | Higgsfield image job |
+|---|---|---|
+| 01 Devices | illustrated/01-devices.png | a9588b98-7910-4bc3-8804-cae6181056d9 |
+| 02 SCALE X | illustrated/02-edge.png | cb6e6b29-7d03-462e-96c0-b2b11e710555 |
+| 03 ScaleData | illustrated/03-data.png | 9ff14094-539d-4dbb-b808-8eeb7154cd49 |
+| 04 Applications | illustrated/04-apps.png | 3c969815-74c6-4add-ac2d-8d305711cd70 |
+| 05 Command centre | illustrated/05-command.png | 3d2c403b-7b1d-43ac-8025-d48dc62c8f01 |
