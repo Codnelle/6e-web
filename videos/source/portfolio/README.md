@@ -37,5 +37,6 @@ The live-action clips above were replaced. The tour now uses five product-only i
 
 ## v3 (live): Magnific, one subject per frame on plain navy
 Folder `v3/`. Live files come from: 01-devices.jpg, 02-edge.jpg, 03-data-b.png, 04-apps.png, 05-command-b.png
+Step 04 replaced in v4: `v4/apps.html` rendered with Playwright at 2x, downsized to 1600x900 (`v4/apps.jpg`), linked `?v=4`.
 (resized, JPEG q82, into `videos/portfolio/`, linked with `?v=3`). `01-devices-b.jpg`, `03-data.png`, `05-command.png` are unused retries/firsts.
 References: `ref-deck-devices.png` (Devices), `magnific/02-edge-v2.jpg` (Edge).
