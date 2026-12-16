@@ -58,7 +58,7 @@ Owner: Product (Dan for integration and remote-control claims).
 | 2.6 | Live data joins with business systems (ERP etc.) "in real time" | Hero sub-heading, How it works, CIO row, chat | What exactly do we integrate with today? | Dan | Call covered OEM devices and third-party platforms, not business systems (ERP). Still open |
 | 2.7 | What we control remotely ("remote control", "resolved remotely", "autonomous HVAC control", "remote load cut-off") | How it works, Solutions, sample feed | Which equipment can we really control remotely? | Dan | Not covered on 15 Dec call |
 | 2.8 | Acts "before a fault stops business" | Hero, How it works, Command centre | OK to promise this? | Ravi Kumar | |
-| 2.9 | Tryxi (AI engine), "in development" | Menu, How it works, Portfolio, chat | Spelled "Tryxi" or "Tricksy"? OK to show while it's in development? | Product | Pearl's AI layer, in the pipeline (Dan). Spelling still open |
+| 2.9 | Tryxi (AI engine), "in development" | Menu, How it works, Portfolio, chat | Spelled "Tryxi" or "Tricksy"? OK to show while it's in development? | Product | **Removed from the site** at the user's request. Spelling still open if it comes back |
 | 2.10 | Vendor neutral, works with any OEM, brownfield and greenfield, no rip-and-replace | How it works, chat | Confirm | Product | Yes, but only with the OEM's protocol documentation. Reword |
 | 2.11 | List of applications: BMS, EMS, DCIM, HVAC & cooling AI, battery health, power quality, fire & life safety, access control, CCTV analytics, solar & BESS, EV charging, ESG | Portfolio | Correct and complete? | Product | Add ticketing, asset management, workflow automation, workforce management, NGCC. Core = BMS, DCIM, EMS |
 
@@ -98,7 +98,7 @@ Owner: Marketing. Each video: MP4, ideally 30–120 s, plus a still image for th
 | # | Video slot | Where | Status |
 |---|---|---|---|
 | 5.1 | "UNiLENZ in two minutes" | Platform menu | |
-| 5.2–5.7 | Portfolio tour (6): Devices · SCALE X · ScaleData · Tryxi · Applications · 24x7 command centre | Portfolio tour | |
+| 5.2–5.6 | Portfolio tour (5): Devices · SCALE X · ScaleData · Applications · 24x7 command centre (Tryxi removed) | Portfolio tour | |
 | 5.8–5.15 | Solutions (8): Data centres · Banks & retail · Smart buildings · Airports · Solar/BESS/DG · Chillers · ESG · Retail store energy | Solutions | |
 | 5.16 | Hero video: done (original animation). Swap for real footage later if you want | Hero | Done |
 | 5.17 | Photos (optional): command centre, team, devices, sites | Anywhere | None on the site today |

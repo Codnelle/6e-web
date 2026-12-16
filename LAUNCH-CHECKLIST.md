@@ -21,7 +21,7 @@ Source: UNiLENZ positioning 1.1, page 12 ("Check before launch") and page 13 ("W
 - [ ] 50B+ data points a month, 140+ protocols (stack section)
 - [ ] Up to 30% energy, 40-60% fewer field visits, 35% fewer service calls, 99% alert accuracy, 3,000+ bank branches, 500+ fire incidents (impact section)
 - [ ] 99%+ uptime, 10-20% lower operating costs, 30-50% faster resolution (command centre; from the customer benefits page)
-- [ ] Tryxi is spelled "Tryxi" on most pages and "Tricksy" on one; confirm the name. Marked "In development" on the site
+- [x] Tryxi removed from the site (menu, How it works, portfolio tour, chat)
 - [ ] 22+ years in the deck vs 15+ years in mission-critical operations; the site says 22+ years
 
 ## Decisions from the PDF (page 13)
@@ -46,7 +46,7 @@ Source: UNiLENZ positioning 1.1, page 12 ("Check before launch") and page 13 ("W
 
 To drop a video in, add `data-src="videos/name.mp4"` (and optional `data-poster`) to the matching `.vph` element in `index.html`. It swaps automatically.
 
-- [ ] Portfolio tour (6): devices, SCALE X, ScaleData, Tryxi (in development), UNiLENZ applications, 24x7 command centre
+- [ ] Portfolio tour (5): devices, SCALE X, ScaleData, UNiLENZ applications, 24x7 command centre
 - [ ] Solutions (8): data centres/MSCs/exchanges, banks and multi-site retail, smart buildings, airports and tenant energy, solar-BESS-DG, chiller optimisation, sustainability and ESG, retail store energy
 
 ## Discovery calls, lead magnets, testimonials
