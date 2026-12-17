@@ -879,3 +879,4 @@ header .logo span{display:block!important;margin:0!important;font-size:.62rem!im
 .branches i{border-radius:50%;transform:scale(.7)}
 .bx-bank.in .branches i{background:rgba(82,213,106,.55);box-shadow:none}
 .gauge .bx-n{display:flex;align-items:center;justify-content:center}
+.cc-btn{margin-top:28px;background:var(--ink);border-color:var(--ink);color:#fff}.cc-btn:hover{background:var(--accent);border-color:var(--accent);color:var(--ink)}
