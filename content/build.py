@@ -8,7 +8,7 @@ FOOT=src[src.index('<footer>'):src.index('</footer>')+9]
 def up(s):  # pages live one folder down
     return re.sub(r'(href|src)="(?!https?:|#|mailto:|/)([^"]*)"',lambda m:f'{m.group(1)}="../{m.group(2)}"',s)
 def esc(s):return html.escape(s,quote=True)
-def page(path,title,desc,body,ld,noindex=False,ver='hw35'):
+def page(path,title,desc,body,ld,noindex=False,ver='hw37'):
     canon=BASE+path
     return f'''<!doctype html>
 <html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -65,20 +65,26 @@ body=f'''<section class="post-hero list"><span class="eyebrow">Insights</span><h
 ld={"@context":"https://schema.org","@type":"Blog","name":"UNiLENZ Insights","url":BASE+"insights/","publisher":ORG,"blogPost":[{"@type":"BlogPosting","headline":p['title'],"url":BASE+f'insights/{p["slug"]}.html',"datePublished":p['date']} for p in POSTS]}
 open(os.path.join(R,'insights/index.html'),'w').write(page('insights/','Insights: energy, uptime and safety across every site | UNiLENZ','Practical guides for multi-site operators: energy waste, fuel theft, water ingress, battery health, BMS vs DCIM vs EMS and more.',body,ld))
 urls.insert(0,('insights/',POSTS[0]['date']))
-# ---- case studies (illustrative, noindex)
+# ---- case studies (real ones indexed; illustrative ones noindex and labelled)
+def _ctable(c):
+    if not c.get('table'):return ''
+    h,*rows=c['table']
+    th=''.join(f'<th>{esc(x)}</th>' for x in h)
+    tr=''.join('<tr'+(' class="tot"' if r[0].startswith('All') else '')+'>'+''.join(f'<td>{esc(x)}</td>' for x in r)+'</tr>' for r in rows)
+    return f'<h2>Store by store</h2><div class="ctable"><table><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div><p class="cmethod">{esc(c["method"])}</p>'
 NOTE='<div class="illus"><b>Illustrative example.</b> The organisation, figures and story on this page are placeholders that show how a case study will look. Approved case studies will replace them.</div>'
 for c in CASES:
     path=f'case-studies/{c["slug"]}.html'
     stats=''.join(f'<div><b>{esc(a)}</b><span>{esc(b)}</span></div>' for a,b in c['stats'])
     body=f'''<section class="post-hero"><nav class="crumb"><a href="../index.html">Home</a> / <a href="index.html">Case studies</a> / <span>{esc(c["v"])}</span></nav>
 <span class="eyebrow">{esc(c["v"])} · Case study</span><h1>{esc(c["title"])}</h1><p class="meta">{esc(c["who"])}</p></section>
-<article class="post">{NOTE}<div class="cstats">{stats}</div>
-<h2>The challenge</h2><p>{esc(c["challenge"])}</p><h2>What we did</h2><p>{esc(c["solution"])}</p><h2>The result</h2><p>{esc(c["result"])}</p>
+<article class="post">{'' if c.get('real') else NOTE}<div class="cstats">{stats}</div>
+<h2>The challenge</h2><p>{esc(c["challenge"])}</p><h2>What we did</h2><p>{esc(c["solution"])}</p><h2>The result</h2><p>{esc(c["result"])}</p>{_ctable(c)}
 <div class="post-cta"><div><b>Running something similar?</b><span>Start with a proof of concept on a handful of your sites.</span></div><a href="../discovery-call.html" class="btn">Book a discovery call →</a></div></article>'''
-    open(os.path.join(R,path),'w').write(page(path,c['title']+' | UNiLENZ case study',c['who'],body,{"@context":"https://schema.org","@type":"WebPage","name":c['title']},noindex=True))
-cards=''.join(f'<a class="pcard cs" href="{c["slug"]}.html"><i>{esc(c["v"])}</i><b>{esc(c["title"])}</b><div class="cmini">{"".join(f"<span><em>{esc(a)}</em>{esc(b)}</span>" for a,b in c["stats"][:2])}</div><span>Read the case study →</span></a>' for c in CASES)
+    open(os.path.join(R,path),'w').write(page(path,c['title']+' | UNiLENZ case study',c['who'],body,{"@context":"https://schema.org","@type":"Article","headline":c['title'],"author":ORG,"publisher":ORG},noindex=not c.get('real')))
+cards=''.join(f'<a class="pcard cs" href="{c["slug"]}.html"><i>{esc(c["v"])}{' · Live deployment' if c.get('real') else ' · Illustrative'}</i><b>{esc(c["title"])}</b><div class="cmini">{"".join(f"<span><em>{esc(a)}</em>{esc(b)}</span>" for a,b in c["stats"][:2])}</div><span>Read the case study →</span></a>' for c in CASES)
 body=f'''<section class="post-hero list"><span class="eyebrow">Case studies</span><h1>What changes when every site reports in.</h1><p class="meta">One story per vertical: the problem, what we installed and what it changed.</p></section>
-<section class="plist">{NOTE}<div class="pgrid">{cards}</div></section>'''
+<section class="plist"><div class="illus"><b>Note.</b> The retail AHU case study is from a live deployment. The others are illustrative placeholders until approved case studies replace them.</div><div class="pgrid">{cards}</div></section>'''
 open(os.path.join(R,'case-studies/index.html'),'w').write(page('case-studies/','Case studies | UNiLENZ by 6th Energy','How banks, data centres, retailers, tower companies and building owners run their sites on UNiLENZ.',body,{"@context":"https://schema.org","@type":"CollectionPage","name":"Case studies"},noindex=True))
 # ---- sitemap + robots
 core=[('',None),('resources.html',None),('discovery-call.html',None)]

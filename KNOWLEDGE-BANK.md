@@ -165,7 +165,7 @@ For banks we cover the whole branch on one platform: energy and HVAC control, UP
 
 ### Retail chains
 
-For retail chains we meter every store against its real opening hours, rank stores by waste, control HVAC and lighting centrally, and flag failing AC units before they hit comfort or sales.
+For retail chains we meter every store against its real opening hours, rank stores by waste, control HVAC and lighting centrally, and flag failing AC units before they hit comfort or sales. In one retail chain, AHU scheduling alone cut store energy by up to 29.9%. See the numbers.
 
 - Also asked as: stores; multi site retail; shops; malls
 - Follow-ups: How do you cut energy costs?; Book a discovery call; How do you reduce site visits?
@@ -255,11 +255,11 @@ UNiLENZ is built by 6th Energy, with 22+ years running mission-critical operatio
 
 ### Do you have case studies?
 
-Case studies are being prepared for publication. Our team can walk you through relevant deployments and references for your industry on a discovery call.
+Yes. In a live retail deployment, AHU scheduling cut store energy by 7.5% to 29.9% across four stores, about ₹13 lakh a year projected. Read the case study. More are being prepared, and our team can share references for your industry on a discovery call.
 
 - Also asked as: references; customer stories; proof; testimonials
 - Follow-ups: Book a discovery call; What results do customers see?; How many sites do you run?
-- Source: Site
+- Source: AHU case study
 
 ## Buying
 

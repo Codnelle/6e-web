@@ -1059,3 +1059,13 @@ footer .f6{display:block;margin-top:6px}
 .indc:hover b{transform:translateY(-10px)}.indc b{transition:transform .35s ease}
 .indc:hover svg{transform:translateY(-10px)}
 @media(hover:none){.indc{min-height:140px}}
+
+/* case study data table */
+.ctable{overflow-x:auto;margin:10px 0 8px;border:1px solid rgba(8,20,63,.1);border-radius:8px;background:#fff}
+.ctable table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:720px}
+.ctable th{text-align:left;font-weight:600;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:#4a5684;padding:12px 14px;border-bottom:1px solid rgba(8,20,63,.12);background:#f4f6fc}
+.ctable td{padding:11px 14px;border-bottom:1px solid rgba(8,20,63,.07);color:var(--ink);font-variant-numeric:tabular-nums}
+.ctable td:nth-child(6){color:#2c8f3c;font-weight:600}
+.ctable tr.tot td{font-weight:600;background:rgba(82,213,106,.07);border-bottom:0}
+.cmethod{font-size:.82rem;color:#7b86a8}
+.ctable td:first-child,.ctable th:first-child{white-space:nowrap}
