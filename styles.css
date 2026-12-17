@@ -887,3 +887,13 @@ header .logo span{display:block!important;margin:0!important;font-size:.62rem!im
 #platform .tier.done .chips2{opacity:.6}
 #platform .tier.done:hover{opacity:.6}
 @media(max-width:900px){#platform .tier.done{opacity:1;filter:none}}
+
+/* blog: demand-gen blocks */
+.signs{margin:28px 0 8px;background:#fff;border:1px solid rgba(8,20,63,.1);border-radius:8px;padding:22px 26px}
+.signs b{display:block;font-size:1.05rem;font-weight:500;color:var(--ink);margin-bottom:10px}
+.signs ul{list-style:none;margin:0 0 12px;padding:0}.signs li{position:relative;padding:6px 0 6px 28px;color:#34406a}
+.signs li::before{content:"";position:absolute;left:2px;top:11px;width:14px;height:14px;border:1.5px solid #2c8f3c;border-radius:3px}
+.signs span{font-size:.9rem;color:#2c8f3c;font-weight:500}
+.pmid{margin:30px 0;padding:16px 20px;border-left:3px solid var(--accent);background:rgba(82,213,106,.08);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.pmid span{color:var(--ink);font-weight:500}.pmid a{color:#2c8f3c;font-weight:500;text-decoration:none}.pmid a:hover{text-decoration:underline}
+.fit{background:var(--ink);color:#d7def3;border-radius:10px;padding:26px 30px}.fit p{color:#d7def3}.fit b{color:#fff;font-weight:500}.fit p:last-child{margin-bottom:0}

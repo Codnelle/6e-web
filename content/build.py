@@ -8,7 +8,7 @@ FOOT=src[src.index('<footer>'):src.index('</footer>')+9]
 def up(s):  # pages live one folder down
     return re.sub(r'(href|src)="(?!https?:|#|mailto:|/)([^"]*)"',lambda m:f'{m.group(1)}="../{m.group(2)}"',s)
 def esc(s):return html.escape(s,quote=True)
-def page(path,title,desc,body,ld,noindex=False,ver='hw20'):
+def page(path,title,desc,body,ld,noindex=False,ver='hw21'):
     canon=BASE+path
     return f'''<!doctype html>
 <html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -30,18 +30,22 @@ urls=[]
 # ---- articles
 for i,p in enumerate(POSTS):
     path=f'insights/{p["slug"]}.html';urls.append((path,p['date']))
-    toc=''.join(f'<li><a href="#s{k}">{esc(h)}</a></li>' for k,(h,_) in enumerate(p['body']))
-    secs=''.join(f'<h2 id="s{k}">{esc(h)}</h2>{b}' for k,(h,b) in enumerate(p['body']))
+    toc=''.join(f'<li><a href="#s{k}">{esc(h)}</a></li>' for k,(h,_) in enumerate(p['body']))+f'<li><a href="#cost">{esc(p["cost"][0])}</a></li><li><a href="#fit">Where UNiLENZ fits</a></li>'
+    mid='<div class="pmid"><span>Not sure how many of your sites this affects?</span><a href="../discovery-call.html">We will check with you on a 30-minute call →</a></div>'
+    secs=''.join(f'<h2 id="s{k}">{esc(h)}</h2>{b}'+(mid if k==1 else '') for k,(h,b) in enumerate(p['body']))
+    signs='<div class="signs"><b>Is this happening at your sites?</b><ul>'+''.join(f'<li>{esc(x)}</li>' for x in p['signs'])+'</ul><span>If two or more sound familiar, the rest of this guide is for you.</span></div>'
+    secs+=f'<h2 id="cost">{esc(p["cost"][0])}</h2>{p["cost"][1]}<h2 id="fit">Where UNiLENZ fits</h2><div class="fit">{p["fit"]}</div>'
     faq=''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q,a in p['faq'])
     rel=[q for q in POSTS if q is not p][:3]
     relh=''.join(f'<a class="pcard" href="{q["slug"]}.html"><i>{esc(q["tag"])}</i><b>{esc(q["title"])}</b><span>{q["mins"]} min read</span></a>' for q in rel)
     body=f'''<section class="post-hero"><nav class="crumb"><a href="../index.html">Home</a> / <a href="index.html">Insights</a> / <span>{esc(p["tag"])}</span></nav>
 <span class="eyebrow">{esc(p["tag"])}</span><h1>{esc(p["title"])}</h1><p class="meta">By the 6th Energy team · {fmt(p["date"])} · {p["mins"]} min read</p></section>
 <article class="post"><div class="answer"><b>The short answer</b><p>{esc(p["answer"])}</p></div>
+{signs}
 <aside class="toc"><b>In this article</b><ol>{toc}</ol></aside>
 {secs}
 <h2 id="faq">Frequently asked questions</h2><div class="faq">{faq}</div>
-<div class="post-cta"><div><b>Want to see this on your own sites?</b><span>Thirty minutes with our team, tailored to the locations you run.</span></div><a href="../discovery-call.html" class="btn">Book a discovery call →</a></div>
+<div class="post-cta"><div><b>{esc(p["cta"][0])}</b><span>{esc(p["cta"][1])}</span></div><a href="../discovery-call.html" class="btn">{esc(p["cta"][2])}</a></div>
 </article>
 <section class="prel"><h3>Keep reading</h3><div class="pgrid">{relh}</div></section>'''
     ld={"@context":"https://schema.org","@graph":[
