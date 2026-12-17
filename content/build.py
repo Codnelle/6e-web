@@ -8,7 +8,7 @@ FOOT=src[src.index('<footer>'):src.index('</footer>')+9]
 def up(s):  # pages live one folder down
     return re.sub(r'(href|src)="(?!https?:|#|mailto:|/)([^"]*)"',lambda m:f'{m.group(1)}="../{m.group(2)}"',s)
 def esc(s):return html.escape(s,quote=True)
-def page(path,title,desc,body,ld,noindex=False,ver='hw4'):
+def page(path,title,desc,body,ld,noindex=False,ver='hw6'):
     canon=BASE+path
     return f'''<!doctype html>
 <html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -82,3 +82,14 @@ sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.o
 open(os.path.join(R,'sitemap.xml'),'w').write(sm)
 open(os.path.join(R,'robots.txt'),'w').write(f'User-agent: *\nAllow: /\nDisallow: /case-studies/\nSitemap: {BASE}sitemap.xml\n')
 print('built',len(POSTS),'posts',len(CASES),'cases')
+
+# ---- homepage blog block (index.html, between HBLOG markers)
+def _hblog():
+    f,rest=POSTS[0],POSTS[1:4]
+    feat=f'<a class="hb-feat reveal" href="insights/{f["slug"]}.html"><i>{esc(f["tag"])}</i><b>{esc(f["title"])}</b><p>{esc(f["desc"])}</p><span>{fmt(f["date"])} · {f["mins"]} min read <em>Read →</em></span></a>'
+    lst=''.join(f'<a class="hb-item reveal" href="insights/{q["slug"]}.html"><i>{esc(q["tag"])}</i><b>{esc(q["title"])}</b><span>{fmt(q["date"])} · {q["mins"]} min read</span></a>' for q in rest)
+    return f'<div class="hb-grid">{feat}<div class="hb-list">{lst}</div></div>'
+_ip=os.path.join(R,'index.html')
+_s=open(_ip).read()
+_s=re.sub(r'(<!-- HBLOG:START[^>]*-->).*?(\s*<!-- HBLOG:END -->)',lambda m:m.group(1)+'\n  '+_hblog()+m.group(2),_s,flags=re.S)
+open(_ip,'w').write(_s)
