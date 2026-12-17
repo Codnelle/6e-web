@@ -488,3 +488,22 @@ body.has-bar header#top{top:28px}
 .numbers .stat{align-items:flex-start}.numbers .stat .n{text-align:left;display:flex;align-items:baseline;justify-content:flex-start}
 .numbers .stat .n small{margin-left:4px}
 .numbers .grid4{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:900px){.numbers .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* explainer covers: muted navy frame, colour explainer opens in a lightbox */
+.vph.ex{cursor:pointer;background:#0b1640}
+.vph.ex img{filter:grayscale(1) contrast(1.1) brightness(1.05);transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .6s}
+.vph.ex .tone{position:absolute;inset:0;background:#1c3a8c;mix-blend-mode:multiply;opacity:.9}
+.vph.ex::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,16,48,0) 35%,rgba(8,16,48,.85));pointer-events:none}
+.vph.ex:hover img{transform:scale(1.04);filter:grayscale(.6) contrast(1.1) brightness(1.05)}
+.vph.ex .exl{position:absolute;left:22px;bottom:18px;z-index:2;display:flex;align-items:center;gap:14px;text-align:left;color:#fff}
+.vph.ex .exp{width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);display:grid;place-items:center;transition:background .3s,border-color .3s;flex:none}
+.vph.ex .exp::after{content:"";border-left:12px solid #fff;border-block:7px solid transparent;margin-left:4px}
+.vph.ex:hover .exp,.vph.ex:focus-visible .exp{background:var(--accent);border-color:var(--accent)}
+.vph.ex .exl b{display:block;font-weight:500;font-size:.95rem;letter-spacing:.02em}
+.vph.ex .exl small{display:block;font-size:.72rem;letter-spacing:.18em;color:rgba(255,255,255,.65);margin-top:2px}
+.vph.ex:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#exbox{position:fixed;inset:0;margin:auto;height:fit-content;max-height:none;padding:0;border:0;background:transparent;width:min(1200px,92vw);max-width:none;overflow:visible}
+#exbox::backdrop{background:rgba(5,10,30,.82);backdrop-filter:blur(4px)}
+#exbox video{display:block;width:100%;aspect-ratio:16/9;border-radius:8px;background:#000;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+#exbox .exx{position:absolute;top:-46px;right:-4px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:1.5rem;line-height:1;cursor:pointer}
+#exbox .exx:hover{background:rgba(255,255,255,.12)}
