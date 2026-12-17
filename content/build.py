@@ -8,7 +8,7 @@ FOOT=src[src.index('<footer>'):src.index('</footer>')+9]
 def up(s):  # pages live one folder down
     return re.sub(r'(href|src)="(?!https?:|#|mailto:|/)([^"]*)"',lambda m:f'{m.group(1)}="../{m.group(2)}"',s)
 def esc(s):return html.escape(s,quote=True)
-def page(path,title,desc,body,ld,noindex=False,ver='hw7'):
+def page(path,title,desc,body,ld,noindex=False,ver='hw8'):
     canon=BASE+path
     return f'''<!doctype html>
 <html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
