@@ -782,3 +782,12 @@ header .logo span{display:block!important;margin:0!important;font-size:.62rem!im
   .pnum-of{margin-left:-.9em;position:relative;z-index:1}
 }
 @media(min-width:961px){.pnum-of{margin-left:-.2em}}
+/* step number v3: only the current number shows; it slides out left into a dark fade, the next slides in */
+@media(min-width:961px){
+  .pnum-r{width:1.7em;margin-left:-.45em;-webkit-mask:linear-gradient(90deg,transparent 0,#000 .45em,#000 100%);mask:linear-gradient(90deg,transparent 0,#000 .45em,#000 100%)}
+  .pnum-c{padding-left:.45em}
+  .pnum-c span{opacity:0;transition:opacity .5s ease}
+  .pnum-c span.on{opacity:1;transition:opacity .6s .2s ease}
+  .pnum-of{margin-left:-.15em}
+}
+@media(min-width:961px){.pnum-of{margin-left:-.4em}}
