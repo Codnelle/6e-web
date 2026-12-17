@@ -774,3 +774,11 @@ header .logo span{display:block!important;margin:0!important;font-size:.62rem!im
 .lv-tag{transform:translate(0,-50%) scale(.96)}.lv-tag.on{transform:translate(0,-50%)}
 .lv-tag.l{transform:translate(-100%,-50%) scale(.96)}.lv-tag.l.on{transform:translate(-100%,-50%)}
 .lv-tag{transition:opacity .35s,transform .35s,border-color .35s,color .35s}
+/* step number: smaller, slides left; next number waits faded on the right */
+@media(min-width:961px){
+  .pnum-r{font-size:clamp(3.4rem,10vh,6.2rem);width:2.3em;height:1em;-webkit-mask:linear-gradient(90deg,transparent 0,#000 6%,#000 50%,rgba(0,0,0,.18) 70%,transparent 100%);mask:linear-gradient(90deg,transparent 0,#000 6%,#000 50%,rgba(0,0,0,.18) 70%,transparent 100%)}
+  .pnum-c{flex-direction:row;transform:translateX(calc(var(--idx,0) * -1.25em));transition:transform .8s cubic-bezier(.7,0,.2,1)}
+  .pnum-c span{flex:none;width:1.25em;padding-left:.04em}
+  .pnum-of{margin-left:-.9em;position:relative;z-index:1}
+}
+@media(min-width:961px){.pnum-of{margin-left:-.2em}}
