@@ -602,3 +602,28 @@ body.has-bar header#top{top:28px}
 @keyframes liveDot{0%{box-shadow:0 0 0 0 rgba(82,213,106,.55)}80%,100%{box-shadow:0 0 0 10px rgba(82,213,106,0)}}
 @media(prefers-reduced-motion:reduce){.numbers .stat{opacity:1;transform:none}.numbers .stat .n small{transform:none}.live-dot{animation:none}}
 .numbers .stat,.numbers .stat p{text-align:left}
+
+/* how it works: clearer flow */
+#platform .tier{opacity:.55;transform:none;position:relative;padding:12px 20px}
+#platform .tier.done{opacity:.8}
+#platform .tier.active{opacity:1;transform:scale(1.02)}
+#platform .tier h4{display:flex;align-items:baseline;gap:0}
+#platform .tier .tn{font-style:normal;font-size:.72rem;letter-spacing:.14em;color:var(--muted);margin-right:12px;font-weight:600}
+#platform .tier.active .tn,#platform .tier.done .tn{color:var(--accent)}
+#platform .tier.done h4::after{content:"✓";margin-left:auto;color:var(--accent);font-size:.9rem}
+#platform .tier .chips2 span{opacity:.75}
+.exl2{margin:0;font-size:.88rem;color:#d7def3;font-weight:300;display:flex;gap:10px;align-items:baseline;opacity:0;max-height:0;overflow:hidden;transition:opacity .45s,max-height .45s,margin .45s}
+.exl2 span{flex:none;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:#0b1c56;background:var(--accent);padding:2px 7px;border-radius:3px;font-weight:600}
+#platform .tier.active .exl2{opacity:1;max-height:3em;margin-top:10px}
+.ex-head{font-size:.85rem;color:var(--muted);margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.ex-head i{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:liveDot 1.8s ease-out infinite}
+.rail.lab{gap:6px;margin-top:28px}
+.rail.lab button{background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;gap:8px;align-items:flex-start;color:var(--muted);font:inherit;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;width:72px;transition:color .3s}
+.rail.lab button i{width:100%}
+.rail.lab button:hover{color:#fff}
+@media(max-height:800px) and (min-width:961px){#platform .tier:not(.active) .chips2{display:none}#platform .tier:not(.active){padding-block:10px}}
+@media(max-width:960px){#platform .tier,#platform .tier.done{opacity:1}.exl2{opacity:1;max-height:none;margin-top:10px}.ex-head{display:none}}
+.rail.lab button.on{color:var(--accent)}
+
+/* section eyebrow labels removed site-wide (kept in the markup in case they come back) */
+.eyebrow{display:none!important}
