@@ -627,3 +627,26 @@ body.has-bar header#top{top:28px}
 
 /* section eyebrow labels removed site-wide (kept in the markup in case they come back) */
 .eyebrow{display:none!important}
+/* presence: headline + country marquee rows */
+.presence h2{max-width:none}.presence .nw{white-space:nowrap}
+.crows{display:grid;gap:12px;min-width:0;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.crow{overflow:hidden}
+.crow-t{display:flex;width:max-content;animation:crow 34s linear infinite}
+.crow.rev .crow-t{animation-direction:reverse;animation-duration:40s}
+.crow:nth-child(3) .crow-t{animation-duration:30s}
+.crows:hover .crow-t{animation-play-state:paused}
+.crow-t span{flex:none;margin-right:10px;border:1px solid var(--line);padding:9px 18px;border-radius:99px;font-size:.95rem;transition:background .25s,color .25s,border-color .25s}
+.crow-t span:hover{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+@keyframes crow{to{transform:translateX(-33.3333%)}}
+@media(prefers-reduced-motion:reduce){.crow-t{animation:none}}
+/* text links: never the connector line */
+a.link{display:inline-block;width:auto;height:auto;margin:28px 0 0;background:none;overflow:visible;color:var(--accent);font-weight:500}
+a.link::after{content:none}
+a.link:hover{text-decoration:underline;text-underline-offset:4px}
+/* industries marquee: centre spotlight, scroll-reactive */
+.ind{position:relative}
+.ind .track.js{animation:none;gap:0;will-change:transform}
+.ind .track.js span{color:#fff;-webkit-text-stroke:0;opacity:var(--o,.35);display:inline-flex;align-items:center;transition:opacity .15s linear}
+.ind .track.js span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);margin:0 clamp(28px,3.4vw,56px);opacity:.9}
+.ind::before,.ind::after{content:"";position:absolute;top:0;bottom:0;width:12vw;z-index:2;pointer-events:none}
+.ind::before{left:0;background:linear-gradient(90deg,var(--ink),transparent)}.ind::after{right:0;background:linear-gradient(-90deg,var(--ink),transparent)}

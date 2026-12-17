@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@200;300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=hw2">
+<link rel="stylesheet" href="styles.css?v=hw3">
 </head>
 <body>
 
@@ -193,10 +193,10 @@
 <section class="presence" id="presence">
   <div>
     <span class="eyebrow reveal">Global presence</span>
-    <h2 class="reveal">22+ years running mission-critical operations. 18 countries.</h2>
+    <h2 class="reveal">22+ years running <span class="nw">mission-critical operations</span> across <span class="nw">18 countries.</span></h2>
     <p class="reveal">Built in India. Ready for the world.</p>
   </div>
-  <div class="chips reveal"><span>India</span><span>Nepal</span><span>Maldives</span><span>Myanmar</span><span>Thailand</span><span>Indonesia</span><span>Philippines</span><span>South Korea</span><span>Iraq</span><span>Kuwait</span><span>Qatar</span><span>Oman</span><span>Algeria</span><span>Tunisia</span><span>Kenya</span><span>Congo</span><span>Liberia</span><span>Lesotho</span></div>
+  <div class="crows reveal" aria-label="Countries: India, Nepal, Maldives, Myanmar, Thailand, Indonesia, Philippines, South Korea, Iraq, Kuwait, Qatar, Oman, Algeria, Tunisia, Kenya, Congo, Liberia, Lesotho"><div class="crow"><div class="crow-t"><span>India</span><span>Nepal</span><span>Maldives</span><span>Myanmar</span><span>Thailand</span><span>Indonesia</span><span aria-hidden="true">India</span><span aria-hidden="true">Nepal</span><span aria-hidden="true">Maldives</span><span aria-hidden="true">Myanmar</span><span aria-hidden="true">Thailand</span><span aria-hidden="true">Indonesia</span><span aria-hidden="true">India</span><span aria-hidden="true">Nepal</span><span aria-hidden="true">Maldives</span><span aria-hidden="true">Myanmar</span><span aria-hidden="true">Thailand</span><span aria-hidden="true">Indonesia</span></div></div><div class="crow rev"><div class="crow-t"><span>Philippines</span><span>South Korea</span><span>Iraq</span><span>Kuwait</span><span>Qatar</span><span>Oman</span><span aria-hidden="true">Philippines</span><span aria-hidden="true">South Korea</span><span aria-hidden="true">Iraq</span><span aria-hidden="true">Kuwait</span><span aria-hidden="true">Qatar</span><span aria-hidden="true">Oman</span><span aria-hidden="true">Philippines</span><span aria-hidden="true">South Korea</span><span aria-hidden="true">Iraq</span><span aria-hidden="true">Kuwait</span><span aria-hidden="true">Qatar</span><span aria-hidden="true">Oman</span></div></div><div class="crow"><div class="crow-t"><span>Algeria</span><span>Tunisia</span><span>Kenya</span><span>Congo</span><span>Liberia</span><span>Lesotho</span><span aria-hidden="true">Algeria</span><span aria-hidden="true">Tunisia</span><span aria-hidden="true">Kenya</span><span aria-hidden="true">Congo</span><span aria-hidden="true">Liberia</span><span aria-hidden="true">Lesotho</span><span aria-hidden="true">Algeria</span><span aria-hidden="true">Tunisia</span><span aria-hidden="true">Kenya</span><span aria-hidden="true">Congo</span><span aria-hidden="true">Liberia</span><span aria-hidden="true">Lesotho</span></div></div></div>
 </section>
 
 <section class="cc" id="command-centre">
@@ -219,7 +219,7 @@
 <section class="ind" id="industries">
   <span class="eyebrow">Built for businesses that run on locations</span>
   <p class="sr-only">Data centres, commercial buildings, industrial and manufacturing, energy and utilities, infrastructure and transport, telecom, healthcare, retail and banking.</p>
-  <div class="track" aria-hidden="true">
+  <div class="track" id="indtrack" aria-hidden="true">
     <span>Data centres</span><span>Commercial buildings</span><span>Industrial &amp; manufacturing</span><span>Energy &amp; utilities</span><span>Infrastructure &amp; transport</span><span>Telecom</span><span>Healthcare</span><span>Retail &amp; banking</span>
     <span>Data centres</span><span>Commercial buildings</span><span>Industrial &amp; manufacturing</span><span>Energy &amp; utilities</span><span>Infrastructure &amp; transport</span><span>Telecom</span><span>Healthcare</span><span>Retail &amp; banking</span>
   </div>
@@ -481,6 +481,36 @@ document.getElementById('form').addEventListener('submit',async e=>{e.preventDef
     li.innerHTML=`<time>${d.toTimeString().slice(0,8)}</time><span><b style="font-weight:600">${w}</b><br><span style="color:var(--muted)">${m}</span></span><span class="tag ${k}">${{ok:'Resolved',warn:'Attention',act:'Acting'}[k]}</span>`;
     feed.prepend(li);while(feed.children.length>6)feed.lastChild.remove()};
   for(let n=0;n<5;n++)add();setInterval(add,2600)})();
+
+/* industries marquee: centre spotlight + scroll-reactive speed */
+(function(){
+  const t=document.getElementById('indtrack'); if(!t) return;
+  const sec=t.closest('.ind');
+  t.classList.add('js');
+  const items=[...t.children];
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){items.forEach(e=>e.style.setProperty('--o',1));return;}
+  let x=0,v=0,dir=-1,hover=false,last=performance.now(),lastY=scrollY,vis=true;
+  const base=55; // px per second
+  sec.addEventListener('mouseenter',()=>hover=true);sec.addEventListener('mouseleave',()=>hover=false);
+  new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(sec);
+  addEventListener('scroll',()=>{const dy=scrollY-lastY;lastY=scrollY;if(Math.abs(dy)>1)dir=dy>0?-1:1;v=Math.min(Math.abs(v)+Math.abs(dy)*6,1600);},{passive:true});
+  function f(now){
+    const dt=Math.min((now-last)/1000,.05);last=now;
+    if(vis){
+      v*=Math.pow(.04,dt); // boost eases out
+      const sp=hover?0:(base+v);
+      x+=dir*sp*dt;
+      const half=t.scrollWidth/2;
+      if(x<=-half)x+=half; if(x>0)x-=half;
+      t.style.transform='translate3d('+x+'px,0,0)';
+      const cx=innerWidth/2;
+      for(const e of items){const r=e.getBoundingClientRect();if(r.right<0||r.left>innerWidth){continue}
+        const d=Math.abs(r.left+r.width/2-cx)/(innerWidth*.5);e.style.setProperty('--o',(1-Math.min(d,1)*.72).toFixed(3));}
+    }
+    requestAnimationFrame(f);
+  }
+  requestAnimationFrame(f);
+})();
 </script>
 </body>
 </html>
