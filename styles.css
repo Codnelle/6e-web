@@ -1042,3 +1042,20 @@ footer .f6{display:block;margin-top:6px}
 .crow-t span{transition:border-color .3s,color .3s,background .3s}
 .crow-t span.lit{border-color:var(--accent);color:#fff;background:rgba(82,213,106,.12)}
 @media(max-width:960px){.presence{grid-template-columns:1fr}.globe{max-width:420px;order:2}}
+
+/* industries: icon tiles, detail on hover */
+.indg{grid-template-columns:repeat(4,1fr)}
+.indc{min-height:0;padding:clamp(26px,2.6vw,36px) clamp(20px,2vw,28px);gap:0;align-items:flex-start}
+.indc svg{width:40px;height:40px;fill:none;stroke:#8e9bc8;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s,transform .4s cubic-bezier(.2,.7,.2,1)}
+.indc b{margin-top:22px}
+.indc span{max-height:0;opacity:0;overflow:hidden;margin-top:0;transition:max-height .4s ease,opacity .3s ease,margin .4s ease}
+.indc:hover svg{stroke:var(--accent);transform:translateY(-3px)}
+.indc:hover span{max-height:4em;opacity:1;margin-top:8px}
+@media(hover:none){.indc span{display:none}}
+@media(max-width:960px){.indg{grid-template-columns:repeat(2,1fr)}}
+.indc{min-height:178px}
+.indc span{position:absolute;left:clamp(20px,2vw,28px);right:clamp(20px,2vw,28px);bottom:22px;max-height:none;margin:0!important;transform:translateY(6px);transition:opacity .3s ease,transform .35s ease}
+.indc:hover span{transform:none}
+.indc:hover b{transform:translateY(-10px)}.indc b{transition:transform .35s ease}
+.indc:hover svg{transform:translateY(-10px)}
+@media(hover:none){.indc{min-height:140px}}
