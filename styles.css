@@ -718,3 +718,15 @@ a.link:hover{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:960px){.dband{grid-template-columns:1fr}}
 .hs-cal{margin-top:18px;background:#fff;border-radius:8px;overflow:hidden;min-height:640px}.hs-cal iframe{width:100%!important;min-height:640px}
 #portfolio .pnum{display:none}
+/* loader: wordmark + by-line, then flies into the navbar logo */
+#loader .ldr{display:flex;flex-direction:column;align-items:center;gap:16px}
+.ldr-by{font-weight:300;font-size:.95rem;letter-spacing:.32em;color:var(--muted);white-space:nowrap;opacity:0;transform:translateY(6px);animation:ldrBy .6s 1.05s ease forwards;transition:opacity .3s}
+@keyframes ldrBy{to{opacity:1;transform:none;letter-spacing:.14em}}
+#loader.flying{background:transparent;transition:background .6s .15s}
+#loader.flying::before{content:"";position:absolute;inset:0;background:var(--ink);z-index:-1;animation:ldrBg .7s .1s ease forwards}
+@keyframes ldrBg{to{opacity:0}}
+#loader.flying .ldr-ring{display:none}
+#loader.landed{transition:none;opacity:0;visibility:hidden}
+.ldr-pending header .logo{opacity:0}
+header .logo{transition:none}
+@media(min-width:961px){#portfolio:not(.moved) .ptitle{margin-bottom:30px}#portfolio.moved .ptitle{margin-bottom:calc(-1 * clamp(1.5rem,2.4vw,2.2rem) * 1.1 + 24px)}}
