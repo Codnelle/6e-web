@@ -29,6 +29,18 @@ From the presales walkthrough with Dan. Only what matters for the website. Reven
 
 **Still open after the call:** 2.6 (which business systems we integrate with), 2.7 (what we can control remotely), and all the numbers in sections 1 and 3.
 
+## Figures in the Solutions explainer videos
+
+The four animated explainers (data centres, retail, telecom, buildings) quote one deck figure each in their closing caption. If a figure changes, the video needs re-rendering (sources in `videos/source/explainers/`).
+
+- Data centres: "99%+ infrastructure uptime" (3.7)
+- Retail: "Up to 30% less energy used" (3.1)
+- Telecom: "40–60% fewer field visits" (3.2)
+- Buildings: "Alerts picked up in under a minute" (1.7)
+- All five end on the film's closing shot: "45,000+ sites" (1.1) and "17 countries", which doesn't match the 18 in 1.4.
+
+Store, tower and building names, times and readings in the videos (Store 112, TN-0412, 44 litres, PUE 1.52 and so on) are an illustrative story, not customer data.
+
 ## 1. Company numbers (homepage "UNiLENZ in numbers" and elsewhere)
 
 Source today: 6E introduction deck v23.0. Owner: Ops / Strategy.
