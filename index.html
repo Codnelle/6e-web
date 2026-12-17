@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@200;300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=hw32">
+<link rel="stylesheet" href="styles.css?v=hw33">
 </head>
 <body>
 
@@ -202,8 +202,10 @@
     <span class="eyebrow reveal">Global presence</span>
     <h2 class="reveal">22+ years running <span class="nw">mission-critical operations</span> across <span class="nw">18 countries.</span></h2>
     <p class="reveal">Built in India. Ready for the world.</p>
+  
+    <div class="crows reveal" aria-label="Countries: India, Nepal, Maldives, Myanmar, Thailand, Indonesia, Philippines, South Korea, Iraq, Kuwait, Qatar, Oman, Algeria, Tunisia, Kenya, Congo, Liberia, Lesotho"><div class="crow"><div class="crow-t"><span>India</span><span>Nepal</span><span>Maldives</span><span>Myanmar</span><span>Thailand</span><span>Indonesia</span><span aria-hidden="true">India</span><span aria-hidden="true">Nepal</span><span aria-hidden="true">Maldives</span><span aria-hidden="true">Myanmar</span><span aria-hidden="true">Thailand</span><span aria-hidden="true">Indonesia</span><span aria-hidden="true">India</span><span aria-hidden="true">Nepal</span><span aria-hidden="true">Maldives</span><span aria-hidden="true">Myanmar</span><span aria-hidden="true">Thailand</span><span aria-hidden="true">Indonesia</span></div></div><div class="crow rev"><div class="crow-t"><span>Philippines</span><span>South Korea</span><span>Iraq</span><span>Kuwait</span><span>Qatar</span><span>Oman</span><span aria-hidden="true">Philippines</span><span aria-hidden="true">South Korea</span><span aria-hidden="true">Iraq</span><span aria-hidden="true">Kuwait</span><span aria-hidden="true">Qatar</span><span aria-hidden="true">Oman</span><span aria-hidden="true">Philippines</span><span aria-hidden="true">South Korea</span><span aria-hidden="true">Iraq</span><span aria-hidden="true">Kuwait</span><span aria-hidden="true">Qatar</span><span aria-hidden="true">Oman</span></div></div><div class="crow"><div class="crow-t"><span>Algeria</span><span>Tunisia</span><span>Kenya</span><span>Congo</span><span>Liberia</span><span>Lesotho</span><span aria-hidden="true">Algeria</span><span aria-hidden="true">Tunisia</span><span aria-hidden="true">Kenya</span><span aria-hidden="true">Congo</span><span aria-hidden="true">Liberia</span><span aria-hidden="true">Lesotho</span><span aria-hidden="true">Algeria</span><span aria-hidden="true">Tunisia</span><span aria-hidden="true">Kenya</span><span aria-hidden="true">Congo</span><span aria-hidden="true">Liberia</span><span aria-hidden="true">Lesotho</span></div></div></div>
   </div>
-  <div class="crows reveal" aria-label="Countries: India, Nepal, Maldives, Myanmar, Thailand, Indonesia, Philippines, South Korea, Iraq, Kuwait, Qatar, Oman, Algeria, Tunisia, Kenya, Congo, Liberia, Lesotho"><div class="crow"><div class="crow-t"><span>India</span><span>Nepal</span><span>Maldives</span><span>Myanmar</span><span>Thailand</span><span>Indonesia</span><span aria-hidden="true">India</span><span aria-hidden="true">Nepal</span><span aria-hidden="true">Maldives</span><span aria-hidden="true">Myanmar</span><span aria-hidden="true">Thailand</span><span aria-hidden="true">Indonesia</span><span aria-hidden="true">India</span><span aria-hidden="true">Nepal</span><span aria-hidden="true">Maldives</span><span aria-hidden="true">Myanmar</span><span aria-hidden="true">Thailand</span><span aria-hidden="true">Indonesia</span></div></div><div class="crow rev"><div class="crow-t"><span>Philippines</span><span>South Korea</span><span>Iraq</span><span>Kuwait</span><span>Qatar</span><span>Oman</span><span aria-hidden="true">Philippines</span><span aria-hidden="true">South Korea</span><span aria-hidden="true">Iraq</span><span aria-hidden="true">Kuwait</span><span aria-hidden="true">Qatar</span><span aria-hidden="true">Oman</span><span aria-hidden="true">Philippines</span><span aria-hidden="true">South Korea</span><span aria-hidden="true">Iraq</span><span aria-hidden="true">Kuwait</span><span aria-hidden="true">Qatar</span><span aria-hidden="true">Oman</span></div></div><div class="crow"><div class="crow-t"><span>Algeria</span><span>Tunisia</span><span>Kenya</span><span>Congo</span><span>Liberia</span><span>Lesotho</span><span aria-hidden="true">Algeria</span><span aria-hidden="true">Tunisia</span><span aria-hidden="true">Kenya</span><span aria-hidden="true">Congo</span><span aria-hidden="true">Liberia</span><span aria-hidden="true">Lesotho</span><span aria-hidden="true">Algeria</span><span aria-hidden="true">Tunisia</span><span aria-hidden="true">Kenya</span><span aria-hidden="true">Congo</span><span aria-hidden="true">Liberia</span><span aria-hidden="true">Lesotho</span></div></div></div>
+  <div class="globe" id="globe" data-src="data-globe.json" role="img" aria-label="Globe showing the 18 countries where UNiLENZ is deployed"></div>
 </section>
 
 <section class="cc" id="command-centre">
@@ -328,7 +330,7 @@ function step(){timer=null;if(!vis)return;
  else{tiles.forEach(t=>t.classList.remove('on'));rows.innerHTML='';notes.innerHTML='';k=0;cnt.textContent='0 apps live';timer=setTimeout(step,700)}}
 })();
 </script>
-<script src="knowledge.js?v=08bd1037"></script><script src="booking.js"></script>
+<script src="knowledge.js?v=08bd1037"></script><script src="globe.js?v=g2"></script><script src="booking.js"></script>
 <script src="popup.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lenis/1.1.13/lenis.min.js"></script>
 <script>
