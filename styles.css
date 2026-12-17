@@ -977,3 +977,12 @@ header .logo span{display:block!important;margin:0!important;font-size:.62rem!im
 .ind::before,.ind::after{content:none}
 .indc b{margin-top:22px}
 .ind .eyebrow{color:var(--accent)}
+
+/* 6th Energy logo in lockup, loader and footer */
+.by6{display:inline-block;height:2.3em;width:auto;vertical-align:middle;margin-left:.35em;position:relative;top:-.1em}
+header .logo span{display:flex!important;align-items:center;gap:0}
+.ldr-by{display:inline-flex;align-items:center}
+.ldr-by .by6{height:2.6em}
+footer .f6{height:46px;width:auto;margin-bottom:12px}
+header .logo .by6{height:2.8em}
+footer .f6{display:block;margin-top:6px}
