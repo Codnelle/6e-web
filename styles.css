@@ -760,3 +760,17 @@ header .logo span{display:block!important;margin:0!important;font-size:.62rem!im
 .statement{padding-bottom:calc(clamp(60px,7vw,110px) + 4vw)}
 @media(min-width:961px){.statement{grid-template-rows:auto auto auto 1fr}.statement .lv{grid-row:1 / span 4}.statement h2{margin-top:clamp(20px,6vw,90px)}}
 .statement::after{display:none}
+/* live view v2 */
+.lv-core{width:150px;height:150px;justify-content:center;padding:0}
+.lv-core::before{inset:0}
+.lv-core::after{content:"";position:absolute;inset:18px;border-radius:50%;border:1px solid rgba(82,213,106,.25);transition:border-color .3s,box-shadow .3s}
+.lv-core.hit::after{animation:lvHit .5s ease-out}
+@keyframes lvHit{0%{box-shadow:0 0 0 0 rgba(82,213,106,.35)}100%{box-shadow:0 0 0 10px rgba(82,213,106,0)}}
+.lv-core.alert::after{border-color:rgba(255,176,32,.9);box-shadow:0 0 30px rgba(255,176,32,.35)}
+.lv-tag{display:flex;align-items:center;gap:6px;backdrop-filter:blur(6px)}
+.lv-tag b{font-weight:600;color:#fff}
+.lv-tag i{width:6px;height:6px;border-radius:50%;background:#ffb020;flex:none}
+.lv-tag.ok i{background:#52d56a}
+.lv-tag{transform:translate(0,-50%) scale(.96)}.lv-tag.on{transform:translate(0,-50%)}
+.lv-tag.l{transform:translate(-100%,-50%) scale(.96)}.lv-tag.l.on{transform:translate(-100%,-50%)}
+.lv-tag{transition:opacity .35s,transform .35s,border-color .35s,color .35s}
