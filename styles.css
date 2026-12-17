@@ -1136,3 +1136,6 @@ footer .f6{display:block;margin-top:6px}
 .csg-h h2{max-width:none}
 .csg-h h2 span{display:block}
 @media(min-width:700px){.csg-h h2 span{white-space:nowrap}}
+.csg-more{display:flex;justify-content:center;margin-top:36px}
+.csg-go{font-size:.88rem;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.csg-c:hover .csg-go{text-decoration:underline;text-underline-offset:4px}
