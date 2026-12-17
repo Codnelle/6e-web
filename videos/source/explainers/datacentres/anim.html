@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000;overflow:hidden;font-family:Inter,system-ui,sans-serif}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}.f{width:1920px;height:1080px;position:absolute;left:0;top:0;overflow:hidden;opacity:0}[data-in]{transform-box:fill-box;transform-origin:center}
+.f>svg{position:absolute;inset:0;width:1920px;height:1080px}
+.pill{position:absolute;left:48px;top:40px;background:#1a203e;color:#fff;font:600 26px Inter;padding:12px 26px 12px 46px;border-radius:40px}
+.pill:before{content:"";position:absolute;left:22px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#2db04b}
+.card{position:absolute;background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(26,32,62,.14);font:600 30px Inter;color:#1a203e;padding:18px 26px;display:flex;align-items:center;gap:14px}
+.card small{display:block;font:400 20px Inter;color:#6b7290;margin-top:4px}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block}
+.cap{position:absolute;left:90px;top:80px;font:700 58px/1.2 Inter;color:#fff}
+.cap em{font-style:normal;color:#6dc981}
+.btn{display:inline-block;background:#1a203e;color:#fff;font:600 20px Inter;padding:10px 22px;border-radius:30px;margin-top:16px}
+</style></head><body><div id="stage">
+
+<!-- F1: the estate -->
+<div class="f" id="f1">
+<svg id="pan1" viewBox="0 0 1920 1080">
+<rect width="1920" height="1080" fill="#cde2f3"/>
+<circle cx="1660" cy="170" r="70" fill="#fbdc7a"/>
+<g fill="#fff"><ellipse cx="300" cy="190" rx="80" ry="30"/><ellipse cx="360" cy="175" rx="60" ry="34"/><ellipse cx="1400" cy="240" rx="90" ry="30"/><ellipse cx="1460" cy="222" rx="60" ry="32"/></g>
+<path d="M0 760 Q300 650 700 720 T1400 700 T1920 690 V840 H0Z" fill="#bcd9c4"/>
+<rect y="830" width="1920" height="250" fill="#8a8b93"/><rect y="820" width="1920" height="14" fill="#a7a8af"/>
+
+<g id="dash"></g>
+<!-- three data halls, receding -->
+<g data-in="0.6"><g transform="translate(140,560) scale(.62)">
+ <rect x="0" y="0" width="560" height="22" rx="4" fill="#5a6383"/><rect x="14" y="22" width="532" height="400" fill="#eef1f8"/>
+ <g fill="#282f45"><rect x="60" y="60" width="80" height="350" rx="6"/><rect x="170" y="60" width="80" height="350" rx="6"/><rect x="280" y="60" width="80" height="350" rx="6"/><rect x="390" y="60" width="80" height="350" rx="6"/></g>
+</g></g>
+<g data-in="1.0"><g transform="translate(700,470)">
+ <rect x="0" y="0" width="560" height="26" rx="4" fill="#5a6383"/><rect x="14" y="26" width="532" height="334" fill="#eef1f8"/>
+ <g fill="#282f45"><rect x="60" y="60" width="86" height="300" rx="6"/><rect x="176" y="60" width="86" height="300" rx="6"/><rect x="292" y="60" width="86" height="300" rx="6"/><rect x="408" y="60" width="86" height="300" rx="6"/></g>
+ <g fill="#3a425f"><rect x="70" y="78" width="66" height="16" rx="3"/><rect x="70" y="108" width="66" height="16" rx="3"/><rect x="70" y="138" width="66" height="16" rx="3"/><rect x="70" y="168" width="66" height="16" rx="3"/><rect x="70" y="198" width="66" height="16" rx="3"/><rect x="70" y="228" width="66" height="16" rx="3"/><rect x="70" y="258" width="66" height="16" rx="3"/><rect x="70" y="288" width="66" height="16" rx="3"/>
+ <rect x="186" y="78" width="66" height="16" rx="3"/><rect x="186" y="108" width="66" height="16" rx="3"/><rect x="186" y="138" width="66" height="16" rx="3"/><rect x="186" y="168" width="66" height="16" rx="3"/><rect x="186" y="198" width="66" height="16" rx="3"/><rect x="186" y="228" width="66" height="16" rx="3"/><rect x="186" y="258" width="66" height="16" rx="3"/><rect x="186" y="288" width="66" height="16" rx="3"/>
+ <rect x="302" y="78" width="66" height="16" rx="3"/><rect x="302" y="108" width="66" height="16" rx="3"/><rect x="302" y="138" width="66" height="16" rx="3"/><rect x="302" y="168" width="66" height="16" rx="3"/><rect x="302" y="198" width="66" height="16" rx="3"/><rect x="302" y="228" width="66" height="16" rx="3"/><rect x="302" y="258" width="66" height="16" rx="3"/><rect x="302" y="288" width="66" height="16" rx="3"/>
+ <rect x="418" y="78" width="66" height="16" rx="3"/><rect x="418" y="108" width="66" height="16" rx="3"/><rect x="418" y="138" width="66" height="16" rx="3"/><rect x="418" y="168" width="66" height="16" rx="3"/><rect x="418" y="198" width="66" height="16" rx="3"/><rect x="418" y="228" width="66" height="16" rx="3"/><rect x="418" y="258" width="66" height="16" rx="3"/><rect x="418" y="288" width="66" height="16" rx="3"/></g>
+ <g fill="#2db04b"><circle cx="126" cy="86" r="4"/><circle cx="126" cy="146" r="4"/><circle cx="126" cy="206" r="4"/><circle cx="126" cy="266" r="4"/><circle cx="242" cy="116" r="4"/><circle cx="242" cy="176" r="4"/><circle cx="242" cy="236" r="4"/><circle cx="358" cy="86" r="4"/><circle cx="358" cy="146" r="4"/><circle cx="358" cy="266" r="4"/><circle cx="474" cy="116" r="4"/><circle cx="474" cy="206" r="4"/><circle cx="474" cy="296" r="4"/></g>
+</g></g>
+<!-- DG set + fuel tank -->
+<g data-in="1.6"><g transform="translate(1330,700)"><rect width="190" height="130" rx="10" fill="#3a8a4f"/><rect x="20" y="30" width="110" height="12" rx="4" fill="#2c6d3d"/><rect x="20" y="56" width="110" height="12" rx="4" fill="#2c6d3d"/><rect x="150" y="30" width="22" height="80" rx="6" fill="#fff"/><rect x="154" y="64" width="14" height="42" rx="4" fill="#f2a93b"/><rect x="40" y="-30" width="12" height="30" fill="#3a8a4f"/></g></g>
+<!-- container DC + exchange, small -->
+<g data-in="2.0"><g transform="translate(1580,690)"><rect width="260" height="140" rx="6" fill="#e9ecf4" stroke="#c9cfdd" stroke-width="4"/><g fill="#c9cfdd"><rect x="20" y="0" width="6" height="140"/><rect x="60" y="0" width="6" height="140"/><rect x="100" y="0" width="6" height="140"/><rect x="140" y="0" width="6" height="140"/><rect x="180" y="0" width="6" height="140"/><rect x="220" y="0" width="6" height="140"/></g></g></g>
+<g fill="#fff"><rect x="40" y="925" width="70" height="10" rx="5"/><rect x="240" y="925" width="70" height="10" rx="5"/><rect x="440" y="925" width="70" height="10" rx="5"/><rect x="640" y="925" width="70" height="10" rx="5"/><rect x="840" y="925" width="70" height="10" rx="5"/><rect x="1040" y="925" width="70" height="10" rx="5"/><rect x="1240" y="925" width="70" height="10" rx="5"/><rect x="1440" y="925" width="70" height="10" rx="5"/><rect x="1640" y="925" width="70" height="10" rx="5"/><rect x="1840" y="925" width="70" height="10" rx="5"/></g>
+</svg>
+<div class="pill" data-in="0.2">Data centres</div>
+<div class="card" data-in="2.8" style="left:300px;top:390px"><span class="dot" style="background:#2db04b"></span>Data hall<small style="margin:0 0 0 6px">· MSC · exchange · smart rack</small></div>
+<div class="card" data-in="3.4" style="left:1320px;top:560px">⛽ DG &amp; fuel</div>
+<div class="card" data-in="3.8" style="left:1580px;top:560px">📦 Container DC</div>
+</div>
+
+<!-- F2: inside the hall -->
+<div class="f" id="f2">
+<svg viewBox="0 0 1920 1080">
+<rect width="1920" height="1080" fill="#ebe1cf"/><rect width="1920" height="90" fill="#e2d6c1"/>
+<rect y="860" width="1920" height="220" fill="#d8c7a8"/><rect y="850" width="1920" height="14" fill="#c8b48f"/>
+<!-- raised floor tiles -->
+<g stroke="#c8b48f" stroke-width="3"><line x1="0" y1="930" x2="1920" y2="930"/><line x1="0" y1="1010" x2="1920" y2="1010"/></g>
+<!-- ceiling lights -->
+<g fill="#3c5a8a"><rect x="590" y="90" width="6" height="40"/><path d="M553 170h80l-20-40h-40z"/><rect x="1320" y="90" width="6" height="40"/><path d="M1283 170h80l-20-40h-40z"/></g>
+<g fill="#f3e3bd" opacity=".7"><path d="M553 170h80l90 680H463z"/><path d="M1283 170h80l90 680h-260z"/></g>
+<!-- CCTV -->
+<g data-in="0.6"><g transform="translate(150,150) rotate(18)"><rect x="-40" y="-8" width="40" height="16" fill="#8e94a8"/><rect x="0" y="-18" width="90" height="36" rx="18" fill="#fff"/><circle cx="84" cy="0" r="8" fill="#1a203e"/></g></g>
+<!-- CRAC unit -->
+<g data-in="0.9"><g transform="translate(120,430)"><rect width="230" height="420" rx="12" fill="#f5f7fb" stroke="#d4d9e6" stroke-width="4"/><g fill="#d4d9e6"><rect x="30" y="40" width="170" height="10" rx="5"/><rect x="30" y="70" width="170" height="10" rx="5"/><rect x="30" y="100" width="170" height="10" rx="5"/><rect x="30" y="130" width="170" height="10" rx="5"/></g><circle cx="115" cy="270" r="70" fill="#e4e8f1"/><g fill="#8e94a8"><path d="M115 270l-10-55a12 12 0 0 1 20 0z"/><path d="M115 270l48 28a12 12 0 0 1-10 17z"/><path d="M115 270l-48 28a12 12 0 0 0 10 17z"/></g><circle cx="195" cy="380" r="7" fill="#2db04b"/></g></g>
+<!-- rack row -->
+<g data-in="1.2"><g transform="translate(470,330)">
+ <g fill="#282f45"><rect x="0" width="150" height="520" rx="8"/><rect x="170" width="150" height="520" rx="8"/><rect x="340" width="150" height="520" rx="8"/><rect x="510" width="150" height="520" rx="8"/><rect x="680" width="150" height="520" rx="8"/></g>
+ <g fill="#3a425f" id="u"></g>
+</g></g>
+<!-- UPS + battery bank -->
+<g data-in="1.6"><g transform="translate(1390,560)"><rect width="150" height="290" rx="10" fill="#3a425f"/><rect x="20" y="24" width="110" height="60" rx="6" fill="#7daefd"/><circle cx="40" cy="110" r="7" fill="#2db04b"/><circle cx="64" cy="110" r="7" fill="#2db04b"/></g></g>
+<g data-in="1.8"><g transform="translate(1560,640)"><g fill="#5a6383"><rect width="110" height="64" rx="8"/><rect y="74" width="110" height="64" rx="8"/><rect y="148" width="110" height="64" rx="8"/><rect x="120" width="110" height="64" rx="8"/><rect x="120" y="74" width="110" height="64" rx="8"/><rect x="120" y="148" width="110" height="64" rx="8"/></g><g fill="#f2a93b"><rect x="14" y="-8" width="16" height="10" rx="2"/><rect x="134" y="-8" width="16" height="10" rx="2"/></g></g></g>
+<!-- door with access reader -->
+<g data-in="2.1"><g transform="translate(1790,330)"><rect width="130" height="520" fill="#d2c3a4"/><rect x="14" y="14" width="116" height="506" fill="#c39a6b"/><rect x="96" y="250" width="24" height="40" rx="5" fill="#1a203e"/><circle cx="108" cy="262" r="4" fill="#2db04b"/></g></g>
+<!-- water rope sensor on floor -->
+<path id="rope" d="M470 872 C700 880 900 864 1180 874 S1500 880 1700 870" stroke="#7daefd" stroke-width="6" fill="none" stroke-dasharray="2 14" stroke-linecap="round"/>
+<!-- tags -->
+<g font-family="Inter" font-weight="600" font-size="22">
+<g data-in="3.2"><g transform="translate(110,60)"><rect width="120" height="40" rx="10" fill="#22a39a"/><rect x="18" y="13" width="70" height="6" rx="3" fill="#fff" opacity=".9"/><rect x="18" y="23" width="50" height="6" rx="3" fill="#fff" opacity=".9"/></g></g>
+<g data-in="3.6"><g transform="translate(175,380)"><rect width="120" height="40" rx="10" fill="#7a5ce6"/><rect x="18" y="13" width="70" height="6" rx="3" fill="#fff"/><rect x="18" y="23" width="50" height="6" rx="3" fill="#fff"/></g></g>
+<g data-in="4.0"><g transform="translate(820,270)"><rect width="120" height="40" rx="10" fill="#e3477d"/><rect x="18" y="13" width="70" height="6" rx="3" fill="#fff"/><rect x="18" y="23" width="50" height="6" rx="3" fill="#fff"/></g></g>
+<g data-in="4.4"><g transform="translate(1405,505)"><rect width="120" height="40" rx="10" fill="#f2a93b"/><rect x="18" y="13" width="70" height="6" rx="3" fill="#fff"/><rect x="18" y="23" width="50" height="6" rx="3" fill="#fff"/></g></g>
+<g data-in="4.8"><g transform="translate(1790,270)"><rect width="120" height="40" rx="10" fill="#e5533d"/><rect x="18" y="13" width="70" height="6" rx="3" fill="#fff"/><rect x="18" y="23" width="50" height="6" rx="3" fill="#fff"/></g></g>
+<g data-in="5.2"><g transform="translate(1050,895)"><rect width="120" height="40" rx="10" fill="#3c7be0"/><rect x="18" y="13" width="70" height="6" rx="3" fill="#fff"/><rect x="18" y="23" width="50" height="6" rx="3" fill="#fff"/></g></g>
+</g>
+</svg>
+</div>
+
+<!-- F3: 2 a.m., heat rising -->
+<div class="f" id="f3">
+<svg viewBox="0 0 1920 1080">
+<rect width="1920" height="1080" fill="#1a203e"/>
+<g transform="translate(1260,120)"><rect width="420" height="540" fill="#2a3160"/><rect x="16" y="16" width="186" height="508" fill="#11162e"/><rect x="218" y="16" width="186" height="508" fill="#11162e"/><path d="M340 120a60 60 0 1 0 40 100a48 48 0 1 1 -40 -100z" fill="#f4ede5"/><g fill="#fff"><circle cx="80" cy="90" r="3"/><circle cx="150" cy="300" r="3"/><circle cx="260" cy="420" r="3"/><circle cx="60" cy="440" r="3"/></g></g>
+<!-- bed -->
+<rect x="200" y="560" width="50" height="320" rx="20" fill="#3b4377"/>
+<rect x="220" y="700" width="1080" height="150" rx="30" fill="#3b4377"/>
+<ellipse cx="420" cy="660" rx="150" ry="55" fill="#e9e6f5"/>
+<path d="M560 640 Q900 600 1260 640 L1280 760 H530 Z" fill="#5a63b5"/>
+<circle cx="420" cy="610" r="64" fill="#b97850"/><path d="M356 600a64 64 0 0 1 120-38q-40 6-70 40z" fill="#1e1a1a"/>
+<g id="eyesC"><path d="M395 612q10-6 20 0M432 612q10-6 20 0" stroke="#1e1a1a" stroke-width="5" fill="none" stroke-linecap="round"/></g><g id="eyesO" opacity="0"><circle cx="405" cy="610" r="6" fill="#1e1a1a"/><circle cx="442" cy="610" r="6" fill="#1e1a1a"/></g>
+<!-- nightstand + phone -->
+<rect x="1340" y="700" width="300" height="200" fill="#4a3c5e"/>
+<rect x="1440" y="680" width="110" height="20" rx="6" fill="#dbe1ff"/>
+<g id="buzz" stroke="#7daefd" stroke-width="5" fill="none" opacity=".8"><path d="M1420 660q-16-30 0-60"/><path d="M1570 660q16-30 0-60"/></g>
+<text x="1355" y="680" font-family="Inter" font-weight="700" font-size="30" fill="#ef5b5b">2:07</text>
+</svg>
+<div class="card" data-in="1.0" style="left:620px;top:170px;flex-direction:column;align-items:flex-start;width:420px">
+ <div style="display:flex;gap:14px;align-items:center">🌡️ Hot aisle · Hall B</div>
+ <div style="font:700 72px Inter;color:#e5533d;margin-top:6px"><span id="temp">23</span>°C <span id="tfrom"  style="font:500 26px Inter;color:#6b7290">↑ from 23°C</span></div>
+ <svg width="370" height="70" style="position:static"><polyline id="tline" points="0,60 60,58 120,55 170,50 220,40 270,30 320,18 370,6" fill="none" stroke="#e5533d" stroke-width="5" stroke-linecap="round"/></svg>
+</div>
+<div class="card" id="upscard" data-in="5.0" style="left:620px;top:470px;width:420px">🔋 UPS 2 battery<small style="margin-left:auto;color:#e5533d;font-weight:600">Not responding</small></div>
+</div>
+
+<!-- F4: UNiLENZ joins it up -->
+<div class="f" id="f4">
+<svg viewBox="0 0 1920 1080">
+<rect width="1920" height="1080" fill="#ebe1cf"/><rect width="1920" height="90" fill="#e2d6c1"/>
+<rect y="860" width="1920" height="220" fill="#d8c7a8"/><rect y="850" width="1920" height="14" fill="#c8b48f"/>
+<g transform="translate(120,430)"><rect width="230" height="420" rx="12" fill="#f5f7fb" stroke="#d4d9e6" stroke-width="4"/><circle cx="115" cy="270" r="70" fill="#e4e8f1"/><circle cx="195" cy="380" r="7" fill="#2db04b"/></g>
+<g transform="translate(470,330)" fill="#282f45"><rect x="0" width="150" height="520" rx="8"/><rect x="170" width="150" height="520" rx="8"/><rect x="340" width="150" height="520" rx="8"/><rect x="510" width="150" height="520" rx="8"/><rect x="680" width="150" height="520" rx="8"/></g>
+<g transform="translate(1390,560)"><rect width="150" height="290" rx="10" fill="#3a425f"/><rect x="20" y="24" width="110" height="60" rx="6" fill="#7daefd"/></g>
+<g transform="translate(1560,640)" fill="#5a6383"><rect width="110" height="64" rx="8"/><rect y="74" width="110" height="64" rx="8"/><rect y="148" width="110" height="64" rx="8"/><rect x="120" width="110" height="64" rx="8"/><rect x="120" y="74" width="110" height="64" rx="8"/><rect x="120" y="148" width="110" height="64" rx="8"/></g>
+<g transform="translate(1790,330)"><rect width="130" height="520" fill="#d2c3a4"/><rect x="14" y="14" width="116" height="506" fill="#c39a6b"/><rect x="96" y="250" width="24" height="40" rx="5" fill="#1a203e"/></g>
+<g transform="translate(150,150) rotate(18)"><rect x="-40" y="-8" width="40" height="16" fill="#8e94a8"/><rect x="0" y="-18" width="90" height="36" rx="18" fill="#fff"/><circle cx="84" cy="0" r="8" fill="#1a203e"/></g>
+<!-- links -->
+<g fill="none" stroke-width="5" stroke-linecap="round">
+ <path class="lk" d="M960 240 Q560 220 240 440" stroke="#3c7be0" stroke-dasharray="4 14"/>
+ <path class="lk" d="M960 240 Q700 300 620 340" stroke="#3c7be0"/>
+ <path class="lk" d="M960 240 Q1000 300 1060 340" stroke="#3c7be0"/>
+ <path class="lk" d="M960 240 Q1350 260 1465 560" stroke="#3c7be0" stroke-dasharray="4 14"/>
+ <path class="lk" d="M960 240 Q1500 200 1800 580" stroke="#3c7be0" stroke-dasharray="4 14"/>
+ <path class="lk" d="M960 240 Q500 120 240 170" stroke="#3c7be0" stroke-dasharray="4 14"/>
+</g>
+<g fill="#2db04b" id="pkts"><circle cx="520" cy="270" r="9"/><circle cx="1330" cy="330" r="9"/><circle cx="1520" cy="320" r="9"/><circle cx="560" cy="160" r="9"/></g>
+<!-- rack sensors -->
+<g data-in="1.3"><g fill="#fff" stroke="#1a203e" stroke-width="3"><rect x="590" y="360" width="60" height="28" rx="8"/><rect x="1030" y="360" width="60" height="28" rx="8"/></g></g>
+<g data-in="0.8"><g transform="translate(880,190)"><rect width="160" height="100" rx="16" fill="#fff" stroke="#1a203e" stroke-width="4"/><circle cx="30" cy="30" r="8" fill="#2db04b"/><rect x="48" y="25" width="80" height="10" rx="5" fill="#d4d9e6"/><text x="80" y="76" text-anchor="middle" font-family="Inter" font-weight="700" font-size="24" fill="#1a203e">SCALE X</text></g></g>
+</svg>
+</div>
+
+<!-- F5: the live view -->
+<div class="f" id="f5" style="background:#f4ede5">
+<div id="panel" data-in="0.1" style="position:absolute;left:120px;top:150px;width:1100px;background:#fff;border-radius:26px;box-shadow:0 14px 40px rgba(26,32,62,.12);padding:34px 40px;box-sizing:border-box">
+ <div style="font:700 30px Inter;color:#1a203e">All data centres <span style="font:400 22px Inter;color:#6b7290;margin-left:10px">86 sites · 3,400 racks · live</span></div>
+ <div id="grid" style="display:grid;grid-template-columns:repeat(34,1fr);gap:7px;margin-top:28px"></div>
+</div>
+<div class="card" data-in="4.2" style="left:1270px;top:220px;width:540px;flex-direction:column;align-items:flex-start;padding:28px 32px">
+ <div style="display:flex;gap:14px;align-items:center">❄️ Mumbai · MSC 03</div>
+ <small>CRAC 2 compressor current climbing</small>
+ <div style="width:100%;height:12px;background:#eef0f5;border-radius:6px;margin-top:20px"><div id="bar" style="width:72%;height:12px;background:#f2a93b;border-radius:6px"></div></div>
+ <div style="font:600 24px Inter;margin-top:18px">Likely to trip in ~6 hours</div>
+ <span class="btn" data-in="6.0">Raise work order</span>
+</div>
+<div class="card" data-in="6.6" style="left:1270px;top:640px;width:540px;flex-direction:column;align-items:flex-start;padding:28px 32px">
+ <small style="margin:0">PUE · this month</small>
+ <div style="font:700 64px Inter;margin-top:6px"><span id="pue">1.62</span> <span data-in="8.6" style="font:600 26px Inter;color:#2db04b">↓ from 1.62</span></div>
+</div>
+</div>
+
+<!-- F6: outcome -->
+<div class="f" id="f6">
+<svg viewBox="0 0 1920 1080">
+<rect width="1920" height="1080" fill="#1a203e"/>
+<g transform="translate(1260,320)"><rect width="420" height="540" fill="#2a3160"/><rect x="16" y="16" width="186" height="508" fill="#11162e"/><rect x="218" y="16" width="186" height="508" fill="#11162e"/><path d="M340 120a60 60 0 1 0 40 100a48 48 0 1 1 -40 -100z" fill="#f4ede5"/></g>
+<rect x="200" y="660" width="50" height="320" rx="20" fill="#3b4377"/>
+<rect x="220" y="800" width="1000" height="150" rx="30" fill="#3b4377"/>
+<ellipse cx="420" cy="760" rx="150" ry="55" fill="#e9e6f5"/>
+<path d="M560 740 Q900 700 1180 740 L1200 860 H530 Z" fill="#5a63b5"/>
+<circle cx="420" cy="710" r="64" fill="#b97850"/><path d="M356 700a64 64 0 0 1 120-38q-40 6-70 40z" fill="#1e1a1a"/>
+<path d="M395 716q10 6 20 0M432 716q10 6 20 0" stroke="#1e1a1a" stroke-width="5" fill="none" stroke-linecap="round"/>
+<g id="zz"><text x="520" y="640" font-family="Inter" font-weight="700" font-size="34" fill="#8a91c7">z</text><text x="560" y="600" font-family="Inter" font-weight="700" font-size="44" fill="#8a91c7">z</text></g>
+<rect x="1260" y="860" width="300" height="200" fill="#4a3c5e"/><rect x="1360" y="840" width="110" height="20" rx="6" fill="#5a5f88"/>
+</svg>
+<div class="cap"><div data-in="1.0">No unplanned downtime.</div><div data-in="2.0">Lower PUE.</div><div data-in="3.2"><em>Every rack, watched live.</em></div></div>
+</div>
+
+</div><script>
+const g=document.getElementById('grid');for(let i=0;i<34*22;i++){const d=document.createElement('div');d.style.cssText='aspect-ratio:1;border-radius:4px;background:'+(i==34*9+11?'#f2a93b':(((i*2654435761)%100)/100<.45?'#6dc981':'#2db04b'));if(i==34*9+11)d.style.boxShadow='0 0 0 5px rgba(242,169,59,.35)';g.appendChild(d)}
+const u=document.getElementById('u');for(let c=0;c<5;c++)for(let r=0;r<13;r++){u.insertAdjacentHTML('beforeend',`<rect x="${c*170+16}" y="${24+r*37}" width="118" height="24" rx="4"/><circle cx="${c*170+122}" cy="${36+r*37}" r="5" fill="${(c*13+r)%7==0?'#f2a93b':'#2db04b'}"/>`)}
+
+const SC=[[0,8.5],[8,17.5],[17,27.5],[27,36.5],[36,47.5],[47,56]];
+const FADE=.5;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-x,3);
+const eb=x=>{const c1=1.5,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const frames=[...document.querySelectorAll('.f')];
+const tiles=[...document.querySelectorAll('#grid>div')];
+const AMB=34*9+11;
+tiles.forEach((d,i)=>{d.dataset.c=i==AMB?'#2db04b':d.style.background;d.style.boxShadow='none'});
+const links=[...document.querySelectorAll('.lk')];
+links.forEach(p=>{p.dataset.len=p.getTotalLength();p.dataset.dash=p.getAttribute('stroke-dasharray')||''});
+const pk=[...document.querySelectorAll('#pkts circle')];
+const rope=document.getElementById('rope'),rl=rope.getTotalLength();
+const tl=document.getElementById('tline'),tll=tl.getTotalLength();
+function pop(el,lt){const t0=parseFloat(el.dataset.in);const x=cl((lt-t0)/.5);
+  el.style.opacity=eo(x);const s=.86+.14*eb(x);
+  el.style.transform=`translateY(${(1-eo(x))*24}px) scale(${s})`;}
+window.render=function(t){
+  const stage=document.getElementById('stage');stage.style.transform=`scale(${innerWidth/1920})`;
+  frames.forEach((f,i)=>{const [a,b]=SC[i];let o=0;
+    if(t>=a&&t<=b){o=Math.min(cl((t-a)/FADE),i==SC.length-1?1:cl((b-t)/FADE));if(i==0)o=Math.min(1,cl((b-t)/FADE))}
+    f.style.opacity=o;f.style.visibility=o>0?'visible':'hidden';
+    const lt=t-a;f.querySelectorAll('[data-in]').forEach(el=>pop(el,lt));
+    if(o>0)scene[i](lt,f)});
+};
+const blink=(t,k)=>(Math.sin(t*3+k*1.7)>-.2);
+const scene=[
+ (lt,f)=>{document.getElementById('pan1').style.transform=`scale(1.06) translateX(${40-lt*10}px)`;
+   f.querySelectorAll('circle[fill="#2db04b"],g[fill="#2db04b"] circle').forEach((c,k)=>c.style.opacity=blink(lt,k)?1:.3)},
+ (lt,f)=>{const x=cl((lt-2.4)/1.4);rope.style.strokeDashoffset=0;rope.style.opacity=eo(x);
+   f.querySelectorAll('#u circle').forEach((c,k)=>c.style.opacity=blink(lt*1.3,k)?1:.35);
+   f.querySelector('svg').style.transform=`scale(${1.02+lt*.004})`},
+ (lt,f)=>{const x=cl((lt-1.5)/4.5);document.getElementById('temp').textContent=Math.round(23+8*io(x));
+   tl.style.strokeDasharray=tll;tl.style.strokeDashoffset=tll*(1-io(x));
+   const u=document.getElementById('upscard');const sh=cl((lt-5.2)/.8);if(lt>5.2&&lt<6)u.style.transform+=` translateX(${Math.sin(lt*60)*8*(1-sh)}px)`;
+   const bz=document.getElementById('buzz');bz.style.opacity=lt>6.5?(Math.sin(lt*14)>0?1:.15):0;
+   document.getElementById('eyesC').style.opacity=lt>7.8?0:1;document.getElementById('eyesO').style.opacity=lt>7.8?1:0;
+   f.querySelector('svg').style.transform=`scale(${1+lt*.003})`},
+ (lt,f)=>{links.forEach((p,k)=>{const L=+p.dataset.len,x=io(cl((lt-1.8-k*.35)/1));
+     if(x<1){p.style.strokeDasharray=`${L*x} ${L}`}else{p.style.strokeDasharray=p.dataset.dash||'none'}});
+   pk.forEach((c,k)=>{const p=links[[0,3,4,5][k]];const L=+p.dataset.len;const s=cl((lt-4.4)/.01);
+     const u=((lt*.35+k*.27)%1);const pt=p.getPointAtLength(L*(1-u));c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y);c.style.opacity=s});},
+ (lt,f)=>{tiles.forEach((d,i)=>{const r=Math.floor(i/34),c=i%34;const x=cl((lt-.4-(r+c)*.035)/.3);d.style.opacity=x;d.style.transform=`scale(${.6+.4*eo(x)})`;
+     if(i==AMB){const a=lt>3.2;d.style.background=a?'#f2a93b':d.dataset.c;d.style.boxShadow=a?`0 0 0 ${4+4*Math.abs(Math.sin(lt*3))}px rgba(242,169,59,.35)`:'none'}});
+   document.getElementById('bar').style.width=(72*io(cl((lt-4.7)/1.4)))+'%';
+   document.getElementById('pue').textContent=(1.62-.14*io(cl((lt-7.2)/1.4))).toFixed(2);
+   document.getElementById('panel').style.transform+=` scale(${1+lt*.002})`},
+ (lt,f)=>{const z=document.getElementById('zz');z.style.transform=`translateY(${-((lt*20)%40)}px)`;z.style.opacity=.6+.4*Math.sin(lt*2)},
+];
+</script>
+</body></html>
