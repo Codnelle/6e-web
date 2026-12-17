@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000;overflow:hidden;font-family:Inter,system-ui,sans-serif}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+.f{width:1920px;height:1080px;position:absolute;left:0;top:0;overflow:hidden;opacity:0}
+[data-in]{transform-box:fill-box;transform-origin:center}
+.f>svg{position:absolute;inset:0;width:1920px;height:1080px}
+.pill{position:absolute;left:48px;top:40px;background:#1a203e;color:#fff;font:600 26px Inter;padding:12px 26px 12px 46px;border-radius:40px}
+.pill:before{content:"";position:absolute;left:22px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#2db04b}
+.card{position:absolute;background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(26,32,62,.14);font:600 30px Inter;color:#1a203e;padding:18px 26px;display:flex;align-items:center;gap:14px}
+.card small{display:block;font:400 20px Inter;color:#6b7290;margin-top:4px}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block}
+.cap{position:absolute;left:90px;top:80px;font:700 58px/1.2 Inter;color:#fff}
+.cap em{font-style:normal;color:#6dc981}
+.btn{display:inline-block;background:#1a203e;color:#fff;font:600 20px Inter;padding:10px 22px;border-radius:30px;margin-top:16px}
+</style></head><body><div id="stage">
+
+<!-- S1: stores on the road -->
+<div class="f" id="f1">
+<svg viewBox="0 0 1920 1080" id="pan1">
+<rect x="-200" width="2400" height="1080" fill="#cde2f3"/>
+<circle cx="1660" cy="170" r="70" fill="#fbdc7a"/>
+<g fill="#fff"><ellipse cx="300" cy="190" rx="80" ry="30"/><ellipse cx="360" cy="175" rx="60" ry="34"/><ellipse cx="1300" cy="240" rx="90" ry="30"/><ellipse cx="1360" cy="222" rx="60" ry="32"/></g>
+<path d="M-200 760 Q300 650 700 720 T1400 700 T2200 690 V840 H-200Z" fill="#bcd9c4"/>
+<rect x="-200" y="830" width="2400" height="250" fill="#8a8b93"/><rect x="-200" y="820" width="2400" height="14" fill="#a7a8af"/>
+<g fill="#fff" id="dashes"></g>
+<g data-in="0.6"><g transform="translate(80,520) scale(.8)" class="store" data-name="PUNE · 112"></g></g>
+<g data-in="1.1"><g transform="translate(700,470)" class="store" data-name="FRESH MART"></g></g>
+<g data-in="1.6"><g transform="translate(1390,520) scale(.8)" class="store" data-name="NAGPUR · 087"></g></g>
+</svg>
+<div class="pill" data-in="0.2">Multi-site retail</div>
+<div class="card" data-in="2.8" style="left:150px;top:400px"><span class="dot" style="background:#2db04b"></span>Pune · 112</div>
+<div class="card" data-in="3.3" style="left:820px;top:340px"><span class="dot" style="background:#2db04b"></span>Mumbai · 004</div>
+<div class="card" data-in="3.8" style="left:1450px;top:400px"><span class="dot" style="background:#2db04b"></span>Nagpur · 087</div>
+</div>
+
+<!-- S2: inside the store -->
+<div class="f" id="f2">
+<svg viewBox="0 0 1920 1080">
+<rect width="1920" height="1080" fill="#f1e7d6"/><rect width="1920" height="90" fill="#e2d6c1"/>
+<rect y="860" width="1920" height="220" fill="#dccbb0"/><rect y="850" width="1920" height="14" fill="#c8b48f"/>
+<g fill="#3c5a8a"><rect x="500" y="90" width="6" height="40"/><path d="M463 170h80l-20-40h-40z"/><rect x="960" y="90" width="6" height="40"/><path d="M923 170h80l-20-40h-40z"/><rect x="1420" y="90" width="6" height="40"/><path d="M1383 170h80l-20-40h-40z"/></g>
+<g fill="#f6e6bf" opacity=".75" id="beams"><path d="M463 170h80l90 680H373z"/><path d="M923 170h80l90 680H833z"/><path d="M1383 170h80l90 680h-260z"/></g>
+<!-- AC split unit -->
+<g data-in="0.6"><g transform="translate(1180,150)"><rect width="300" height="90" rx="16" fill="#fff" stroke="#d4d9e6" stroke-width="4"/><rect x="24" y="62" width="250" height="8" rx="4" fill="#d4d9e6"/><circle cx="270" cy="24" r="7" fill="#2db04b"/></g></g>
+<!-- shelves -->
+<g data-in="0.9"><g transform="translate(330,420)" class="shelf"></g></g>
+<g data-in="1.2"><g transform="translate(790,420)" class="shelf"></g></g>
+<!-- fridge -->
+<g data-in="1.5"><g transform="translate(1250,380)"><rect width="230" height="470" rx="12" fill="#e9eef6" stroke="#c9d3e2" stroke-width="5"/><rect x="18" y="20" width="194" height="430" rx="6" fill="#cfe3f7"/><g class="fridgeItems"></g><rect x="190" y="180" width="10" height="90" rx="5" fill="#9aa7bd"/></g></g>
+<!-- checkout -->
+<g data-in="1.8"><g transform="translate(1540,640)"><rect width="300" height="210" rx="10" fill="#c88a55"/><rect y="0" width="300" height="24" rx="6" fill="#a96f3f"/><rect x="200" y="-70" width="70" height="60" rx="8" fill="#1a203e"/><rect x="208" y="-62" width="54" height="36" rx="4" fill="#7daefd"/></g></g>
+<!-- door with people counter -->
+<g data-in="2.1"><g transform="translate(60,330)"><rect width="200" height="520" fill="#d2c3a4"/><rect x="14" y="14" width="172" height="506" fill="#cfe3f7" stroke="#9aa7bd" stroke-width="4"/><line x1="100" y1="14" x2="100" y2="520" stroke="#9aa7bd" stroke-width="4"/><rect x="60" y="-22" width="80" height="22" rx="6" fill="#1a203e"/><circle cx="100" cy="-11" r="5" fill="#e5533d"/></g></g>
+<!-- energy meter -->
+<g data-in="2.4"><g transform="translate(330,190)"><rect width="110" height="150" rx="10" fill="#fff" stroke="#d4d9e6" stroke-width="4"/><rect x="16" y="20" width="78" height="40" rx="4" fill="#1a203e"/><text x="55" y="48" text-anchor="middle" font-family="Inter" font-weight="700" font-size="20" fill="#6dc981">kWh</text><circle cx="55" cy="105" r="18" fill="#e4e8f1"/></g></g>
+<!-- tags -->
+<g data-in="3.2"><g transform="translate(355,140)"><rect width="120" height="40" rx="10" fill="#22a39a"/><rect x="18" y="13" width="70" height="6" rx="3" fill="#fff"/><rect x="18" y="23" width="50" height="6" rx="3" fill="#fff"/></g></g>
+<g data-in="3.6"><g transform="translate(1270,95)"><rect width="120" height="40" rx="10" fill="#7a5ce6"/><rect x="18" y="13" width="70" height="6" rx="3" fill="#fff"/><rect x="18" y="23" width="50" height="6" rx="3" fill="#fff"/></g></g>
+<g data-in="4.0"><g transform="translate(903,195)"><rect width="120" height="40" rx="10" fill="#e3477d"/><rect x="18" y="13" width="70" height="6" rx="3" fill="#fff"/><rect x="18" y="23" width="50" height="6" rx="3" fill="#fff"/></g></g>
+<g data-in="4.4"><g transform="translate(1305,330)"><rect width="120" height="40" rx="10" fill="#3c7be0"/><rect x="18" y="13" width="70" height="6" rx="3" fill="#fff"/><rect x="18" y="23" width="50" height="6" rx="3" fill="#fff"/></g></g>
+<g data-in="4.8"><g transform="translate(100,250)"><rect width="120" height="40" rx="10" fill="#f2a93b"/><rect x="18" y="13" width="70" height="6" rx="3" fill="#fff"/><rect x="18" y="23" width="50" height="6" rx="3" fill="#fff"/></g></g>
+<g data-in="5.2"><g transform="translate(1640,500)"><rect width="120" height="40" rx="10" fill="#e5533d"/><rect x="18" y="13" width="70" height="6" rx="3" fill="#fff"/><rect x="18" y="23" width="50" height="6" rx="3" fill="#fff"/></g></g>
+</svg>
+</div>
+
+<!-- S3: 11:40 pm, store shut, everything still on -->
+<div class="f" id="f3">
+<svg viewBox="0 0 1920 1080">
+<rect width="1920" height="1080" fill="#1a203e"/>
+<path d="M1700 120a60 60 0 1 0 40 100a48 48 0 1 1 -40 -100z" fill="#f4ede5"/>
+<g fill="#fff"><circle cx="300" cy="120" r="3"/><circle cx="800" cy="200" r="3"/><circle cx="1200" cy="90" r="3"/><circle cx="1500" cy="300" r="3"/></g>
+<path d="M0 760 Q300 680 700 730 T1400 710 T1920 700 V840 H0Z" fill="#2a3160"/>
+<rect y="830" width="1920" height="250" fill="#3b4060"/><rect y="820" width="1920" height="14" fill="#4a4f70"/>
+<g transform="translate(560,360) scale(1.15)" class="store night" data-name="FRESH MART"></g>
+<!-- glow from lit windows -->
+<ellipse id="glow" cx="960" cy="830" rx="420" ry="40" fill="#f6e6bf" opacity=".25"/>
+</svg>
+<div class="card" data-in="0.8" style="left:120px;top:150px">🕚 <span id="clock">22:15</span><small style="margin-left:8px">Store closed</small></div>
+<div class="card" data-in="2.2" style="left:1310px;top:300px;width:440px;flex-direction:column;align-items:flex-start">
+ <div>❄️ AC still running</div><small>Set to 18°C, store empty</small>
+</div>
+<div class="card" data-in="3.6" style="left:1310px;top:520px;width:440px;flex-direction:column;align-items:flex-start">
+ <div>⚡ After-hours energy</div>
+ <div style="font:700 64px Inter;color:#e5533d;margin-top:4px"><span id="kwh">0.0</span> <span style="font:500 26px Inter;color:#6b7290">kWh</span></div>
+ <svg width="390" height="60"><polyline id="kline" points="0,54 60,50 120,44 180,38 240,30 300,20 390,6" fill="none" stroke="#e5533d" stroke-width="5" stroke-linecap="round"/></svg>
+</div>
+<div class="card" data-in="7.0" style="left:120px;top:290px">× 412 stores<small style="margin-left:8px">every night</small></div>
+</div>
+
+<!-- S4: SCALE X joins it up -->
+<div class="f" id="f4">
+<svg viewBox="0 0 1920 1080">
+<rect width="1920" height="1080" fill="#f1e7d6"/><rect width="1920" height="90" fill="#e2d6c1"/>
+<rect y="860" width="1920" height="220" fill="#dccbb0"/><rect y="850" width="1920" height="14" fill="#c8b48f"/>
+<g fill="#3c5a8a"><rect x="500" y="90" width="6" height="40"/><path d="M463 170h80l-20-40h-40z"/><rect x="1420" y="90" width="6" height="40"/><path d="M1383 170h80l-20-40h-40z"/></g>
+<g transform="translate(1180,150)"><rect width="300" height="90" rx="16" fill="#fff" stroke="#d4d9e6" stroke-width="4"/></g>
+<g transform="translate(330,420)" class="shelf"></g><g transform="translate(790,420)" class="shelf"></g>
+<g transform="translate(1250,380)"><rect width="230" height="470" rx="12" fill="#e9eef6" stroke="#c9d3e2" stroke-width="5"/><rect x="18" y="20" width="194" height="430" rx="6" fill="#cfe3f7"/></g>
+<g transform="translate(1540,640)"><rect width="300" height="210" rx="10" fill="#c88a55"/></g>
+<g transform="translate(60,330)"><rect width="200" height="520" fill="#d2c3a4"/><rect x="14" y="14" width="172" height="506" fill="#cfe3f7"/><rect x="60" y="-22" width="80" height="22" rx="6" fill="#1a203e"/></g>
+<g transform="translate(330,190)"><rect width="110" height="150" rx="10" fill="#fff" stroke="#d4d9e6" stroke-width="4"/><rect x="16" y="20" width="78" height="40" rx="4" fill="#1a203e"/></g>
+<g fill="none" stroke-width="5" stroke-linecap="round" stroke="#3c7be0">
+ <path class="lk" d="M960 330 Q700 260 440 265" stroke-dasharray="4 14"/>
+ <path class="lk" d="M960 330 Q1100 230 1180 200"/>
+ <path class="lk" d="M960 330 Q600 300 160 310" stroke-dasharray="4 14"/>
+ <path class="lk" d="M960 330 Q1250 320 1365 380" stroke-dasharray="4 14"/>
+ <path class="lk" d="M960 330 Q960 230 960 175"/>
+ <path class="lk" d="M960 330 Q1500 360 1640 570" stroke-dasharray="4 14"/>
+</g>
+<g fill="#2db04b" id="pkts"><circle r="9"/><circle r="9"/><circle r="9"/><circle r="9"/></g>
+<g data-in="0.8"><g transform="translate(880,280)"><rect width="160" height="100" rx="16" fill="#fff" stroke="#1a203e" stroke-width="4"/><circle cx="30" cy="30" r="8" fill="#2db04b"/><rect x="48" y="25" width="80" height="10" rx="5" fill="#d4d9e6"/><text x="80" y="76" text-anchor="middle" font-family="Inter" font-weight="700" font-size="24" fill="#1a203e">SCALE X</text></g></g>
+</svg>
+</div>
+
+<!-- S5: the live view -->
+<div class="f" id="f5" style="background:#f4ede5">
+<div id="panel" data-in="0.1" style="position:absolute;left:120px;top:150px;width:1100px;background:#fff;border-radius:26px;box-shadow:0 14px 40px rgba(26,32,62,.12);padding:34px 40px;box-sizing:border-box">
+ <div style="font:700 30px Inter;color:#1a203e">All stores <span style="font:400 22px Inter;color:#6b7290;margin-left:10px">412 stores · live</span></div>
+ <div id="grid" style="display:grid;grid-template-columns:repeat(34,1fr);gap:7px;margin-top:28px"></div>
+</div>
+<div class="card" data-in="4.2" style="left:1270px;top:180px;width:540px;flex-direction:column;align-items:flex-start;padding:28px 32px">
+ <div>⚡ Pune · Store 112</div>
+ <small>38% more energy than similar stores</small>
+ <div style="width:100%;height:12px;background:#eef0f5;border-radius:6px;margin-top:20px"><div id="bar" style="width:0;height:12px;background:#f2a93b;border-radius:6px"></div></div>
+ <div style="font:600 24px Inter;margin-top:18px">AC and lights left on after closing</div>
+ <span class="btn" data-in="6.0">Fix the schedule</span>
+</div>
+<div class="card" data-in="6.6" style="left:1270px;top:600px;width:540px;flex-direction:column;align-items:flex-start;padding:28px 32px">
+ <small style="margin:0">Store 112 · AC and lights</small>
+ <div style="font:600 30px Inter;margin-top:8px">Off at <span style="color:#2db04b">22:15</span>, on at <span style="color:#2db04b">09:30</span></div>
+ <small data-in="8.4" style="color:#2db04b;font-weight:600">✓ Applied to all 412 stores</small>
+</div>
+</div>
+
+<!-- S6: outcome -->
+<div class="f" id="f6">
+<svg viewBox="0 0 1920 1080">
+<rect width="1920" height="1080" fill="#1a203e"/>
+<path d="M1700 120a60 60 0 1 0 40 100a48 48 0 1 1 -40 -100z" fill="#f4ede5"/>
+<g fill="#fff"><circle cx="300" cy="420" r="3"/><circle cx="800" cy="300" r="3"/><circle cx="1200" cy="90" r="3"/><circle cx="1500" cy="300" r="3"/></g>
+<path d="M0 760 Q300 680 700 730 T1400 710 T1920 700 V840 H0Z" fill="#2a3160"/>
+<rect y="830" width="1920" height="250" fill="#3b4060"/><rect y="820" width="1920" height="14" fill="#4a4f70"/>
+<g transform="translate(1000,440)" class="store dark" data-name="FRESH MART"></g>
+</svg>
+<div class="cap"><div data-in="1.0">Lights and AC off when the store is.</div><div data-in="2.0">Lower energy bills.</div><div data-in="3.2"><em>Every store, read live.</em></div></div>
+</div>
+
+</div>
+<script>
+// ---- build repeated art ----
+const P=['#e5533d','#3c7be0','#2db04b','#f2a93b','#7a5ce6','#e3477d'];
+function store(mode){ // 560 wide, 360 tall, origin top-left of awning
+ const night=mode=='night',dark=mode=='dark';
+ const wall=dark?'#3a3f5e':'#f1e4cc', win=dark?'#262b48':(night?'#f6e6bf':'#cfe3f7');
+ let s=`<rect x="10" y="60" width="540" height="300" fill="${wall}"/>
+ <rect x="0" y="0" width="560" height="60" rx="6" fill="${dark?'#5a3550':'#e3477d'}"/>
+ <text x="280" y="42" text-anchor="middle" font-family="Inter" font-weight="800" font-size="30" fill="#fff" class="sname"></text>
+ <g>${[0,1,2,3,4,5,6].map(i=>`<path d="M${i*80} 60h80l-10 26h-60z" fill="${dark?'#4a2c43':(i%2?'#fff':'#f27aa5')}"/>`).join('')}</g>
+ <rect x="40" y="110" width="310" height="200" fill="${win}" class="swin"/>
+ <rect x="380" y="110" width="140" height="250" fill="${dark?'#262b48':'#cfe3f7'}" stroke="#9aa7bd" stroke-width="4"/><line x1="450" y1="110" x2="450" y2="360" stroke="#9aa7bd" stroke-width="4"/>`;
+ if(!dark){for(let r=0;r<3;r++)for(let c=0;c<9;c++)s+=`<rect x="${58+c*32}" y="${128+r*62}" width="22" height="34" rx="3" fill="${P[(r*9+c)%6]}" opacity="${night?.55:1}"/>`;
+   for(let r=0;r<3;r++)s+=`<rect x="48" y="${164+r*62}" width="294" height="6" fill="#b89b6e" opacity="${night?.6:1}"/>`}
+ if(night)s+=`<rect x="395" y="200" width="110" height="44" rx="6" fill="#fbdc7a"/><text x="450" y="230" text-anchor="middle" font-family="Inter" font-weight="800" font-size="20" fill="#1a203e">CLOSED</text>
+   <g transform="translate(440,-70)"><rect width="110" height="44" rx="8" fill="#fff"/><circle cx="55" cy="22" r="14" fill="#e4e8f1"/><g id="fan"><path d="M55 22l-4-12a5 5 0 0 1 8 0z" fill="#8e94a8"/><path d="M55 22l12 6a5 5 0 0 1-4 7z" fill="#8e94a8"/><path d="M55 22l-12 6a5 5 0 0 0 4 7z" fill="#8e94a8"/></g></g>`;
+ if(dark)s+=`<rect x="395" y="200" width="110" height="44" rx="6" fill="#4a4f70"/>`;
+ return s}
+document.querySelectorAll('.store').forEach(g=>{const m=g.classList.contains('night')?'night':g.classList.contains('dark')?'dark':'';g.innerHTML=store(m);g.querySelector('.sname').textContent=g.dataset.name});
+function shelf(){let s=`<rect width="380" height="430" rx="8" fill="#c88a55"/><rect x="14" y="14" width="352" height="402" fill="#e9d5b4"/>`;
+ for(let r=0;r<4;r++){s+=`<rect x="14" y="${104+r*100}" width="352" height="12" fill="#a96f3f"/>`;for(let c=0;c<8;c++)s+=`<rect x="${26+c*42}" y="${46+r*100}" width="30" height="58" rx="4" fill="${P[(r*3+c)%6]}"/>`}return s}
+document.querySelectorAll('.shelf').forEach(g=>g.innerHTML=shelf());
+document.querySelectorAll('.fridgeItems').forEach(g=>{let s='';for(let r=0;r<5;r++){s+=`<rect x="18" y="${100+r*80}" width="194" height="6" fill="#9aa7bd"/>`;for(let c=0;c<5;c++)s+=`<rect x="${30+c*36}" y="${52+r*80}" width="24" height="46" rx="8" fill="${P[(r+c)%6]}" opacity=".85"/>`}g.innerHTML=s});
+const ds=document.getElementById('dashes');for(let x=-200;x<2200;x+=200)ds.insertAdjacentHTML('beforeend',`<rect x="${x}" y="925" width="70" height="10" rx="5"/>`);
+const gr=document.getElementById('grid');for(let i=0;i<34*22;i++){const d=document.createElement('div');d.style.cssText='aspect-ratio:1;border-radius:4px';d.dataset.c=((i*2654435761)%100)/100<.45?'#6dc981':'#2db04b';d.style.background=d.dataset.c;gr.appendChild(d)}
+
+// ---- engine ----
+const SC=[[0,8.5],[8,17.5],[17,27.5],[27,36.5],[36,47.5],[47,56]],FADE=.5;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),eo=x=>1-Math.pow(1-x,3),eb=x=>{const c1=1.5,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)},io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const frames=[...document.querySelectorAll('.f')],tiles=[...document.querySelectorAll('#grid>div')],AMB=34*8+9;
+const links=[...document.querySelectorAll('.lk')];links.forEach(p=>{p.dataset.len=p.getTotalLength();p.dataset.dash=p.getAttribute('stroke-dasharray')||''});
+const pk=[...document.querySelectorAll('#pkts circle')],kl=document.getElementById('kline'),kll=kl.getTotalLength();
+function pop(el,lt){const x=cl((lt-parseFloat(el.dataset.in))/.5);el.style.opacity=eo(x);el.style.transform=`translateY(${(1-eo(x))*24}px) scale(${.86+.14*eb(x)})`}
+window.render=function(t){document.getElementById('stage').style.transform=`scale(${innerWidth/1920})`;
+ frames.forEach((f,i)=>{const [a,b]=SC[i];let o=0;if(t>=a&&t<=b){o=i==0?cl((b-t)/FADE):Math.min(cl((t-a)/FADE),i==SC.length-1?1:cl((b-t)/FADE))}
+  f.style.opacity=o;f.style.visibility=o>0?'visible':'hidden';const lt=t-a;f.querySelectorAll('[data-in]').forEach(el=>pop(el,lt));if(o>0)scene[i](lt,f)})};
+const scene=[
+ lt=>{document.getElementById('pan1').style.transform=`scale(1.06) translateX(${50-lt*12}px)`},
+ (lt,f)=>{f.querySelector('svg').style.transform=`scale(${1.02+lt*.004})`;document.getElementById('beams').style.opacity=.6+.15*Math.sin(lt*2)},
+ (lt,f)=>{const h=22*60+15+Math.floor(cl(lt/8)*85);document.getElementById('clock').textContent=`${Math.floor(h/60)}:${String(h%60).padStart(2,'0')}`;
+   const x=cl((lt-4)/4.5);document.getElementById('kwh').textContent=(18.4*io(x)).toFixed(1);kl.style.strokeDasharray=kll;kl.style.strokeDashoffset=kll*(1-io(x));
+   const fan=document.getElementById('fan');if(fan)fan.setAttribute('transform',`rotate(${lt*720} 55 22)`);
+   document.getElementById('glow').setAttribute('opacity',.2+.06*Math.sin(lt*3));f.querySelector('svg').style.transform=`scale(${1+lt*.003})`},
+ lt=>{links.forEach((p,k)=>{const L=+p.dataset.len,x=io(cl((lt-1.8-k*.35)/1));p.style.strokeDasharray=x<1?`${L*x} ${L}`:(p.dataset.dash||'none')});
+   pk.forEach((c,k)=>{const p=links[[0,2,3,5][k]],L=+p.dataset.len,u=(lt*.35+k*.27)%1,pt=p.getPointAtLength(L*(1-u));c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y);c.style.opacity=lt>4.4?1:0})},
+ lt=>{tiles.forEach((d,i)=>{const r=Math.floor(i/34),c=i%34,x=cl((lt-.4-(r+c)*.035)/.3);d.style.opacity=x;d.style.transform=`scale(${.6+.4*eo(x)})`;
+     if(i==AMB){const a=lt>3.2&&lt<8.6;d.style.background=a?'#f2a93b':d.dataset.c;d.style.boxShadow=a?`0 0 0 ${4+4*Math.abs(Math.sin(lt*3))}px rgba(242,169,59,.35)`:'none'}});
+   document.getElementById('bar').style.width=(78*io(cl((lt-4.7)/1.4)))+'%';document.getElementById('panel').style.transform+=` scale(${1+lt*.002})`},
+ lt=>{},
+];
+</script></body></html>
