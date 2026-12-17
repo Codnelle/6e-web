@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000;overflow:hidden;font-family:Inter,system-ui,sans-serif}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+.f{width:1920px;height:1080px;position:absolute;left:0;top:0;overflow:hidden;opacity:0}
+[data-in]{transform-box:fill-box;transform-origin:center}
+.f>svg{position:absolute;inset:0;width:1920px;height:1080px}
+.pill{position:absolute;left:48px;top:40px;background:#1a203e;color:#fff;font:600 26px Inter;padding:12px 26px 12px 46px;border-radius:40px}
+.pill:before{content:"";position:absolute;left:22px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#2db04b}
+.card{position:absolute;background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(26,32,62,.14);font:600 30px Inter;color:#1a203e;padding:18px 26px;display:flex;align-items:center;gap:14px}
+.card small{display:block;font:400 20px Inter;color:#6b7290;margin-top:4px}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block}
+.cap{position:absolute;left:90px;top:80px;font:700 58px/1.2 Inter;color:#fff}
+.cap em{font-style:normal;color:#6dc981}
+.btn{display:inline-block;background:#1a203e;color:#fff;font:600 20px Inter;padding:10px 22px;border-radius:30px;margin-top:16px}
+</style></head><body><div id="stage">
+
+<!-- S1: towers across the country -->
+<div class="f" id="f1">
+<svg viewBox="0 0 1920 1080" id="pan1">
+<rect x="-200" width="2400" height="1080" fill="#cde2f3"/>
+<circle cx="1660" cy="170" r="70" fill="#fbdc7a"/>
+<g fill="#fff"><ellipse cx="300" cy="190" rx="80" ry="30"/><ellipse cx="360" cy="175" rx="60" ry="34"/><ellipse cx="1250" cy="240" rx="90" ry="30"/><ellipse cx="1310" cy="222" rx="60" ry="32"/></g>
+<path d="M-200 740 Q300 620 700 700 T1400 680 T2200 670 V840 H-200Z" fill="#bcd9c4"/>
+<path d="M-200 780 Q400 720 900 760 T2200 740 V840 H-200Z" fill="#a9cfb3"/>
+<rect x="-200" y="830" width="2400" height="250" fill="#8a8b93"/><rect x="-200" y="820" width="2400" height="14" fill="#a7a8af"/>
+<g fill="#fff" id="dashes"></g>
+<g data-in="0.6"><g transform="translate(60,445) scale(.5)" class="site"></g></g>
+<g data-in="1.1"><g transform="translate(640,291) scale(.7)" class="site"></g></g>
+<g data-in="1.6"><g transform="translate(1460,445) scale(.5)" class="site"></g></g>
+</svg>
+<div class="pill" data-in="0.2">Telecom towers</div>
+<div class="card" data-in="2.8" style="left:60px;top:360px"><span class="dot" style="background:#2db04b"></span>KA-1187</div>
+<div class="card" data-in="3.3" style="left:900px;top:240px"><span class="dot" style="background:#2db04b"></span>TN-0412<small style="margin-left:8px">180 km from the nearest office</small></div>
+<div class="card" data-in="3.8" style="left:1440px;top:360px"><span class="dot" style="background:#2db04b"></span>AP-0930</div>
+</div>
+
+<!-- S2: one site, close up -->
+<div class="f" id="f2">
+<svg viewBox="0 0 1920 1080">
+<rect width="1920" height="1080" fill="#cde2f3"/>
+<g fill="#fff"><ellipse cx="1500" cy="140" rx="90" ry="30"/><ellipse cx="1560" cy="122" rx="60" ry="32"/></g>
+<path d="M0 700 Q400 640 900 680 T1920 660 V1080 H0Z" fill="#bcd9c4"/>
+<rect y="860" width="1920" height="220" fill="#d9c9a6"/><rect y="850" width="1920" height="14" fill="#c4b088"/>
+<!-- fence -->
+<g stroke="#9aa7bd" stroke-width="4"><line x1="60" y1="740" x2="1860" y2="740"/><line x1="60" y1="790" x2="1860" y2="790"/></g>
+<g fill="#9aa7bd" id="posts"></g>
+<!-- tower -->
+<g data-in="0.5"><g transform="translate(380,90)" id="tower"></g></g>
+<!-- solar -->
+<g data-in="0.9"><g transform="translate(60,700)"><g fill="#2b4c9a"><path d="M0 120 L40 40 H230 L190 120Z"/></g><g stroke="#7daefd" stroke-width="3"><line x1="20" y1="80" x2="210" y2="80"/><line x1="85" y1="40" x2="65" y2="120"/><line x1="135" y1="40" x2="115" y2="120"/><line x1="185" y1="40" x2="165" y2="120"/></g><rect x="105" y="120" width="10" height="40" fill="#8e94a8"/></g></g>
+<!-- shelter (cutaway) -->
+<g data-in="1.3"><g transform="translate(760,430)">
+ <rect x="-10" y="-20" width="560" height="24" rx="4" fill="#5a6383"/>
+ <rect width="540" height="420" fill="#eef1f8" stroke="#c9cfdd" stroke-width="5"/>
+ <g transform="translate(40,120)"><rect width="150" height="290" rx="8" fill="#3a425f"/><rect x="18" y="20" width="114" height="50" rx="5" fill="#7daefd"/><g fill="#2db04b"><circle cx="36" cy="92" r="6"/><circle cx="58" cy="92" r="6"/></g><g fill="#282f45"><rect x="18" y="120" width="114" height="14" rx="3"/><rect x="18" y="146" width="114" height="14" rx="3"/><rect x="18" y="172" width="114" height="14" rx="3"/></g></g>
+ <g transform="translate(220,240)" fill="#5a6383"><rect width="120" height="80" rx="8"/><rect x="130" width="120" height="80" rx="8"/><rect y="90" width="120" height="80" rx="8"/><rect x="130" y="90" width="120" height="80" rx="8"/></g>
+ <g fill="#f2a93b"><rect x="236" y="232" width="16" height="10" rx="2"/><rect x="366" y="232" width="16" height="10" rx="2"/></g>
+</g></g>
+<!-- AC on shelter wall -->
+<g data-in="1.6"><g transform="translate(990,470)"><rect width="250" height="80" rx="14" fill="#fff" stroke="#d4d9e6" stroke-width="4"/><rect x="20" y="54" width="210" height="8" rx="4" fill="#d4d9e6"/><circle cx="226" cy="22" r="7" fill="#2db04b"/></g></g>
+<!-- DG + fuel -->
+<g data-in="1.9"><g transform="translate(1400,690)"><rect width="260" height="160" rx="12" fill="#3a8a4f"/><rect x="24" y="34" width="150" height="14" rx="4" fill="#2c6d3d"/><rect x="24" y="64" width="150" height="14" rx="4" fill="#2c6d3d"/><rect x="200" y="26" width="34" height="114" rx="8" fill="#fff"/><rect id="fuelS2" x="206" y="60" width="22" height="74" rx="5" fill="#f2a93b"/><rect x="50" y="-40" width="16" height="40" fill="#3a8a4f"/></g></g>
+<!-- gate + camera pole -->
+<g data-in="2.2"><g transform="translate(1720,560)"><rect width="16" height="300" fill="#8e94a8"/><rect x="-50" y="-10" width="70" height="32" rx="16" fill="#fff" transform="rotate(-12)"/><circle cx="-44" cy="12" r="7" fill="#1a203e"/><rect x="30" y="180" width="26" height="40" rx="5" fill="#1a203e"/><circle cx="43" cy="192" r="4" fill="#2db04b"/></g></g>
+<!-- tags -->
+<g data-in="3.2"><g transform="translate(110,640)"><rect width="120" height="40" rx="10" fill="#f2a93b"/><rect x="18" y="13" width="70" height="6" rx="3" fill="#fff"/><rect x="18" y="23" width="50" height="6" rx="3" fill="#fff"/></g></g>
+<g data-in="3.6"><g transform="translate(800,500)"><rect width="120" height="40" rx="10" fill="#7a5ce6"/><rect x="18" y="13" width="70" height="6" rx="3" fill="#fff"/><rect x="18" y="23" width="50" height="6" rx="3" fill="#fff"/></g></g>
+<g data-in="4.0"><g transform="translate(1055,415)"><rect width="120" height="40" rx="10" fill="#22a39a"/><rect x="18" y="13" width="70" height="6" rx="3" fill="#fff"/><rect x="18" y="23" width="50" height="6" rx="3" fill="#fff"/></g></g>
+<g data-in="4.4"><g transform="translate(1470,620)"><rect width="120" height="40" rx="10" fill="#e5533d"/><rect x="18" y="13" width="70" height="6" rx="3" fill="#fff"/><rect x="18" y="23" width="50" height="6" rx="3" fill="#fff"/></g></g>
+<g data-in="4.8"><g transform="translate(1680,490)"><rect width="120" height="40" rx="10" fill="#e3477d"/><rect x="18" y="13" width="70" height="6" rx="3" fill="#fff"/><rect x="18" y="23" width="50" height="6" rx="3" fill="#fff"/></g></g>
+<g data-in="5.2"><g transform="translate(470,60)"><rect width="120" height="40" rx="10" fill="#3c7be0"/><rect x="18" y="13" width="70" height="6" rx="3" fill="#fff"/><rect x="18" y="23" width="50" height="6" rx="3" fill="#fff"/></g></g>
+</svg>
+</div>
+
+<!-- S3: 2:13 a.m., fuel vanishing -->
+<div class="f" id="f3">
+<svg viewBox="0 0 1920 1080">
+<rect width="1920" height="1080" fill="#1a203e"/>
+<path d="M1700 120a60 60 0 1 0 40 100a48 48 0 1 1 -40 -100z" fill="#f4ede5"/>
+<g fill="#fff"><circle cx="300" cy="120" r="3"/><circle cx="800" cy="200" r="3"/><circle cx="1200" cy="90" r="3"/><circle cx="1500" cy="300" r="3"/></g>
+<path d="M0 700 Q400 640 900 680 T1920 660 V1080 H0Z" fill="#2a3160"/>
+<rect y="860" width="1920" height="220" fill="#3b4060"/>
+<g transform="translate(240,140) scale(.9)" class="site night"></g>
+<!-- intruder silhouette at DG -->
+<g id="thief" opacity="0"><circle cx="1010" cy="690" r="26" fill="#0e1226"/><rect x="984" y="716" width="52" height="110" rx="20" fill="#0e1226"/><rect x="1030" y="740" width="70" height="10" rx="5" fill="#0e1226"/></g>
+<g id="flash" opacity="0"><circle cx="1300" cy="470" r="200" fill="#fff" opacity=".08"/></g>
+</svg>
+<div class="card" data-in="0.8" style="left:120px;top:110px">🕑 <span id="clock">02:13</span><small style="margin-left:8px">TN-0412 · no visit scheduled</small></div>
+<div class="card" data-in="1.8" style="left:1290px;top:250px;width:460px;flex-direction:column;align-items:flex-start">
+ <div>⛽ DG fuel level</div>
+ <div style="font:700 64px Inter;color:#e5533d;margin-top:4px"><span id="fuel">62</span>% <span style="font:500 24px Inter;color:#6b7290">in <span id="mins">0</span> min</span></div>
+ <svg width="400" height="60"><polyline id="kline" points="0,6 80,8 140,10 200,26 260,40 320,50 400,54" fill="none" stroke="#e5533d" stroke-width="5" stroke-linecap="round"/></svg>
+</div>
+<div class="card" data-in="5.2" style="left:1290px;top:560px;width:460px;flex-direction:column;align-items:flex-start" id="camcard">
+ <div style="display:flex;gap:12px;align-items:center">📷 Gate camera <small style="margin:0;color:#e5533d;font-weight:600">Motion</small></div>
+ <div style="width:404px;height:150px;background:#2a3160;border-radius:10px;margin-top:12px;position:relative;overflow:hidden"><div style="position:absolute;left:180px;top:28px;width:40px;height:40px;border-radius:50%;background:#0e1226"></div><div style="position:absolute;left:168px;top:70px;width:64px;height:90px;border-radius:24px;background:#0e1226"></div><div style="position:absolute;left:10px;bottom:8px;font:600 16px Inter;color:#e5533d">● REC 02:19</div></div>
+</div>
+</div>
+
+<!-- S4: SCALE X -->
+<div class="f" id="f4">
+<svg viewBox="0 0 1920 1080">
+<rect width="1920" height="1080" fill="#cde2f3"/>
+<path d="M0 700 Q400 640 900 680 T1920 660 V1080 H0Z" fill="#bcd9c4"/>
+<rect y="860" width="1920" height="220" fill="#d9c9a6"/>
+<g transform="translate(380,90)" class="towerOnly"></g>
+<g transform="translate(60,700)"><path d="M0 120 L40 40 H230 L190 120Z" fill="#2b4c9a"/></g>
+<g transform="translate(760,430)"><rect x="-10" y="-20" width="560" height="24" rx="4" fill="#5a6383"/><rect width="540" height="420" fill="#eef1f8" stroke="#c9cfdd" stroke-width="5"/><rect x="40" y="120" width="150" height="290" rx="8" fill="#3a425f"/><g transform="translate(220,240)" fill="#5a6383"><rect width="120" height="80" rx="8"/><rect x="130" width="120" height="80" rx="8"/><rect y="90" width="120" height="80" rx="8"/><rect x="130" y="90" width="120" height="80" rx="8"/></g></g>
+<g transform="translate(990,470)"><rect width="250" height="80" rx="14" fill="#fff" stroke="#d4d9e6" stroke-width="4"/></g>
+<g transform="translate(1400,690)"><rect width="260" height="160" rx="12" fill="#3a8a4f"/><rect x="200" y="26" width="34" height="114" rx="8" fill="#fff"/></g>
+<g transform="translate(1720,560)"><rect width="16" height="300" fill="#8e94a8"/><rect x="-50" y="-10" width="70" height="32" rx="16" fill="#fff" transform="rotate(-12)"/></g>
+<g fill="none" stroke-width="5" stroke-linecap="round" stroke="#3c7be0">
+ <path class="lk" d="M880 360 Q500 400 180 740" stroke-dasharray="4 14"/>
+ <path class="lk" d="M880 360 Q860 450 875 560"/>
+ <path class="lk" d="M880 360 Q1050 380 1110 470"/>
+ <path class="lk" d="M880 360 Q1400 420 1600 700" stroke-dasharray="4 14"/>
+ <path class="lk" d="M880 360 Q1500 330 1690 560" stroke-dasharray="4 14"/>
+ <path class="lk" d="M880 360 Q650 250 520 200" stroke-dasharray="4 14"/>
+</g>
+<g fill="#2db04b" id="pkts"><circle r="9"/><circle r="9"/><circle r="9"/><circle r="9"/></g>
+<g data-in="0.8"><g transform="translate(800,310)"><rect width="160" height="100" rx="16" fill="#fff" stroke="#1a203e" stroke-width="4"/><circle cx="30" cy="30" r="8" fill="#2db04b"/><rect x="48" y="25" width="80" height="10" rx="5" fill="#d4d9e6"/><text x="80" y="76" text-anchor="middle" font-family="Inter" font-weight="700" font-size="24" fill="#1a203e">SCALE X</text></g></g>
+</svg>
+</div>
+
+<!-- S5: live view -->
+<div class="f" id="f5" style="background:#f4ede5">
+<div id="panel" data-in="0.1" style="position:absolute;left:120px;top:150px;width:1100px;background:#fff;border-radius:26px;box-shadow:0 14px 40px rgba(26,32,62,.12);padding:34px 40px;box-sizing:border-box">
+ <div style="font:700 30px Inter;color:#1a203e">All tower sites <span style="font:400 22px Inter;color:#6b7290;margin-left:10px">6,800 sites · live</span></div>
+ <div id="grid" style="display:grid;grid-template-columns:repeat(34,1fr);gap:7px;margin-top:28px"></div>
+</div>
+<div class="card" data-in="4.0" style="left:1270px;top:170px;width:540px;flex-direction:column;align-items:flex-start;padding:28px 32px">
+ <div>⛽ TN-0412</div>
+ <small>Fuel down 44 litres in 6 min · gate open</small>
+ <div style="width:100%;height:12px;background:#eef0f5;border-radius:6px;margin-top:20px"><div id="bar" style="width:0;height:12px;background:#e5533d;border-radius:6px"></div></div>
+ <div style="font:600 24px Inter;margin-top:18px">No visit scheduled. Likely theft.</div>
+ <span class="btn" data-in="5.8">Alert security · send clip</span>
+</div>
+<div class="card" data-in="6.6" style="left:1270px;top:600px;width:540px;flex-direction:column;align-items:flex-start;padding:28px 32px">
+ <small style="margin:0">Refills · next run</small>
+ <div style="font:600 30px Inter;margin-top:8px">9 low sites, <span style="color:#2db04b">one route</span>, Thursday</div>
+ <small data-in="8.2" style="color:#2db04b;font-weight:600">✓ Refill truck booked</small>
+</div>
+</div>
+
+<!-- S6: outcome, dawn -->
+<div class="f" id="f6">
+<svg viewBox="0 0 1920 1080">
+<rect width="1920" height="1080" fill="#1a203e"/>
+<rect width="1920" height="1080" fill="url(#dawn)"/>
+<defs><linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1"><stop offset=".3" stop-color="#1a203e" stop-opacity="0"/><stop offset="1" stop-color="#3b4377"/></linearGradient></defs>
+<g fill="#fff"><circle cx="300" cy="420" r="3"/><circle cx="800" cy="300" r="3"/><circle cx="1200" cy="90" r="3"/><circle cx="1500" cy="300" r="3"/></g>
+<path d="M0 760 Q400 700 900 740 T1920 720 V1080 H0Z" fill="#2a3160"/>
+<g transform="translate(1180,290) scale(.75)" class="towerOnly glow"></g>
+</svg>
+<div class="cap"><div data-in="1.0">No fuel lost in the night.</div><div data-in="2.0">Fewer trips to remote sites.</div><div data-in="3.2"><em>Every tower, watched live.</em></div></div>
+</div>
+
+</div>
+<script>
+function tower(night){const c=night?'#5a6383':'#4a5580';let s=`<g stroke="${c}" stroke-width="8" fill="none" stroke-linejoin="round"><path d="M60 770 L150 0 L240 770"/>`;
+ const ys=[100,220,340,460,580,700];ys.forEach((y,i)=>{const w=90*(y/770);const xl=150-w-((150-60)*(y/770)-w)*0,xa=150-90*y/770,xb=150+90*y/770;s+=`<line x1="${xa}" y1="${y}" x2="${xb}" y2="${y}"/>`;if(i<ys.length-1){const y2=ys[i+1];s+=`<line x1="${xa}" y1="${y}" x2="${150+90*y2/770}" y2="${y2}"/><line x1="${xb}" y1="${y}" x2="${150-90*y2/770}" y2="${y2}"/>`}});
+ s+=`</g><g fill="${night?'#c9cfdd':'#fff'}" stroke="${c}" stroke-width="4"><rect x="92" y="40" width="26" height="80" rx="6"/><rect x="182" y="40" width="26" height="80" rx="6"/><rect x="137" y="70" width="26" height="80" rx="6"/></g><circle cx="215" cy="200" r="22" fill="${night?'#c9cfdd':'#fff'}" stroke="${c}" stroke-width="4"/>
+ <circle class="beacon" cx="150" cy="-8" r="10" fill="#e5533d"/>`;return s}
+function site(night){return `<g transform="translate(0,0)">${tower(night)}</g>
+ <g transform="translate(330,500)"><rect x="-8" y="-16" width="356" height="20" rx="4" fill="#5a6383"/><rect width="340" height="270" fill="${night?'#3a3f5e':'#eef1f8'}" stroke="${night?'#4a4f70':'#c9cfdd'}" stroke-width="5"/><rect x="230" y="110" width="80" height="160" fill="${night?'#2a2f4c':'#c9cfdd'}"/></g>
+ <g transform="translate(720,620)"><rect width="230" height="150" rx="12" fill="${night?'#2c5a3a':'#3a8a4f'}"/><rect x="176" y="22" width="32" height="104" rx="8" fill="#fff"/><rect class="fuelBar" x="182" y="40" width="20" height="80" rx="5" fill="#f2a93b"/><rect x="40" y="-36" width="14" height="36" fill="${night?'#2c5a3a':'#3a8a4f'}"/></g>
+ <g transform="translate(1040,420)"><rect width="16" height="350" fill="#8e94a8"/><rect x="-50" y="-10" width="70" height="32" rx="16" fill="#fff" transform="rotate(-12)"/><circle cx="-44" cy="12" r="7" fill="#1a203e"/></g>`}
+document.querySelectorAll('.site').forEach(g=>g.innerHTML=site(g.classList.contains('night')));
+document.getElementById('tower').innerHTML=tower(false);
+document.querySelectorAll('.towerOnly').forEach(g=>g.innerHTML=tower(g.classList.contains('glow')));
+const po=document.getElementById('posts');for(let x=60;x<=1860;x+=120)po.insertAdjacentHTML('beforeend',`<rect x="${x-4}" y="720" width="8" height="90"/>`);
+const ds=document.getElementById('dashes');for(let x=-200;x<2200;x+=200)ds.insertAdjacentHTML('beforeend',`<rect x="${x}" y="925" width="70" height="10" rx="5"/>`);
+const gr=document.getElementById('grid');for(let i=0;i<34*22;i++){const d=document.createElement('div');d.style.cssText='aspect-ratio:1;border-radius:4px';d.dataset.c=((i*2654435761)%100)/100<.45?'#6dc981':'#2db04b';d.style.background=d.dataset.c;gr.appendChild(d)}
+
+// ---- engine ----
+const SC=[[0,8.5],[8,17.5],[17,27.5],[27,36.5],[36,47.5],[47,56]],FADE=.5;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),eo=x=>1-Math.pow(1-x,3),eb=x=>{const c1=1.5,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)},io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const frames=[...document.querySelectorAll('.f')],tiles=[...document.querySelectorAll('#grid>div')],AMB=34*12+21;
+const links=[...document.querySelectorAll('.lk')];links.forEach(p=>{p.dataset.len=p.getTotalLength();p.dataset.dash=p.getAttribute('stroke-dasharray')||''});
+const pk=[...document.querySelectorAll('#pkts circle')],kl=document.getElementById('kline'),kll=kl.getTotalLength();
+function pop(el,lt){const x=cl((lt-parseFloat(el.dataset.in))/.5);el.style.opacity=eo(x);el.style.transform=`translateY(${(1-eo(x))*24}px) scale(${.86+.14*eb(x)})`}
+window.render=function(t){document.getElementById('stage').style.transform=`scale(${innerWidth/1920})`;
+ frames.forEach((f,i)=>{const [a,b]=SC[i];let o=0;if(t>=a&&t<=b){o=i==0?cl((b-t)/FADE):Math.min(cl((t-a)/FADE),i==SC.length-1?1:cl((b-t)/FADE))}
+  f.style.opacity=o;f.style.visibility=o>0?'visible':'hidden';const lt=t-a;f.querySelectorAll('[data-in]').forEach(el=>pop(el,lt));if(o>0)scene[i](lt,f)})};
+const beacons=(f,lt)=>f.querySelectorAll('.beacon').forEach((b,k)=>b.style.opacity=Math.sin(lt*4+k)>0?1:.25);
+const scene=[
+ (lt,f)=>{document.getElementById('pan1').style.transform=`scale(1.06) translateX(${50-lt*12}px)`;beacons(f,lt)},
+ (lt,f)=>{f.querySelector('svg').style.transform=`scale(${1.02+lt*.004})`;beacons(f,lt)},
+ (lt,f)=>{beacons(f,lt);const x=cl((lt-2.5)/5);const m=Math.round(6*io(x));document.getElementById('mins').textContent=m;
+   document.getElementById('clock').textContent='02:'+String(13+m).padStart(2,'0');
+   const fu=Math.round(62-44*io(x));document.getElementById('fuel').textContent=fu;kl.style.strokeDasharray=kll;kl.style.strokeDashoffset=kll*(1-io(x));
+   f.querySelectorAll('.fuelBar').forEach(b=>{const h=80*fu/100*1.3;b.setAttribute('height',Math.min(80,h));b.setAttribute('y',120-Math.min(80,h))});
+   document.getElementById('thief').setAttribute('opacity',cl((lt-2)/1)*(lt<9?1:0));
+   document.getElementById('flash').setAttribute('opacity',lt>5&&lt<5.4?1:0);f.querySelector('svg').style.transform=`scale(${1+lt*.003})`},
+ (lt,f)=>{beacons(f,lt);links.forEach((p,k)=>{const L=+p.dataset.len,x=io(cl((lt-1.8-k*.35)/1));p.style.strokeDasharray=x<1?`${L*x} ${L}`:(p.dataset.dash||'none')});
+   pk.forEach((c,k)=>{const p=links[[0,3,4,5][k]],L=+p.dataset.len,u=(lt*.35+k*.27)%1,pt=p.getPointAtLength(L*(1-u));c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y);c.style.opacity=lt>4.4?1:0})},
+ lt=>{tiles.forEach((d,i)=>{const r=Math.floor(i/34),c=i%34,x=cl((lt-.4-(r+c)*.035)/.3);d.style.opacity=x;d.style.transform=`scale(${.6+.4*eo(x)})`;
+     if(i==AMB){const a=lt>3.0;d.style.background=a?'#e5533d':d.dataset.c;d.style.boxShadow=a?`0 0 0 ${4+4*Math.abs(Math.sin(lt*3))}px rgba(229,83,61,.3)`:'none'}});
+   document.getElementById('bar').style.width=(71*io(cl((lt-4.5)/1.4)))+'%';document.getElementById('panel').style.transform+=` scale(${1+lt*.002})`},
+ (lt,f)=>{beacons(f,lt);f.querySelector('svg').style.transform=`scale(${1+lt*.004})`},
+];
+</script></body></html>
