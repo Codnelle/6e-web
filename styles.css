@@ -1024,3 +1024,9 @@ footer .f6{display:block;margin-top:6px}
 .vph.ap>*{min-width:0}
 .ap-dash .ap-h{white-space:normal;flex-wrap:wrap}
 .ap-apps .ap-h em{display:none}
+.ind{padding:clamp(80px,10vw,130px) 0}
+.ind-head{padding:0 var(--pad);display:flex;justify-content:space-between;align-items:flex-end;gap:20px 40px;flex-wrap:wrap}
+.ind-head h2{font-size:clamp(1.7rem,3.2vw,2.8rem);font-weight:300;color:#fff;margin:0;max-width:20ch;line-height:1.15}
+.ind-head p{margin:0;color:#8e9bc8;font-weight:300;font-size:1.05rem;max-width:34ch}
+.indg{margin:44px var(--pad) 0}
+.ind-head p{max-width:none}
