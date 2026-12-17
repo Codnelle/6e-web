@@ -41,6 +41,11 @@ The four animated explainers (data centres, retail, telecom, buildings) quote on
 
 Store, tower and building names, times and readings in the videos (Store 112, TN-0412, 44 litres, PUE 1.52 and so on) are an illustrative story, not customer data.
 
+## Insights (blog) and case studies
+
+- **Insights** (`insights/`, 7 articles) are general guides written for search and AI answers. They repeat only figures already on the site: up to 30% energy (3.1), 40–60% fewer field visits (3.2), under 1 minute acknowledgement (1.7), 3,000+ bank branches (3.5) and about 16 cameras per branch (from the call with Dan). Edit `content/content.py` and run `python3 content/build.py` to rebuild.
+- **Case studies** (`case-studies/`, 5 pages) are **illustrative placeholders**. The organisations, numbers and stories are made up, each page says so in a banner, and the pages are set to noindex. Replace them with approved case studies (4.3) before launch.
+
 ## 1. Company numbers (homepage "UNiLENZ in numbers" and elsewhere)
 
 Source today: 6E introduction deck v23.0. Owner: Ops / Strategy.

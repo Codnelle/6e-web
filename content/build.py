@@ -1,0 +1,84 @@
+# Builds insights/ (blog) and case-studies/ from content.py, plus sitemap.xml. Run: python3 content/build.py
+import re,json,os,html,sys
+sys.path.insert(0,os.path.dirname(__file__));from content import POSTS,CASES
+R=os.path.join(os.path.dirname(__file__),'..');BASE='https://codnelle.github.io/6e-web/'
+src=open(os.path.join(R,'resources.html')).read()
+HEAD_END=src.index('<section class="sub-hero">');HEADER=src[src.index('<div id="bar">'):HEAD_END]
+FOOT=src[src.index('<footer>'):src.index('</footer>')+9]
+def up(s):  # pages live one folder down
+    return re.sub(r'(href|src)="(?!https?:|#|mailto:|/)([^"]*)"',lambda m:f'{m.group(1)}="../{m.group(2)}"',s)
+def esc(s):return html.escape(s,quote=True)
+def page(path,title,desc,body,ld,noindex=False,ver='bl1'):
+    canon=BASE+path
+    return f'''<!doctype html>
+<html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{canon}">{'<meta name="robots" content="noindex">' if noindex else ''}
+<meta property="og:type" content="article"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{canon}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@200;300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css?v={ver}">
+<script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script></head><body>
+{up(HEADER)}{body}
+{up(FOOT)}
+<script src="../leads.js"></script><script src="../page.js"></script>
+</body></html>'''
+ORG={"@type":"Organization","name":"6th Energy","url":BASE,"logo":BASE+"brand/unilenz.svg"}
+def fmt(d):
+    import datetime;return datetime.date.fromisoformat(d).strftime('%d %b %Y').lstrip('0')
+os.makedirs(os.path.join(R,'insights'),exist_ok=True);os.makedirs(os.path.join(R,'case-studies'),exist_ok=True)
+urls=[]
+# ---- articles
+for i,p in enumerate(POSTS):
+    path=f'insights/{p["slug"]}.html';urls.append((path,p['date']))
+    toc=''.join(f'<li><a href="#s{k}">{esc(h)}</a></li>' for k,(h,_) in enumerate(p['body']))
+    secs=''.join(f'<h2 id="s{k}">{esc(h)}</h2>{b}' for k,(h,b) in enumerate(p['body']))
+    faq=''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q,a in p['faq'])
+    rel=[q for q in POSTS if q is not p][:3]
+    relh=''.join(f'<a class="pcard" href="{q["slug"]}.html"><i>{esc(q["tag"])}</i><b>{esc(q["title"])}</b><span>{q["mins"]} min read</span></a>' for q in rel)
+    body=f'''<section class="post-hero"><nav class="crumb"><a href="../index.html">Home</a> / <a href="index.html">Insights</a> / <span>{esc(p["tag"])}</span></nav>
+<span class="eyebrow">{esc(p["tag"])}</span><h1>{esc(p["title"])}</h1><p class="meta">By the 6th Energy team · {fmt(p["date"])} · {p["mins"]} min read</p></section>
+<article class="post"><div class="answer"><b>The short answer</b><p>{esc(p["answer"])}</p></div>
+<aside class="toc"><b>In this article</b><ol>{toc}</ol></aside>
+{secs}
+<h2 id="faq">Frequently asked questions</h2><div class="faq">{faq}</div>
+<div class="post-cta"><div><b>Want to see this on your own sites?</b><span>Thirty minutes with our team, tailored to the locations you run.</span></div><a href="../discovery-call.html" class="btn">Book a discovery call →</a></div>
+</article>
+<section class="prel"><h3>Keep reading</h3><div class="pgrid">{relh}</div></section>'''
+    ld={"@context":"https://schema.org","@graph":[
+      {"@type":"Article","headline":p['title'],"description":p['desc'],"datePublished":p['date'],"dateModified":p['date'],"author":ORG,"publisher":ORG,"mainEntityOfPage":BASE+path,"articleSection":p['tag'],"inLanguage":"en-IN"},
+      {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in p['faq']]},
+      {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":BASE},{"@type":"ListItem","position":2,"name":"Insights","item":BASE+"insights/"},{"@type":"ListItem","position":3,"name":p['title']}]}]}
+    open(os.path.join(R,path),'w').write(page(path,p['title']+' | UNiLENZ Insights',p['desc'],body,ld))
+# ---- insights index
+tags=sorted({p['tag'] for p in POSTS})
+f=POSTS[0]
+cards=''.join(f'<a class="pcard" href="{p["slug"]}.html" data-tag="{esc(p["tag"])}"><i>{esc(p["tag"])}</i><b>{esc(p["title"])}</b><p>{esc(p["desc"])}</p><span>{fmt(p["date"])} · {p["mins"]} min read</span></a>' for p in POSTS[1:])
+chips='<button class="on" data-f="">All</button>'+''.join(f'<button data-f="{esc(t)}">{esc(t)}</button>' for t in tags)
+body=f'''<section class="post-hero list"><span class="eyebrow">Insights</span><h1>Answers for people who run locations.</h1><p class="meta">Practical guides on energy, uptime, safety and security across branches, stores, towers, buildings and data centres.</p></section>
+<section class="plist"><a class="pfeat" href="{f["slug"]}.html"><i>{esc(f["tag"])} · Featured</i><b>{esc(f["title"])}</b><p>{esc(f["desc"])}</p><span>Read the guide →</span></a>
+<div class="pchips">{chips}</div><div class="pgrid">{cards}</div></section>
+<script>document.querySelectorAll('.pchips button').forEach(b=>b.onclick=()=>{{document.querySelectorAll('.pchips button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.plist .pgrid .pcard').forEach(c=>c.hidden=b.dataset.f&&c.dataset.tag!==b.dataset.f)}})</script>'''
+ld={"@context":"https://schema.org","@type":"Blog","name":"UNiLENZ Insights","url":BASE+"insights/","publisher":ORG,"blogPost":[{"@type":"BlogPosting","headline":p['title'],"url":BASE+f'insights/{p["slug"]}.html',"datePublished":p['date']} for p in POSTS]}
+open(os.path.join(R,'insights/index.html'),'w').write(page('insights/','Insights: energy, uptime and safety across every site | UNiLENZ','Practical guides for multi-site operators: energy waste, fuel theft, water ingress, battery health, BMS vs DCIM vs EMS and more.',body,ld))
+urls.insert(0,('insights/',POSTS[0]['date']))
+# ---- case studies (illustrative, noindex)
+NOTE='<div class="illus"><b>Illustrative example.</b> The organisation, figures and story on this page are placeholders that show how a case study will look. Approved case studies will replace them.</div>'
+for c in CASES:
+    path=f'case-studies/{c["slug"]}.html'
+    stats=''.join(f'<div><b>{esc(a)}</b><span>{esc(b)}</span></div>' for a,b in c['stats'])
+    body=f'''<section class="post-hero"><nav class="crumb"><a href="../index.html">Home</a> / <a href="index.html">Case studies</a> / <span>{esc(c["v"])}</span></nav>
+<span class="eyebrow">{esc(c["v"])} · Case study</span><h1>{esc(c["title"])}</h1><p class="meta">{esc(c["who"])}</p></section>
+<article class="post">{NOTE}<div class="cstats">{stats}</div>
+<h2>The challenge</h2><p>{esc(c["challenge"])}</p><h2>What we did</h2><p>{esc(c["solution"])}</p><h2>The result</h2><p>{esc(c["result"])}</p>
+<div class="post-cta"><div><b>Running something similar?</b><span>Start with a proof of concept on a handful of your sites.</span></div><a href="../discovery-call.html" class="btn">Book a discovery call →</a></div></article>'''
+    open(os.path.join(R,path),'w').write(page(path,c['title']+' | UNiLENZ case study',c['who'],body,{"@context":"https://schema.org","@type":"WebPage","name":c['title']},noindex=True))
+cards=''.join(f'<a class="pcard cs" href="{c["slug"]}.html"><i>{esc(c["v"])}</i><b>{esc(c["title"])}</b><div class="cmini">{"".join(f"<span><em>{esc(a)}</em>{esc(b)}</span>" for a,b in c["stats"][:2])}</div><span>Read the case study →</span></a>' for c in CASES)
+body=f'''<section class="post-hero list"><span class="eyebrow">Case studies</span><h1>What changes when every site reports in.</h1><p class="meta">One story per vertical: the problem, what we installed and what it changed.</p></section>
+<section class="plist">{NOTE}<div class="pgrid">{cards}</div></section>'''
+open(os.path.join(R,'case-studies/index.html'),'w').write(page('case-studies/','Case studies | UNiLENZ by 6th Energy','How banks, data centres, retailers, tower companies and building owners run their sites on UNiLENZ.',body,{"@context":"https://schema.org","@type":"CollectionPage","name":"Case studies"},noindex=True))
+# ---- sitemap + robots
+core=[('',None),('resources.html',None),('discovery-call.html',None)]
+sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{BASE}{u}</loc>{f"<lastmod>{d}</lastmod>" if d else ""}</url>\n' for u,d in core+urls)+'</urlset>\n'
+open(os.path.join(R,'sitemap.xml'),'w').write(sm)
+open(os.path.join(R,'robots.txt'),'w').write(f'User-agent: *\nAllow: /\nDisallow: /case-studies/\nSitemap: {BASE}sitemap.xml\n')
+print('built',len(POSTS),'posts',len(CASES),'cases')

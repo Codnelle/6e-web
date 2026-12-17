@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /case-studies/
+Sitemap: https://codnelle.github.io/6e-web/sitemap.xml
