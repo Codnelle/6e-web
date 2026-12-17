@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@200;300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=hw13">
+<link rel="stylesheet" href="styles.css?v=hw14">
 </head>
 <body>
 
@@ -565,9 +565,9 @@ document.getElementById('form').addEventListener('submit',async e=>{e.preventDef
 /* statement: many locations -> one live view */
 (function(){const cv=document.getElementById('lvc');if(!cv)return;const box=cv.parentElement,ctx=cv.getContext('2d'),core=box.querySelector('.lv-core');
   const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const EV=[['Store 112','AC unit 2 running hot'],['Branch 0412','UPS on battery'],['Tower 2231','Diesel level dropped'],['Data hall B','Humidity at 68%'],['ATM 7718','Door open after hours'],['Office tower','Basement pump running'],['Warehouse 9','Freezer above −18 °C'],['Plant 3','Compressor current rising']];
+  const EV=[['Store 112','AC unit 2 running hot'],['Branch 0412','UPS on battery'],['Tower 2231','Diesel level dropped'],['Data hall B','Humidity at 68%'],['ATM 7718','Door open after hours'],['Office tower','Basement pump running'],['Warehouse 9','Freezer above −18 °C'],['Plant 3','Compressor current rising'],['Store 087','Lights on after closing'],['Tower 1460','Battery bank at 41%'],['Branch 0219','CCTV camera offline'],['Hospital wing C','Chiller pressure high'],['ATM 5503','Power cut, on backup'],['Store 240','Fridge door left open']];
   let W,H,dpr,cx,cy,R,sites=[],packets=[],alerts=[],evi=0,vis=false,mx=0,my=0,px=0,py=0,last=performance.now(),nextAlert=0;
-  const tags=[0,1].map(()=>{const d=document.createElement('div');d.className='lv-tag';box.appendChild(d);return d});
+  const tags=[0,1,2,3].map(()=>{const d=document.createElement('div');d.className='lv-tag';box.appendChild(d);return d});
   function seed(){dpr=Math.min(devicePixelRatio||1,2);W=box.clientWidth;H=box.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
     cx=W/2;cy=H/2;R=Math.min(W,H)*.5;sites=[];
     const nC=W<500?7:11;let rnd=s=>{let x=Math.sin(s*999)*1e4;return x-Math.floor(x)};
@@ -576,7 +576,7 @@ document.getElementById('form').addEventListener('submit',async e=>{e.preventDef
         const x=ccx+Math.cos(ang)*d,y=ccy+Math.sin(ang)*d;if(x<6||x>W-6||y<6||y>H-6)continue;sites.push({x,y,z:.4+rnd(i+c)*.9,ph:rnd(i*5+c)*6.28,hub:i===0,c,st:0});}}}
   const pos=s=>[s.x+px*s.z,s.y+py*s.z];
   function spawnPacket(){const s=sites[Math.floor(Math.random()*sites.length)];packets.push({s,t:0,sp:.45+Math.random()*.35});}
-  function spawnAlert(now){const far=sites.filter(s=>Math.hypot(s.x-cx,s.y-cy)>R*.55&&!s.st);if(!far.length)return;const s=far[Math.floor(Math.random()*far.length)];
+  function spawnAlert(now){const busy=new Set(alerts.map(a=>a.s.c));const far=sites.filter(s=>Math.hypot(s.x-cx,s.y-cy)>R*.5&&!s.st&&!busy.has(s.c));if(!far.length)return;const s=far[Math.floor(Math.random()*far.length)];
     const tag=tags.find(t=>!t.busy);if(!tag)return;const [site,what]=EV[evi++%EV.length];s.st=1;tag.busy=true;
     alerts.push({s,tag,t0:now,site,what,secs:24+Math.floor(Math.random()*30)});tag.innerHTML='<i></i><b>'+site+'</b> · '+what;tag.className='lv-tag';}
   function placeTag(a){const [x,y]=pos(a.s),tw=a.tag.offsetWidth+18;const left=x>cx?x-tw>0:x+tw>W;a.tag.style.left=(left?x-14:x+14)+'px';a.tag.style.top=y+'px';a.tag.classList.toggle('l',left);}
@@ -586,13 +586,9 @@ document.getElementById('form').addEventListener('submit',async e=>{e.preventDef
     for(const s of sites){if(!s.hub)continue;const [x,y]=pos(s);const g=ctx.createLinearGradient(x,y,cx,cy);g.addColorStop(0,'rgba(120,160,255,.16)');g.addColorStop(1,'rgba(120,160,255,0)');ctx.strokeStyle=g;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(cx,cy);ctx.stroke();}
     // sites
     for(const s of sites){const [x,y]=pos(s);const tw=.35+.3*Math.sin(t*1.1+s.ph)+.15*s.z;ctx.fillStyle=s.st===1?'#ffb020':s.st===2?'#52d56a':'rgba(190,208,255,'+tw.toFixed(2)+')';ctx.beginPath();ctx.arc(x,y,s.hub?2.3:1.1+s.z*.6,0,6.283);ctx.fill();}
-    // data packets streaming in
-    if(Math.random()<dt*14)spawnPacket();
-    packets=packets.filter(k=>{k.t+=dt*k.sp;if(k.t>=1){core.classList.remove('hit');void core.offsetWidth;core.classList.add('hit');return false}const [x,y]=pos(k.s),e=k.t*k.t;const qx=x+(cx-x)*e,qy=y+(cy-y)*e;
-      ctx.fillStyle='rgba(82,213,106,'+(.25+.6*k.t).toFixed(2)+')';ctx.beginPath();ctx.arc(qx,qy,1.3,0,6.283);ctx.fill();return true});
     // alerts: in (amber) -> core -> response out (green)
-    if(now>nextAlert&&alerts.length<2){spawnAlert(now);nextAlert=now+2600+Math.random()*1600;}
-    alerts=alerts.filter(a=>{const e=(now-a.t0)/1000,[x,y]=pos(a.s);placeTag(a);
+    if(now>nextAlert&&alerts.length<4){spawnAlert(now);nextAlert=now+700+Math.random()*700;}
+    alerts=alerts.filter(a=>{const e=(now-a.t0)/600,[x,y]=pos(a.s);placeTag(a);
       if(e>.15)a.tag.classList.add('on');
       const ring=(e%1)/1,col=e<2.4?'255,176,32':'82,213,106';ctx.strokeStyle='rgba('+col+','+(1-ring)*.9+')';ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(x,y,4+ring*18,0,6.283);ctx.stroke();
       if(e>.4&&e<1.4){const q=(e-.4);ctx.strokeStyle='rgba(255,176,32,.45)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+(cx-x)*q,y+(cy-y)*q);ctx.stroke();ctx.fillStyle='#ffb020';ctx.beginPath();ctx.arc(x+(cx-x)*q,y+(cy-y)*q,3,0,6.283);ctx.fill();}
