@@ -581,3 +581,24 @@ body.has-bar header#top{top:28px}
 .cmini{display:flex;gap:22px;margin:4px 0 6px}.cmini span{font-size:.8rem;color:#5b678f}.cmini em{display:block;font-style:normal;font-size:1.3rem;font-weight:600;color:var(--ink)}
 @media(max-width:1000px){.pgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.pgrid,.cstats{grid-template-columns:1fr}.post-hero{padding-top:120px}}
+
+/* numbers: micro-interactions */
+.numbers .grid4{position:relative;isolation:isolate}
+.numbers .grid4::after{content:"";position:absolute;inset:-20px -10px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .5s;background:radial-gradient(260px 200px at var(--mx,50%) var(--my,50%),rgba(82,213,106,.10),transparent 70%)}
+.numbers .grid4:hover::after{opacity:1}
+.numbers .stat{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.numbers .grid4.in .stat{opacity:1;transform:none}
+.numbers .grid4.in .stat:nth-child(2){transition-delay:.14s}.numbers .grid4.in .stat:nth-child(3){transition-delay:.28s}.numbers .grid4.in .stat:nth-child(4){transition-delay:.42s}
+.numbers .stat::before{width:0;transition:width .7s cubic-bezier(.6,0,.2,1)}
+.numbers .grid4.in .stat::before{width:36px;transition-delay:inherit}
+.numbers .grid4.in .stat:hover::before{width:calc(100% - 2*clamp(18px,2.4vw,40px));transition-delay:0s}
+.numbers .grid4.in .stat:first-child:hover::before{width:calc(100% - clamp(18px,2.4vw,40px))}
+.numbers .stat .n{transition:transform .45s cubic-bezier(.2,.7,.2,1),filter 1.2s,opacity 1.2s}
+.numbers .stat:hover .n{transform:translateY(-4px)}
+.numbers .stat p{transition:color .35s}.numbers .stat:hover p{color:var(--ink)}
+.numbers .stat .n small{display:inline-block;transform:scale(0);transform-origin:left bottom;transition:transform .5s cubic-bezier(.3,1.8,.5,1)}
+.numbers .stat.done .n small{transform:none}
+.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:9px;vertical-align:middle;position:relative;top:-1px;box-shadow:0 0 0 0 rgba(82,213,106,.6);animation:liveDot 1.8s ease-out infinite}
+@keyframes liveDot{0%{box-shadow:0 0 0 0 rgba(82,213,106,.55)}80%,100%{box-shadow:0 0 0 10px rgba(82,213,106,0)}}
+@media(prefers-reduced-motion:reduce){.numbers .stat{opacity:1;transform:none}.numbers .stat .n small{transform:none}.live-dot{animation:none}}
+.numbers .stat,.numbers .stat p{text-align:left}

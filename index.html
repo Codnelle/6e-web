@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@200;300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=bl1">
+<link rel="stylesheet" href="styles.css?v=nm1">
 </head>
 <body>
 
@@ -88,11 +88,11 @@
 <section class="numbers" id="numbers">
   <div class="head reveal"><div><h2>Proven at scale, around the clock.</h2></div></div>
   <!-- TODO before launch: every figure below is awaiting sign-off (Ops, Strategy, Ravi Kumar) -->
-  <div class="grid4 reveal">
+  <div class="grid4 reveal" id="numgrid">
     <div class="stat"><div class="n"><span data-count="45000">0</span><small>+</small></div><p>Sites running on UNiLENZ</p></div>
     <div class="stat"><div class="n"><span data-count="500000">0</span><small>+</small></div><p>Sensors and devices connected</p></div>
     <div class="stat"><div class="n"><span data-count="400">0</span><small>+</small></div><p>Customers in 18 countries</p></div>
-    <div class="stat"><div class="n">&lt;<span data-count="1">0</span><small>min</small></div><p>To acknowledge an alert, day or night</p></div>
+    <div class="stat"><div class="n">&lt;<span data-count="1">0</span><small>min</small></div><p><i class="live-dot" aria-hidden="true"></i>To acknowledge an alert, day or night</p></div>
   </div>
   <!-- Figures are from the 6E introduction deck (v23.0), pending verification before launch. -->
 </section>
@@ -319,8 +319,8 @@ document.getElementById('menu').onclick=()=>document.getElementById('nav').class
 document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
 // reveal + counters
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
-  e.target.querySelectorAll('[data-count]').forEach(c=>{const t=+c.dataset.count,s=performance.now();
-    (function f(n){const p=Math.min((n-s)/1600,1);c.textContent=Math.round(t*(1-Math.pow(1-p,3))).toLocaleString('en-US');if(p<1)requestAnimationFrame(f)})(s)});
+  e.target.querySelectorAll('[data-count]').forEach((c,k)=>{const t=+c.dataset.count,st=c.closest('.stat'),d=st&&e.target.classList.contains('grid4')?k*140:0;
+    setTimeout(()=>{const s=performance.now();(function f(n){const p=Math.min((n-s)/1600,1);c.textContent=Math.round(t*(1-Math.pow(1-p,3))).toLocaleString('en-US');if(p<1)requestAnimationFrame(f);else st&&st.classList.add('done')})(s)},d)});
   io.unobserve(e.target)}),{threshold:.15});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 // active nav
@@ -346,6 +346,9 @@ addEventListener('scroll',()=>{bar.style.transform='scaleX('+(scrollY/(document.
 document.querySelectorAll('.marq').forEach(m=>{const t=m.querySelector('.marq-t');
   t.querySelectorAll('i').forEach(i=>{if(i.dataset.logo){i.style.setProperty('--logo','url("'+i.dataset.logo+'")');i.classList.add('has');i.setAttribute('role','img');i.setAttribute('aria-label',i.title)}else{i.textContent=i.title}});
   t.innerHTML+=t.innerHTML.replace(/<i /g,'<i aria-hidden="true" ');});
+// numbers: cursor spotlight
+(()=>{const g=document.getElementById('numgrid');if(!g||!matchMedia('(hover:hover)').matches)return;
+  g.addEventListener('pointermove',e=>{const r=g.getBoundingClientRect();g.style.setProperty('--mx',(e.clientX-r.left)+'px');g.style.setProperty('--my',(e.clientY-r.top)+'px')});})();
 // explainer lightbox
 function openEx(src,label){let d=document.getElementById('exbox');
   if(!d){d=document.createElement('dialog');d.id='exbox';d.innerHTML='<button class="exx" aria-label="Close">&times;</button><video controls playsinline></video>';document.body.appendChild(d);
