@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@200;300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=hw16">
+<link rel="stylesheet" href="styles.css?v=hw17">
 </head>
 <body>
 
@@ -145,7 +145,11 @@
     <div class="vstage">
       <div class="vwrap" data-s="1"><div class="vph" data-label="Devices: sensors, cameras and meters" data-img="videos/portfolio/01-devices.jpg?v=9" data-ambient="1"></div><div class="chips2"><span>Environmental</span><span>Thermal</span><span>Electrical</span><span>AI cameras</span><span>Gateways</span></div></div>
       <div class="vwrap" data-s="2"><div class="vph" data-label="SCALE X: the intelligent edge" data-img="videos/portfolio/02-edge.jpg?v=8" data-ambient="1"></div><div class="chips2"><span>BACnet</span><span>Modbus</span><span>OPC UA</span><span>SNMP</span><span>MQTT</span><span>140+ protocols</span></div></div>
-      <div class="vwrap" data-s="3"><div class="vph" data-label="ScaleData: the unified data platform" data-img="videos/portfolio/03-data.jpg?v=8" data-ambient="1"></div><div class="chips2"><span>Ingest</span><span>Validate</span><span>Normalise</span><span>Contextualise</span><span>50B+ data points a month</span></div></div>
+      <div class="vwrap" data-s="3"><div class="vph sd" role="img" aria-label="ScaleData turns raw machine readings in many formats into clean, contextualised data: ingest, validate, normalise, contextualise.">
+          <div class="sd-col sd-raw"><h5>Raw signals</h5><ul id="sdraw"></ul></div>
+          <div class="sd-mid"><div class="sd-brand">ScaleData</div><ol id="sdst"><li>Ingest</li><li>Validate</li><li>Normalise</li><li>Contextualise</li></ol><i class="sd-tok" id="sdtok"></i></div>
+          <div class="sd-col sd-out"><h5>Trusted data</h5><ul id="sdout"></ul></div>
+        </div><div class="chips2"><span>Ingest</span><span>Validate</span><span>Normalise</span><span>Contextualise</span><span>50B+ data points a month</span></div></div>
       <div class="vwrap" data-s="4"><div class="vph" data-label="UNiLENZ applications: one dashboard, one app" data-img="videos/portfolio/04-apps.jpg?v=8" data-ambient="1"></div><div class="chips2"><span>BMS</span><span>EMS</span><span>DCIM</span><span>HVAC &amp; cooling AI</span><span>Battery health</span><span>Power quality</span><span>Fire &amp; life safety</span><span>Access control</span><span>CCTV analytics</span><span>Solar &amp; BESS</span><span>EV charging</span><span>ESG</span></div></div>
       <div class="vwrap" data-s="5"><div class="vph" data-label="The 24x7 command centre" data-img="videos/portfolio/05-command.jpg?v=8" data-ambient="1"></div><div class="chips2"><span>&lt;1 min acknowledgement</span><span>Runbooks</span><span>Remote diagnostics</span><span>Dispatch</span></div></div>
     </div>
@@ -388,6 +392,7 @@ function openEx(src,label){let d=document.getElementById('exbox');
   const m=d.querySelector('video');m.src=src;m.setAttribute('aria-label',label);d.showModal();m.play().catch(()=>{})}
 // video placeholders. To use a real video, set data-src on the .vph element, e.g. <div class="vph" data-src="videos/scalex.mp4" data-poster="videos/scalex.jpg">
 document.querySelectorAll('.vph').forEach(v=>{
+  if(v.classList.contains('sd'))return;
   if(v.dataset.img){v.innerHTML='<img src="'+v.dataset.img+'" alt="'+v.dataset.label+'" loading="lazy" decoding="async">';return}
   if(v.dataset.explainer){v.classList.add('ex');v.tabIndex=0;v.setAttribute('role','button');v.setAttribute('aria-label','Play the explainer: '+v.dataset.label);
     v.innerHTML='<img src="'+v.dataset.poster+'" alt="" loading="lazy" decoding="async"><i class="tone"></i><div class="exl"><span class="exp"></span><span><b>Watch the explainer</b><small>'+(v.dataset.dur||'')+'</small></span></div>';
@@ -603,6 +608,36 @@ document.getElementById('form').addEventListener('submit',async e=>{e.preventDef
   box.addEventListener('mouseleave',()=>{mx=my=0});
   new IntersectionObserver(es=>{const was=vis;vis=es[0].isIntersecting;if(vis&&!was){last=performance.now();nextAlert=last+500;requestAnimationFrame(draw)}}).observe(box);
   if(rm)draw(performance.now());
+})();
+
+/* portfolio ch.3: ScaleData pipeline, raw -> trusted */
+(function(){const raw=document.getElementById('sdraw'),out=document.getElementById('sdout'),st=[...document.querySelectorAll('#sdst li')],tok=document.getElementById('sdtok');if(!raw)return;
+  const box=raw.closest('.sd'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const D=[
+   ['MB 40021 = 184 (×0.1)','Pune · Store 112','AC unit 2 · current','18.4 A','+22% vs similar',1],
+   ['bacnet AI-3 pv=27.3','Mumbai · Branch 0412','Server room · temp','27.3 °C','normal',0],
+   ['temp=-99.9 ERR',null,'sensor fault value'],
+   ['snmp batt.charge=41','Jaipur · Tower 1460','Battery bank · charge','41 %','low',1],
+   ['mqtt dg/fuel 612L','Lucknow · Tower 2231','Generator · fuel','612 L','−38 L overnight',1],
+   ['kWh_mtr_7 1832.6','Bengaluru · Store 087','Lighting · energy','46 kWh','after hours',1],
+   ['dup MB 40021 = 184',null,'duplicate reading'],
+   ['opcua Chiller.P 7.9bar','Chennai · Hospital C','Chiller · pressure','7.9 bar','normal',0],
+   ['rh 68.2 %','Hyderabad · Data hall B','CRAC 3 · humidity','68 %','high',1],
+   ['modbus 30017 = 2301','Delhi · ATM 7718','UPS · input','230.1 V','normal',0]];
+  let i=0,timer=null;const cap=(ul,n)=>{while(ul.children.length>n)ul.lastChild.remove()};
+  function step(){const d=D[i++%D.length];
+    const r=document.createElement('li');r.textContent=d[0];raw.prepend(r);cap(raw,6);requestAnimationFrame(()=>r.classList.add('in'));
+    const drop=d[1]===null,stops=drop?2:4;let k=0;
+    tok.className='sd-tok go';
+    (function hop(){st.forEach((x,j)=>x.classList.toggle('on',j===k));tok.style.setProperty('--k',k);
+      if(drop&&k===1){st[1].classList.add('bad');r.classList.add('drop');r.setAttribute('data-why',d[2]);setTimeout(()=>{st[1].classList.remove('bad');st.forEach(x=>x.classList.remove('on'));tok.className='sd-tok'},450);return}
+      if(++k<stops){setTimeout(hop,230)}else{setTimeout(()=>{st.forEach(x=>x.classList.remove('on'));tok.className='sd-tok';
+        const o=document.createElement('li');o.innerHTML='<b>'+d[1]+'</b><span>'+d[2]+'</span><em>'+d[3]+'</em><i class="'+(d[5]?'w':'ok')+'">'+d[4]+'</i>';out.prepend(o);cap(out,5);requestAnimationFrame(()=>o.classList.add('in'));r.classList.add('done')},230)}})();}
+  function start(){if(timer)return;step();timer=setInterval(step,1500)}function stop(){clearInterval(timer);timer=null}
+  if(rm){for(let n=0;n<5;n++)step();return}
+  new IntersectionObserver(e=>{const on=e[0].isIntersecting&&box.closest('.vwrap').classList.contains('active');on?start():stop()},{threshold:.3}).observe(box);
+  new MutationObserver(()=>{box.closest('.vwrap').classList.contains('active')?start():stop()}).observe(box.closest('.vwrap'),{attributes:true,attributeFilter:['class']});
+  if(innerWidth<=960){new IntersectionObserver(e=>e[0].isIntersecting?start():stop()).observe(box)}
 })();
 </script>
 </body>
