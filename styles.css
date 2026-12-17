@@ -720,7 +720,7 @@ a.link:hover{text-decoration:underline;text-underline-offset:4px}
 #portfolio .pnum{display:none}
 /* loader: wordmark + by-line, then flies into the navbar logo */
 #loader .ldr{display:flex;flex-direction:column;align-items:center;gap:16px}
-.ldr-by{font-weight:300;font-size:.95rem;letter-spacing:.32em;color:var(--muted);white-space:nowrap;opacity:0;transform:translateY(6px);animation:ldrBy .6s 1.05s ease forwards;transition:opacity .3s}
+.ldr-by{font-weight:300;font-size:1rem;letter-spacing:.32em;color:#c9d2ec;white-space:nowrap;opacity:0;transform:translateY(6px);animation:ldrBy .6s 1.05s ease forwards;transition:opacity .3s}
 @keyframes ldrBy{to{opacity:1;transform:none;letter-spacing:.14em}}
 #loader.flying{background:transparent;transition:background .6s .15s}
 #loader.flying::before{content:"";position:absolute;inset:0;background:var(--ink);z-index:-1;animation:ldrBg .7s .1s ease forwards}
@@ -730,3 +730,33 @@ a.link:hover{text-decoration:underline;text-underline-offset:4px}
 .ldr-pending header .logo{opacity:0}
 header .logo{transition:none}
 @media(min-width:961px){#portfolio:not(.moved) .ptitle{margin-bottom:30px}#portfolio.moved .ptitle{margin-bottom:calc(-1 * clamp(1.5rem,2.4vw,2.2rem) * 1.1 + 24px)}}
+/* navbar lockup: "by 6th Energy" stacked under the wordmark, at every width */
+header .logo{flex-direction:column;align-items:flex-end;gap:5px;line-height:1}
+header .logo span{display:block!important;margin:0!important;font-size:.62rem!important;letter-spacing:.2em!important;line-height:1;white-space:nowrap}
+/* tighten hero -> statement gap */
+@media(min-width:961px){.hero{height:112vh;min-height:112vh}}
+.statement{padding-top:clamp(60px,7vw,110px)}
+/* statement: live locations visual */
+@media(min-width:961px){
+  .statement{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:clamp(30px,5vw,80px);align-content:center;align-items:start}
+  .statement>*:not(.lv){grid-column:1}
+  .statement .lv{grid-column:2;grid-row:1 / span 4;align-self:center}
+  .statement::after{display:none}
+}
+.lv{position:relative;height:clamp(340px,44vw,520px);border-radius:10px;background:radial-gradient(60% 60% at 50% 50%,rgba(28,58,140,.55),transparent 75%)}
+.lv canvas{position:absolute;inset:0;width:100%;height:100%}
+.lv-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 22px;border-radius:50%;background:radial-gradient(closest-side,rgba(11,28,86,.95) 60%,transparent);}
+.lv-core img{width:96px;height:auto}
+.lv-core span{font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
+.lv-core::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px solid rgba(82,213,106,.35);animation:lvRing 2.8s ease-out infinite}
+@keyframes lvRing{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+.lv-tag{position:absolute;transform:translate(0,-50%);white-space:nowrap;font-size:.78rem;padding:6px 10px;border-radius:4px;background:rgba(10,22,64,.92);border:1px solid rgba(255,176,32,.55);color:#ffd27a;opacity:0;transition:opacity .35s,border-color .35s,color .35s;pointer-events:none}
+.lv-tag.l{transform:translate(-100%,-50%)}
+.lv-tag.on{opacity:1}.lv-tag.ok{border-color:rgba(82,213,106,.6);color:#9be8a9}
+.lv-count{position:absolute;left:0;bottom:0;font-size:.8rem;color:#8e9bc8;letter-spacing:.04em}
+.lv-count b{color:#fff;font-weight:500}
+@media(max-width:960px){.lv{margin-top:40px}}
+.statement a.link{justify-self:start}
+.statement{padding-bottom:calc(clamp(60px,7vw,110px) + 4vw)}
+@media(min-width:961px){.statement{grid-template-rows:auto auto auto 1fr}.statement .lv{grid-row:1 / span 4}.statement h2{margin-top:clamp(20px,6vw,90px)}}
+.statement::after{display:none}
