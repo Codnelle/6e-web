@@ -164,3 +164,6 @@ Owner: Marketing. Each video: MP4, ideally 30–120 s, plus a still image for th
 | 9.3 | Website analytics: which tool (GA4, HubSpot, Plausible)? | Marketing | |
 
 Once confirmed, the "Figures are draft and pending verification" notes and the `TODO before launch` comments come off the site.
+
+## Customer logos (marquee)
+The 16 logos in `logos/` were traced from the customer slide (p-003) of the Schneider Electric deck. These are end customers served through Schneider Electric. Before launch: confirm we may name them, and replace the traces with official vector files from each brand.

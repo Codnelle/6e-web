@@ -880,3 +880,10 @@ header .logo span{display:block!important;margin:0!important;font-size:.62rem!im
 .bx-bank.in .branches i{background:rgba(82,213,106,.55);box-shadow:none}
 .gauge .bx-n{display:flex;align-items:center;justify-content:center}
 .cc-btn{margin-top:28px;background:var(--ink);border-color:var(--ink);color:#fff}.cc-btn:hover{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+
+/* how it works: fade steps already scrolled past so the current one leads */
+#platform .tier{transition:opacity .5s ease,transform .5s ease,filter .5s ease}
+#platform .tier.done{opacity:.22;filter:saturate(.3)}
+#platform .tier.done .chips2{opacity:.6}
+#platform .tier.done:hover{opacity:.6}
+@media(max-width:900px){#platform .tier.done{opacity:1;filter:none}}
