@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000;overflow:hidden;font-family:Inter,system-ui,sans-serif}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+.f{width:1920px;height:1080px;position:absolute;left:0;top:0;overflow:hidden;opacity:0}
+[data-in]{transform-box:fill-box;transform-origin:center}
+.f>svg{position:absolute;inset:0;width:1920px;height:1080px}
+.pill{position:absolute;left:48px;top:40px;background:#1a203e;color:#fff;font:600 26px Inter;padding:12px 26px 12px 46px;border-radius:40px}
+.pill:before{content:"";position:absolute;left:22px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#2db04b}
+.card{position:absolute;background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(26,32,62,.14);font:600 30px Inter;color:#1a203e;padding:18px 26px;display:flex;align-items:center;gap:14px}
+.card small{display:block;font:400 20px Inter;color:#6b7290;margin-top:4px}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block}
+.cap{position:absolute;left:90px;top:80px;font:700 58px/1.2 Inter;color:#fff}
+.cap em{font-style:normal;color:#6dc981}
+.btn{display:inline-block;background:#1a203e;color:#fff;font:600 20px Inter;padding:10px 22px;border-radius:30px;margin-top:16px}
+</style></head><body><div id="stage">
+<!-- S1: city -->
+<div class="f" id="f1">
+<svg viewBox="0 0 1920 1080" id="pan1">
+<rect x="-200" width="2400" height="1080" fill="#cde2f3"/>
+<circle cx="1660" cy="170" r="70" fill="#fbdc7a"/>
+<g fill="#fff"><ellipse cx="300" cy="150" rx="80" ry="30"/><ellipse cx="360" cy="135" rx="60" ry="34"/><ellipse cx="1250" cy="200" rx="90" ry="30"/><ellipse cx="1310" cy="182" rx="60" ry="32"/></g>
+<path d="M-200 760 Q300 680 700 730 T1400 710 T2200 700 V840 H-200Z" fill="#bcd9c4"/>
+<rect x="-200" y="830" width="2400" height="250" fill="#8a8b93"/><rect x="-200" y="820" width="2400" height="14" fill="#a7a8af"/>
+<g fill="#fff" id="dashes"></g>
+<g data-in="0.6"><g transform="translate(120,470)" class="bld" data-w="300" data-f="6"></g></g>
+<g data-in="1.1"><g transform="translate(720,230)" class="bld" data-w="420" data-f="10"></g></g>
+<g data-in="1.6"><g transform="translate(1400,410)" class="bld" data-w="380" data-f="7"></g></g>
+</svg>
+<div class="pill" data-in="0.2">Enterprise buildings</div>
+<div class="card" data-in="2.8" style="left:100px;top:360px"><span class="dot" style="background:#2db04b"></span>Campus B</div>
+<div class="card" data-in="3.3" style="left:820px;top:120px"><span class="dot" style="background:#2db04b"></span>HQ Tower<small style="margin-left:8px">22 floors · 2 basements</small></div>
+<div class="card" data-in="3.8" style="left:1420px;top:300px"><span class="dot" style="background:#2db04b"></span>Tech Park 3</div>
+</div>
+
+<!-- S2: cutaway -->
+<div class="f" id="f2">
+<svg viewBox="0 0 1920 1080">
+<rect width="1920" height="1080" fill="#cde2f3"/>
+<rect y="760" width="1920" height="320" fill="#b9a27c"/><rect y="750" width="1920" height="14" fill="#8a8b93"/>
+<g transform="translate(560,80)" id="cut"></g>
+</svg>
+</div>
+
+<!-- S3: Saturday 03:40 -->
+<div class="f" id="f3">
+<svg viewBox="0 0 1920 1080">
+<rect width="1920" height="1080" fill="#1a203e"/>
+<path d="M1700 120a60 60 0 1 0 40 100a48 48 0 1 1 -40 -100z" fill="#f4ede5"/>
+<g fill="#fff"><circle cx="300" cy="120" r="3"/><circle cx="1300" cy="200" r="3"/><circle cx="160" cy="400" r="3"/></g>
+<rect y="760" width="1920" height="320" fill="#2a2f4c"/><rect y="750" width="1920" height="14" fill="#3b4060"/>
+<g transform="translate(560,80)" id="cutN"></g>
+</svg>
+<div class="card" data-in="0.8" style="left:80px;top:100px">🕒 Sat <span id="clock">03:40</span><small style="margin-left:8px">building empty</small></div>
+<div class="card" data-in="2.2" style="left:1380px;top:420px;width:440px;flex-direction:column;align-items:flex-start">
+ <div>💧 Water detected</div><small>B2 · pump room</small>
+ <div style="font:700 60px Inter;color:#3c7be0;margin-top:6px"><span id="lvl">0</span> <span style="font:500 24px Inter;color:#6b7290">cm and rising</span></div>
+ <svg width="380" height="56"><polyline id="kline" points="0,52 70,50 140,44 200,36 260,26 320,16 380,6" fill="none" stroke="#3c7be0" stroke-width="5" stroke-linecap="round"/></svg>
+</div>
+<div class="card" data-in="5.0" style="left:1380px;top:760px;width:440px">⚙️ Sump pump 2<small style="margin-left:auto;color:#e5533d;font-weight:600">Not starting</small></div>
+<div class="card" data-in="7.2" style="left:80px;top:240px;width:420px;flex-direction:column;align-items:flex-start"><div>Found on Monday?</div><small>Flooded switch room, lift down, ₹ lakhs in repairs</small></div>
+</div>
+
+<!-- S4: SCALE X -->
+<div class="f" id="f4">
+<svg viewBox="0 0 1920 1080">
+<rect width="1920" height="1080" fill="#cde2f3"/>
+<rect y="760" width="1920" height="320" fill="#b9a27c"/><rect y="750" width="1920" height="14" fill="#8a8b93"/>
+<g transform="translate(560,80)" id="cutS"></g>
+<g fill="none" stroke-width="5" stroke-linecap="round" stroke="#3c7be0">
+ <path class="lk" d="M1420 410 Q1100 200 760 60" stroke-dasharray="4 14"/>
+ <path class="lk" d="M1420 410 Q1250 260 1080 250"/>
+ <path class="lk" d="M1420 410 Q1100 850 760 910" stroke-dasharray="4 14"/>
+ <path class="lk" d="M1420 410 Q1300 700 1210 860" stroke-dasharray="4 14"/>
+ <path class="lk" d="M1420 410 Q1000 600 690 690"/>
+ <path class="lk" d="M1420 410 Q1250 600 1110 700" stroke-dasharray="4 14"/>
+</g>
+<g fill="#2db04b" id="pkts"><circle r="9"/><circle r="9"/><circle r="9"/><circle r="9"/></g>
+<g data-in="0.8"><g transform="translate(1420,370)"><rect width="160" height="100" rx="16" fill="#fff" stroke="#1a203e" stroke-width="4"/><circle cx="30" cy="30" r="8" fill="#2db04b"/><rect x="48" y="25" width="80" height="10" rx="5" fill="#d4d9e6"/><text x="80" y="76" text-anchor="middle" font-family="Inter" font-weight="700" font-size="24" fill="#1a203e">SCALE X</text></g></g>
+</svg>
+</div>
+
+<!-- S5: live view -->
+<div class="f" id="f5" style="background:#f4ede5">
+<div id="panel" data-in="0.1" style="position:absolute;left:120px;top:150px;width:1100px;background:#fff;border-radius:26px;box-shadow:0 14px 40px rgba(26,32,62,.12);padding:34px 40px;box-sizing:border-box">
+ <div style="font:700 30px Inter;color:#1a203e">All buildings <span style="font:400 22px Inter;color:#6b7290;margin-left:10px">140 buildings · 9,600 devices · live</span></div>
+ <div id="grid" style="display:grid;grid-template-columns:repeat(34,1fr);gap:7px;margin-top:28px"></div>
+</div>
+<div class="card" data-in="4.0" style="left:1270px;top:170px;width:540px;flex-direction:column;align-items:flex-start;padding:28px 32px">
+ <div>💧 HQ Tower · B2</div>
+ <small>Water ingress in pump room · pump 2 not starting</small>
+ <div style="width:100%;height:12px;background:#eef0f5;border-radius:6px;margin-top:20px"><div id="bar" style="width:0;height:12px;background:#3c7be0;border-radius:6px"></div></div>
+ <div style="font:600 24px Inter;margin-top:18px">Caught at 03:41. On-call team alerted.</div>
+ <span class="btn" data-in="5.8">Work order sent</span>
+</div>
+<div class="card" data-in="6.6" style="left:1270px;top:600px;width:540px;flex-direction:column;align-items:flex-start;padding:28px 32px">
+ <small style="margin:0">Predictive · Chiller 1</small>
+ <div style="font:600 30px Inter;margin-top:8px">Efficiency slipping, <span style="color:#f2a93b">service in 10 days</span></div>
+ <small data-in="8.2" style="color:#2db04b;font-weight:600">✓ Booked before it fails</small>
+</div>
+</div>
+
+<!-- S6: Monday morning -->
+<div class="f" id="f6">
+<svg viewBox="0 0 1920 1080">
+<rect width="1920" height="1080" fill="#cde2f3"/>
+<circle cx="1660" cy="170" r="70" fill="#fbdc7a"/>
+<g fill="#fff"><ellipse cx="1250" cy="160" rx="90" ry="30"/><ellipse cx="1310" cy="142" rx="60" ry="32"/></g>
+<path d="M0 760 Q300 680 700 730 T1400 710 T1920 700 V840 H0Z" fill="#bcd9c4"/>
+<rect y="830" width="1920" height="250" fill="#8a8b93"/><rect y="820" width="1920" height="14" fill="#a7a8af"/>
+<g transform="translate(1180,230)" class="bld" data-w="420" data-f="10"></g>
+</svg>
+<div class="cap" style="color:#1a203e"><div data-in="1.0">Leak caught at 3 a.m., not on Monday.</div><div data-in="2.0">No surprises for the tenants.</div><div data-in="3.2"><em style="color:#2db04b">Every building, watched live.</em></div></div>
+</div>
+
+</div>
+<script>
+const TAG=(x,y,c)=>`<g transform="translate(${x},${y})"><rect width="120" height="40" rx="10" fill="${c}"/><rect x="18" y="13" width="70" height="6" rx="3" fill="#fff"/><rect x="18" y="23" width="50" height="6" rx="3" fill="#fff"/></g>`;
+function bld(w,f){const fh=60,h=f*fh;let s=`<rect x="-10" y="-16" width="${w+20}" height="18" rx="4" fill="#5a6383"/><rect width="${w}" height="${h}" fill="#e9eef6" stroke="#c9cfdd" stroke-width="4"/>`;
+ const cols=Math.floor((w-30)/50);for(let r=0;r<f;r++)for(let c=0;c<cols;c++){const lit=((r*7+c*3)%5)!=0;s+=`<rect x="${20+c*50}" y="${12+r*fh}" width="36" height="${fh-24}" rx="3" fill="${lit?'#9cc4ee':'#7daefd'}"/>`}
+ s+=`<rect x="${w/2-40}" y="${h-60}" width="80" height="60" fill="#5a6383"/>`;return s}
+document.querySelectorAll('.bld').forEach(g=>{g.innerHTML=bld(+g.dataset.w,+g.dataset.f);const h=+g.dataset.f*60;const tr=g.getAttribute('transform').match(/translate\(([-\d.]+),([-\d.]+)\)/);g.setAttribute('transform',`translate(${tr[1]},${(g.closest('#f6')?830:830)-h})`)});
+// cutaway: 800 wide. roof plant at y 0-80; floors 3 (80..530, 150 each); ground at 670 lobby; basement 690..900
+function cut(mode){const N=mode=='night',D=N?1:0;const wall=N?'#2e3456':'#f1e7d6',fl=N?'#3b4060':'#c8b48f',lightOn=N?0:1;
+ let s=``;
+ // roof plant
+ s+=`<g ${N?'':'data-in=\"1.6\"'} data-tag="ahu"><rect x="60" y="10" width="260" height="90" rx="10" fill="${N?'#4a4f70':'#fff'}" stroke="#c9cfdd" stroke-width="4"/><circle cx="120" cy="55" r="28" fill="${N?'#3b4060':'#e4e8f1'}"/><circle cx="200" cy="55" r="28" fill="${N?'#3b4060':'#e4e8f1'}"/><text x="270" y="62" text-anchor="middle" font-family="Inter" font-weight="700" font-size="18" fill="#8e94a8">AHU</text></g>
+ <g ${N?'':'data-in=\"1.9\"'}><rect x="460" y="20" width="280" height="80" rx="10" fill="${N?'#4a4f70':'#e9eef6'}" stroke="#c9cfdd" stroke-width="4"/><g stroke="#9aa7bd" stroke-width="4">${[0,1,2,3,4,5].map(i=>`<line x1="${490+i*40}" y1="32" x2="${490+i*40}" y2="88"/>`).join('')}</g></g>`;
+ s+=`<rect x="0" y="100" width="800" height="16" fill="#5a6383"/>`;
+ for(let k=0;k<3;k++){const y=116+k*170;s+=`<rect x="0" y="${y}" width="800" height="160" fill="${wall}"/><rect x="0" y="${y+160}" width="800" height="10" fill="${fl}"/>`;
+   for(let c=0;c<4;c++){s+=`<g class="lamp"><rect x="${80+c*180}" y="${y}" width="80" height="10" fill="${N?'#5a6383':'#3c5a8a'}"/><path d="M${80+c*180} ${y+10}h80l40 150h-160z" fill="#f6e6bf" opacity="${N?0:.6}"/></g>`;
+     s+=`<rect x="${70+c*180}" y="${y+100}" width="100" height="14" rx="4" fill="${N?'#4a3c5e':'#c88a55'}"/><rect x="${100+c*180}" y="${y+76}" width="40" height="26" rx="3" fill="${N?'#2a2f4c':'#7daefd'}"/>`}}
+ // ground lobby y=626..756
+ s+=`<rect x="0" y="626" width="800" height="124" fill="${N?'#2e3456':'#e9eef6'}"/><rect x="300" y="650" width="200" height="100" fill="${N?'#2a2f4c':'#cfe3f7'}" stroke="#9aa7bd" stroke-width="4"/><line x1="400" y1="650" x2="400" y2="750" stroke="#9aa7bd" stroke-width="4"/>`;
+ s+=`<g ${N?'':'data-in=\"2.2\"'}><rect x="540" y="690" width="22" height="50" rx="5" fill="#1a203e"/><circle cx="551" cy="702" r="4" fill="#2db04b"/></g>`;
+ s+=`<g ${N?'':'data-in=\"2.5\"'}><rect x="80" y="660" width="90" height="70" rx="8" fill="#e5533d"/><rect x="94" y="672" width="62" height="24" rx="3" fill="#fff"/></g>`;
+ s+=`<g ${N?'':'data-in=\"2.8\"'} transform="translate(720,640) rotate(25)"><rect x="-30" y="-12" width="60" height="24" rx="12" fill="#fff" stroke="#c9cfdd" stroke-width="3"/><circle cx="24" cy="0" r="6" fill="#1a203e"/></g>`;
+ // basement y=770..1000
+ s+=`<rect x="0" y="770" width="800" height="230" fill="${N?'#262a44':'#d9cdb6'}" stroke="${N?'#3b4060':'#a8916b'}" stroke-width="4"/><text x="30" y="810" font-family="Inter" font-weight="700" font-size="22" fill="#8e94a8">B2 · pump room</text>`;
+ s+=`<g ${N?'':'data-in=\"3.1\"'}><rect x="140" y="860" width="120" height="130" rx="10" fill="#5a6383"/><circle cx="200" cy="910" r="28" fill="#3a425f"/><rect x="320" y="860" width="120" height="130" rx="10" fill="#5a6383"/><circle cx="380" cy="910" r="28" fill="#3a425f"/></g>`;
+ s+=`<g ${N?'':'data-in=\"3.4\"'}><rect x="560" y="830" width="180" height="160" rx="8" fill="#3a425f"/><g fill="#282f45"><rect x="580" y="850" width="140" height="14" rx="3"/><rect x="580" y="876" width="140" height="14" rx="3"/><rect x="580" y="902" width="140" height="14" rx="3"/></g><text x="650" y="972" text-anchor="middle" font-family="Inter" font-weight="700" font-size="16" fill="#9aa7bd">SWITCH ROOM</text></g>`;
+ s+=`<rect class="water" x="2" y="996" width="796" height="0" fill="#3c7be0" opacity=".55"/>`;
+ s+=`<path d="M20 992 H780" stroke="#7daefd" stroke-width="6" stroke-dasharray="2 14" stroke-linecap="round" fill="none"/>`;
+ if(!N)s+=`<g data-in="3.8">${TAG(330,40,'#7a5ce6')}</g><g data-in="4.1">${TAG(-140,200,'#f2a93b')}</g><g data-in="4.4">${TAG(60,600,'#e5533d')}</g><g data-in="4.7">${TAG(660,590,'#e3477d')}</g><g data-in="5.0">${TAG(830,690,'#22a39a')}</g><g data-in="5.3">${TAG(200,1010-60,'#3c7be0')}</g>`;
+ return s}
+document.getElementById('cut').innerHTML=cut('');document.getElementById('cutN').innerHTML=cut('night');document.getElementById('cutS').innerHTML=cut('').replace(/data-in="[\d.]+"/g,'');
+document.querySelectorAll('#cut,#cutN,#cutS').forEach(g=>g.setAttribute('transform','translate(560,0)'));
+const ds=document.getElementById('dashes');for(let x=-200;x<2200;x+=200)ds.insertAdjacentHTML('beforeend',`<rect x="${x}" y="925" width="70" height="10" rx="5"/>`);
+const gr=document.getElementById('grid');for(let i=0;i<34*22;i++){const d=document.createElement('div');d.style.cssText='aspect-ratio:1;border-radius:4px';d.dataset.c=((i*2654435761)%100)/100<.45?'#6dc981':'#2db04b';d.style.background=d.dataset.c;gr.appendChild(d)}
+
+// ---- engine ----
+const SC=[[0,8.5],[8,17.5],[17,27.5],[27,36.5],[36,47.5],[47,56]],FADE=.5;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),eo=x=>1-Math.pow(1-x,3),eb=x=>{const c1=1.5,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)},io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const frames=[...document.querySelectorAll('.f')],tiles=[...document.querySelectorAll('#grid>div')],AMB=34*6+14;
+const links=[...document.querySelectorAll('.lk')];links.forEach(p=>{p.dataset.len=p.getTotalLength();p.dataset.dash=p.getAttribute('stroke-dasharray')||''});
+const pk=[...document.querySelectorAll('#pkts circle')],kl=document.getElementById('kline'),kll=kl.getTotalLength();
+function pop(el,lt){const x=cl((lt-parseFloat(el.dataset.in))/.5);el.style.opacity=eo(x);el.style.transform=`translateY(${(1-eo(x))*24}px) scale(${.86+.14*eb(x)})`}
+window.render=function(t){document.getElementById('stage').style.transform=`scale(${innerWidth/1920})`;
+ frames.forEach((f,i)=>{const [a,b]=SC[i];let o=0;if(t>=a&&t<=b){o=i==0?cl((b-t)/FADE):Math.min(cl((t-a)/FADE),i==SC.length-1?1:cl((b-t)/FADE))}
+  f.style.opacity=o;f.style.visibility=o>0?'visible':'hidden';const lt=t-a;f.querySelectorAll('[data-in]').forEach(el=>pop(el,lt));if(o>0)scene[i](lt,f)})};
+
+const scene=[
+ lt=>{document.getElementById('pan1').style.transform=`scale(1.06) translateX(${50-lt*12}px)`},
+ (lt,f)=>{f.querySelector('svg').style.transform=`scale(${1.02+lt*.004})`},
+ (lt,f)=>{const m=40+Math.floor(cl(lt/8)*9);document.getElementById('clock').textContent='03:'+m;
+   const x=cl((lt-2.5)/5.5);document.getElementById('lvl').textContent=Math.round(6*io(x));kl.style.strokeDasharray=kll;kl.style.strokeDashoffset=kll*(1-io(x));
+   f.querySelectorAll('.water').forEach(w=>{const h=8+100*io(cl((lt-1)/7));w.setAttribute('height',h);w.setAttribute('y',996-h)});
+   f.querySelector('svg').style.transform=`scale(${1+lt*.003})`;f.querySelector('svg').style.transformOrigin='50% 85%'},
+ lt=>{links.forEach((p,k)=>{const L=+p.dataset.len,x=io(cl((lt-1.8-k*.35)/1));p.style.strokeDasharray=x<1?`${L*x} ${L}`:(p.dataset.dash||'none')});
+   pk.forEach((c,k)=>{const p=links[[0,2,3,5][k]],L=+p.dataset.len,u=(lt*.35+k*.27)%1,pt=p.getPointAtLength(L*(1-u));c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y);c.style.opacity=lt>4.4?1:0})},
+ lt=>{tiles.forEach((d,i)=>{const r=Math.floor(i/34),c=i%34,x=cl((lt-.4-(r+c)*.035)/.3);d.style.opacity=x;d.style.transform=`scale(${.6+.4*eo(x)})`;
+     if(i==AMB){const a=lt>3.0;d.style.background=a?'#3c7be0':d.dataset.c;d.style.boxShadow=a?`0 0 0 ${4+4*Math.abs(Math.sin(lt*3))}px rgba(60,123,224,.3)`:'none'}});
+   document.getElementById('bar').style.width=(100*io(cl((lt-4.5)/1.4)))+'%';document.getElementById('panel').style.transform+=` scale(${1+lt*.002})`},
+ (lt,f)=>{f.querySelector('svg').style.transform=`scale(${1+lt*.004})`},
+];
+</script></body></html>
