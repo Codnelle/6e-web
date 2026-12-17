@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@200;300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=sm1">
+<link rel="stylesheet" href="styles.css?v=hv1">
 </head>
 <body>
 
@@ -342,7 +342,11 @@ document.querySelectorAll('.vph').forEach(v=>{
   if(v.dataset.img){v.innerHTML='<img src="'+v.dataset.img+'" alt="'+v.dataset.label+'" loading="lazy" decoding="async">';return}
   if(v.dataset.explainer){v.classList.add('ex');v.tabIndex=0;v.setAttribute('role','button');v.setAttribute('aria-label','Play the explainer: '+v.dataset.label);
     v.innerHTML='<img src="'+v.dataset.poster+'" alt="" loading="lazy" decoding="async"><i class="tone"></i><div class="exl"><span class="exp"></span><span><b>Watch the explainer</b><small>'+(v.dataset.dur||'')+'</small></span></div>';
-    const go=()=>openEx(v.dataset.src,v.dataset.label);v.addEventListener('click',go);v.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});return}
+    if(matchMedia('(hover:hover)').matches){let pv;
+      v.addEventListener('mouseenter',()=>{if(!pv){pv=document.createElement('video');pv.className='pv';pv.src=v.dataset.src;pv.muted=true;pv.playsInline=true;pv.loop=true;pv.preload='auto';v.insertBefore(pv,v.querySelector('.tone'))}
+        v.classList.add('hov');pv.play().catch(()=>{})});
+      v.addEventListener('mouseleave',()=>{v.classList.remove('hov');if(pv)pv.pause()})}
+    const go=()=>{v.classList.remove('hov');v.querySelector('.pv')?.pause();openEx(v.dataset.src,v.dataset.label)};v.addEventListener('click',go);v.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});return}
   if(v.dataset.src){const m=document.createElement('video');m.src=v.dataset.src;if(v.dataset.poster)m.poster=v.dataset.poster;m.playsInline=true;m.controls=!v.dataset.ambient;if(v.dataset.explainer){m.preload='metadata'}else{m.muted=true;m.loop=true;m.autoplay=true}v.textContent='';v.setAttribute('aria-label',v.dataset.label);v.appendChild(m);return}
   v.innerHTML='<div><div class="play"></div><small>Product video</small><span class="t">'+v.dataset.label+'</span></div>'});
 // scroll-pinned walkthroughs

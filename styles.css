@@ -516,3 +516,8 @@ body.has-bar header#top{top:28px}
 #exbox video{display:block;width:100%;aspect-ratio:16/9;border-radius:8px;background:#000;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
 #exbox .exx{position:absolute;top:-46px;right:-4px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:1.5rem;line-height:1;cursor:pointer}
 #exbox .exx:hover{background:rgba(255,255,255,.12)}
+
+.vph.ex .pv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.vph.ex .tone{transition:opacity .5s}
+.vph.ex.hov .pv{opacity:1}.vph.ex.hov .tone{opacity:0}
+.vph.ex.hov::after{opacity:.6}
