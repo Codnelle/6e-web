@@ -3,7 +3,7 @@
 <title>Book a discovery call | UNiLENZ by 6th Energy</title><meta name="description" content="Thirty minutes with the UNiLENZ team: map the locations you run and see what UNiLENZ would find.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@200;300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=hw6"></head><body>
+<link rel="stylesheet" href="styles.css?v=hw7"></head><body>
 <div id="bar"></div>
 <header id="top">
   <a href="index.html" class="logo"><img class="wm" src="brand/unilenz-white.svg" alt="UNiLENZ" width="132" height="25"> <span style="font-weight:300;font-size:.75rem;letter-spacing:.14em;color:var(--muted);margin-left:4px">by 6th Energy</span></a>
@@ -88,6 +88,7 @@
   </div>
   <div class="legal"><span>© 6th Energy. All rights reserved 2026</span><span>Legal · Privacy</span></div>
 </footer>
+<script src="booking.js"></script>
 <script src="leads.js"></script>
 <script src="page.js"></script>
 <script>
@@ -108,5 +109,13 @@ document.getElementById('bform').addEventListener('submit',async e=>{e.preventDe
   const ics=['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','DTSTART:'+z(utc),'DTEND:'+z(utc+30*60000),'SUMMARY:UNiLENZ discovery call','DESCRIPTION:30-minute discovery call with 6th Energy','END:VEVENT','END:VCALENDAR'].join('\r\n');
   const dn=document.getElementById('done');dn.hidden=false;document.getElementById('bk').hidden=true;
   dn.innerHTML='<div class="tick">✓</div><h2>You\'re booked, '+f.name.split(' ')[0]+'.</h2><p>'+fmt(day)+' at '+time+' IST · 30 minutes<br>We\'ll email a calendar invite and video link to '+f.email+'.</p><a class="btn" download="unilenz-discovery-call.ics" href="data:text/calendar;charset=utf-8,'+encodeURIComponent(ics.replace(/\\n/g,'\r\n'))+'">Add to calendar</a><a class="btn ghost" href="resources.html">Browse resources while you wait</a>'})})();
+
+/* HubSpot Meetings: when a link is set in booking.js, show the live calendar instead of the request form */
+(function(){const u=(window.HUBSPOT_MEETING_URL||'').trim();if(!u)return;
+  const bk=document.getElementById('bk');
+  const q=new URLSearchParams(location.search),src=u+(u.includes('?')?'&':'?')+'embed=true'+(q.get('email')?'&email='+encodeURIComponent(q.get('email')):'');
+  bk.innerHTML='<h2>Choose a time</h2><div class="meta">30 minutes · video call · live availability from our team\'s calendar</div><div class="meetings-iframe-container hs-cal" data-src="'+src+'"></div>';
+  const sc=document.createElement('script');sc.src='https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js';document.body.appendChild(sc);
+})();
 </script>
 </body></html>

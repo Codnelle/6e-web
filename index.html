@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@200;300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=hw6">
+<link rel="stylesheet" href="styles.css?v=hw7">
 </head>
 <body>
 
@@ -320,6 +320,7 @@
 <button data-open-playbook id="pbTrig" hidden aria-hidden="true" tabindex="-1"></button>
 <script>(function(){const q=[...document.querySelectorAll('#tstage .tq')],d=[...document.querySelectorAll('#tdots button')];if(!q.length)return;let i=0,t;const go=n=>{i=(n+q.length)%q.length;q.forEach((e,k)=>e.classList.toggle('active',k===i));d.forEach((e,k)=>e.classList.toggle('on',k===i))},run=()=>{clearInterval(t);t=setInterval(()=>go(i+1),6500)};d.forEach((b,k)=>b.onclick=()=>{go(k);run()});run()})()</script>
 <script src="leads.js"></script>
+<script src="booking.js"></script>
 <script src="popup.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lenis/1.1.13/lenis.min.js"></script>
 <script>
@@ -535,6 +536,7 @@ document.getElementById('form').addEventListener('submit',async e=>{e.preventDef
 
 /* discovery band: next 3 weekday slots, deep-linked into the booking page */
 (function(){const box=document.getElementById('dbslots'),cta=document.getElementById('dbcta');if(!box)return;
+  if((window.HUBSPOT_MEETING_URL||'').trim()){document.querySelector('.db-head').lastChild.textContent='Live calendar · book in under a minute';box.remove();cta.textContent='See available times →';return;}
   const T=['11:30','15:30'],out=[];let d=new Date();d.setHours(0,0,0,0);
   while(out.length<3){d.setDate(d.getDate()+1);if(d.getDay()===0||d.getDay()===6)continue;out.push(new Date(d));}
   const iso=c=>c.getFullYear()+'-'+String(c.getMonth()+1).padStart(2,'0')+'-'+String(c.getDate()).padStart(2,'0');
