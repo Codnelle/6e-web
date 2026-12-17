@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@200;300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=hw27">
+<link rel="stylesheet" href="styles.css?v=hw30">
 </head>
 <body>
 
@@ -150,7 +150,7 @@
           <div class="sd-mid"><div class="sd-brand">ScaleData</div><ol id="sdst"><li>Ingest</li><li>Validate</li><li>Normalise</li><li>Contextualise</li></ol><i class="sd-tok" id="sdtok"></i></div>
           <div class="sd-col sd-out"><h5>Trusted data</h5><ul id="sdout"></ul></div>
         </div><div class="chips2"><span>Ingest</span><span>Validate</span><span>Normalise</span><span>Contextualise</span><span>50B+ data points a month</span></div></div>
-      <div class="vwrap" data-s="4"><div class="vph" data-label="UNiLENZ applications: one dashboard, one app" data-img="videos/portfolio/04-apps.jpg?v=8" data-ambient="1"></div><div class="chips2"><span>BMS</span><span>EMS</span><span>DCIM</span><span>HVAC &amp; cooling AI</span><span>Battery health</span><span>Power quality</span><span>Fire &amp; life safety</span><span>Access control</span><span>CCTV analytics</span><span>Solar &amp; BESS</span><span>EV charging</span><span>ESG</span></div></div>
+      <div class="vwrap" data-s="4"><div class="vph ap" role="img" aria-label="UNiLENZ applications switch on one by one and all report into one dashboard and one mobile app."><div class="ap-apps"><div class="ap-h">Applications <em>switch on, don't build</em></div><ul id="aptiles"><li><i></i><span>BMS</span></li><li><i></i><span>EMS</span></li><li><i></i><span>DCIM</span></li><li><i></i><span>HVAC &amp; cooling AI</span></li><li><i></i><span>Battery health</span></li><li><i></i><span>Power quality</span></li><li><i></i><span>Fire &amp; life safety</span></li><li><i></i><span>Access control</span></li><li><i></i><span>CCTV analytics</span></li><li><i></i><span>Solar &amp; BESS</span></li><li><i></i><span>EV charging</span></li><li><i></i><span>ESG</span></li></ul></div><div class="ap-dash"><div class="ap-h">UNiLENZ · one dashboard <b id="apcount">0 apps live</b></div><ul id="aprows"></ul></div><div class="ap-phone"><div class="ap-notch"></div><div class="ap-ph">UNiLENZ app</div><ul id="apnotes"></ul></div></div></div>
       <div class="vwrap" data-s="5"><div class="vph" data-label="The 24x7 command centre" data-img="videos/portfolio/05-command.jpg?v=8" data-ambient="1"></div><div class="chips2"><span>&lt;1 min acknowledgement</span><span>Runbooks</span><span>Remote diagnostics</span><span>Dispatch</span></div></div>
     </div>
   </div>
@@ -314,6 +314,19 @@ const hh=Math.floor(h),mm=Math.floor((h-hh)*4)*15;clk.textContent=String(hh).pad
 const s=h<8.75?['AC off','']:h<9.5?['Pre-cooling','pre']:h<17.75?['AC on · 24 °C','on']:['AC off · branch closed',''];if(st.textContent!==s[0]){st.textContent=s[0];st.className='hv-st '+s[1]}}
 requestAnimationFrame(f)})();
 </script>
+<script>
+(()=>{const root=document.querySelector('.vph.ap');if(!root)return;
+const tiles=[...root.querySelectorAll('#aptiles li')],rows=root.querySelector('#aprows'),notes=root.querySelector('#apnotes'),cnt=root.querySelector('#apcount');
+const ev=[['BMS','Tower B · chiller 2 · cooling drift','warn'],['EMS','Store 112 · lights on after closing','warn'],['DCIM','Hall A · rack inlet 27 °C','warn'],['HVAC & cooling AI','Branch 0219 · setpoint optimised','ok'],['Battery health','Tower 1460 · cell 7 resistance rising','warn'],['Power quality','Plant 03 · voltage sag on feeder 2','warn'],['Fire & life safety','Basement · smoke + heat confirmed','crit'],['Access control','ATM 7718 · door open after hours','crit'],['CCTV analytics','Branch 0412 · camera masked','crit'],['Solar & BESS','Rooftop · output 12% below forecast','warn'],['EV charging','Bay 4 · charger offline','warn'],['ESG','Monthly CO₂ report ready','ok']];
+let k=0,vis=false,timer=null;
+new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!timer)step()},{threshold:.25}).observe(root);
+function addRow(e){const li=document.createElement('li');li.className=e[2];li.innerHTML='<b>'+e[0]+'</b><span>'+e[1]+'</span>';rows.prepend(li);requestAnimationFrame(()=>li.classList.add('in'));while(rows.children.length>4)rows.lastChild.remove()}
+function addNote(e){const li=document.createElement('li');li.className=e[2];li.innerHTML='<b>'+e[0]+'</b>'+e[1].split(' · ').slice(-1)[0];notes.prepend(li);requestAnimationFrame(()=>li.classList.add('in'));while(notes.children.length>3)notes.lastChild.remove()}
+function step(){timer=null;if(!vis)return;
+ if(k<tiles.length){tiles[k].classList.add('on');addRow(ev[k]);if(ev[k][2]!=='ok')addNote(ev[k]);k++;cnt.textContent=k+(k===1?' app live':' apps live');timer=setTimeout(step,k===tiles.length?2600:1000)}
+ else{tiles.forEach(t=>t.classList.remove('on'));rows.innerHTML='';notes.innerHTML='';k=0;cnt.textContent='0 apps live';timer=setTimeout(step,700)}}
+})();
+</script>
 <script src="booking.js"></script>
 <script src="popup.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lenis/1.1.13/lenis.min.js"></script>
@@ -381,7 +394,7 @@ function openEx(src,label){let d=document.getElementById('exbox');
   const m=d.querySelector('video');m.src=src;m.setAttribute('aria-label',label);d.showModal();m.play().catch(()=>{})}
 // video placeholders. To use a real video, set data-src on the .vph element, e.g. <div class="vph" data-src="videos/scalex.mp4" data-poster="videos/scalex.jpg">
 document.querySelectorAll('.vph').forEach(v=>{
-  if(v.classList.contains('sd'))return;
+  if(v.classList.contains('sd')||v.classList.contains('ap'))return;
   if(v.dataset.img){v.innerHTML='<img src="'+v.dataset.img+'" alt="'+v.dataset.label+'" loading="lazy" decoding="async">';return}
   if(v.dataset.explainer){v.classList.add('ex');v.tabIndex=0;v.setAttribute('role','button');v.setAttribute('aria-label','Play the explainer: '+v.dataset.label);
     v.innerHTML='<img src="'+v.dataset.poster+'" alt="" loading="lazy" decoding="async"><i class="tone"></i><div class="exl"><span class="exp"></span><span><b>Watch the explainer</b><small>'+(v.dataset.dur||'')+'</small></span></div>';

@@ -986,3 +986,41 @@ header .logo span{display:flex!important;align-items:center;gap:0}
 footer .f6{height:46px;width:auto;margin-bottom:12px}
 header .logo .by6{height:2.8em}
 footer .f6{display:block;margin-top:6px}
+
+/* portfolio 04: applications visual */
+.vph.ap{display:grid;grid-template-columns:1fr 1.35fr 120px;gap:14px;align-items:stretch;text-align:left;padding:18px;background:radial-gradient(70% 90% at 50% 50%,rgba(28,58,140,.5),transparent 70%),linear-gradient(160deg,#0c1a52,#08123d)}
+.vph.ap::before{display:none}
+.vwrap .vph.ap{height:auto}
+.ap-h{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:#8e9bc8;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px;align-items:baseline;white-space:nowrap}
+.ap-h em{font-style:normal;text-transform:none;letter-spacing:.02em;color:#5f6c98;font-size:.66rem}
+.ap-h b{font-weight:500;color:var(--accent);letter-spacing:.08em}
+.ap-apps ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ap-apps li{display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid rgba(255,255,255,.1);border-radius:5px;font-size:.7rem;color:#7b86a8;transition:all .35s;white-space:nowrap;overflow:hidden}
+.ap-apps li i{flex:none;width:18px;height:10px;border-radius:6px;background:rgba(255,255,255,.14);position:relative;transition:background .3s}
+.ap-apps li i::after{content:"";position:absolute;left:1px;top:1px;width:8px;height:8px;border-radius:50%;background:#aab6dd;transition:transform .3s,background .3s}
+.ap-apps li.on{color:#fff;border-color:rgba(82,213,106,.45);background:rgba(82,213,106,.08)}
+.ap-apps li.on i{background:rgba(82,213,106,.5)}.ap-apps li.on i::after{transform:translateX(8px);background:#fff}
+.ap-dash{border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:12px;background:rgba(5,12,40,.55);overflow:hidden}
+.ap-dash ul,.ap-phone ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ap-dash li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline;padding:8px 10px;border-radius:5px;background:rgba(255,255,255,.04);border-left:2px solid #f5b544;font-size:.7rem;color:#c9d2ec;opacity:0;transform:translateY(-6px);transition:opacity .4s,transform .4s}
+.ap-dash li.in,.ap-phone li.in{opacity:1;transform:none}
+.ap-dash li b{font-weight:600;color:#fff;font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.ap-dash li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap-dash li.crit,.ap-phone li.crit{border-color:#ff6b5b}.ap-dash li.ok,.ap-phone li.ok{border-color:var(--accent)}
+.ap-phone{border:1.5px solid rgba(255,255,255,.22);border-radius:16px;padding:16px 7px 8px;background:#050c28;position:relative;overflow:hidden}
+.ap-notch{position:absolute;top:5px;left:50%;width:34px;height:5px;border-radius:3px;background:rgba(255,255,255,.18);transform:translateX(-50%)}
+.ap-ph{font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;color:#8e9bc8;text-align:center;margin-bottom:8px}
+.ap-phone li{font-size:.58rem;line-height:1.3;color:#c9d2ec;padding:6px 7px;border-radius:6px;background:rgba(255,255,255,.07);border-left:2px solid #f5b544;opacity:0;transform:translateY(-6px);transition:opacity .4s,transform .4s}
+.ap-phone li b{display:block;color:#fff;font-weight:600;font-size:.52rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+@media(max-width:1100px){.vph.ap{grid-template-columns:1fr 1.2fr}.ap-phone{display:none}}
+@media(max-width:700px){.vph.ap{grid-template-columns:1fr;aspect-ratio:auto}.ap-dash{min-height:180px}}
+@media(prefers-reduced-motion:reduce){.ap-dash li,.ap-phone li{transition:none}}
+.vph.ap{grid-template-columns:1.25fr 1.15fr 112px;gap:12px}
+.ap-apps li{font-size:.64rem;padding:7px 7px;gap:6px}
+.ap-dash li{grid-template-columns:1fr;gap:2px}
+.ap-dash li span{white-space:normal}
+@media(max-width:1100px){.vph.ap{grid-template-columns:1.2fr 1fr}}
+@media(max-width:700px){.vph.ap{grid-template-columns:1fr}}
+.vph.ap>*{min-width:0}
+.ap-dash .ap-h{white-space:normal;flex-wrap:wrap}
+.ap-apps .ap-h em{display:none}
