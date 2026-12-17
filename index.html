@@ -327,7 +327,7 @@ function step(){timer=null;if(!vis)return;
  else{tiles.forEach(t=>t.classList.remove('on'));rows.innerHTML='';notes.innerHTML='';k=0;cnt.textContent='0 apps live';timer=setTimeout(step,700)}}
 })();
 </script>
-<script src="booking.js"></script>
+<script src="knowledge.js?v=08bd1037"></script><script src="booking.js"></script>
 <script src="popup.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lenis/1.1.13/lenis.min.js"></script>
 <script>
@@ -444,33 +444,18 @@ const PAGES={
  resources:{name:'the blog',tip:'Want a quick read on any of these topics?',q:['What is UNiLENZ?','Book a discovery call','Which industries?']},
  book:{name:'Book a call',tip:'Want to pick a time?',q:['What happens on the call?','Where are you based?','Talk to a human']}
 };
-const KB=[
- [/what is unilenz|about unilenz|overview|what do you do/,'UNiLENZ is the platform that brings every machine and system at every location into your business data in real time. You see what each location costs and which equipment needs attention, and our command centre acts on it 24x7, before a fault stops business.'],
- [/how (does|do) it work|how it works|steps/,'Five steps: Sense (capture data from machines and systems), Collect (SCALE X edge, 140+ protocols), Analyse (ScaleData adds context), Learn (rules and AI predict problems), Execute (alerts, work orders and remote control, 24x7). Scroll to "How it works" to see it animate.'],
- [/scale ?x|edge/,'SCALE X is our intelligent edge. It runs local intelligence and real-time decisions at the site, connects over Wi-Fi, cellular, LoRa and Ethernet, and speaks 140+ protocols including BACnet, Modbus, OPC UA, SNMP and MQTT.'],
- [/scale ?data|data platform|data/,'ScaleData is our unified data platform. It ingests, validates, normalises and adds context to data from machines and business systems. It can run on private cloud, public cloud or on-premises, and you keep ownership of your data.'],
- [/\bai\b|artificial|predict/,'Rules and analytics on ScaleData flag anomalies, predict problems from history and live data, and recommend what to do.'],
- [/hardware|new equipment|rip|legacy|oem|vendor|brownfield|greenfield/,'No rip-and-replace. UNiLENZ is vendor neutral and hardware agnostic, works with any OEM, and fits both existing (brownfield) and new (greenfield) sites.'],
- [/industr|sector|segment/,'We serve data centres, commercial buildings, industrial and manufacturing, energy and utilities, infrastructure and transport, telecom, healthcare, and retail and banking.'],
- [/bank|retail|branch|store|atm/,'For banks and multi-site retail we monitor energy, HVAC, safety and security at every branch and store, with autonomous HVAC control and early fire detection. See the Solutions section.'],
- [/data cent|msc|exchange/,'For data centres, MSCs and exchanges we monitor energy, environment, cooling, fire safety, intrusion and assets, from DG sets and UPS to racks, on one platform.'],
- [/airport|tenant|prepaid|postpaid/,'At airports we handle tenant-wise energy allocation, prepaid and postpaid billing, remote load cut-off and reconciliation.'],
- [/solar|bess|battery|\bdg\b|esg|sustainab|emission|energy/,'We monitor, analyse, optimise and report energy across grid, solar, batteries, generators, HVAC and chillers, with audit-ready ESG reporting. Several customers see up to 30% lower energy consumption.'],
- [/respond|how fast|response|alert|uptime|24/,'Our command centre runs 24x7 and averages under a minute to acknowledge an alert. It acts with runbooks and remote diagnostics, before a fault stops business.'],
- [/command centre|command center|team behind/,'Our command centre is a team of people on watch around the clock. They pick up alarms, diagnose, and dispatch, so one fault at one location does not become downtime across your network.'],
- [/customer|how many|client|number|where do these/,'The figures on this page (45,000+ sites, 500,000+ sensors, 400+ customers in 18 countries) come from our company deck and are being verified before launch. Our team can share current references on a call.'],
- [/ceo/,'For CEOs: lower operating costs across every location you run, with one view of your whole footprint.'],
- [/cfo|finance/,'For CFOs: see what each location costs and where the money goes, so you can cut opex and track payback.'],
- [/coo|operations/,'For COOs: know which equipment needs attention, and cut downtime and avoidable site visits (40-60% fewer field visits in deployments).'],
- [/cio|\bit\b|integrat|erp/,'For CIOs: every machine and system joins your business data in real time. ScaleData integrates IT and OT, supports 140+ protocols, and you control where it is deployed.'],
- [/secur|privacy|own my data|compliance/,'You own your data. Deploy on-premises, private or public cloud, with role-based access, audit trails and governance for regulated industries.'],
- [/where|based|office|india|countr/,'6th Energy is built in India and deployed in 18 countries across 4 continents. Share your details in the demo form and our team will tell you who is closest.'],
- [/after|what happens|next step/,'Our team will contact you to understand the locations you run, then show what UNiLENZ would see across them.'],
- [/discovery|book a call|schedule|30.?min|meeting/,'A discovery call is 30 minutes with our team: you tell us about the locations you run, we map what UNiLENZ would see, and we outline next steps. <a href="discovery-call.html">Book one here</a>.'],
- [/playbook|audit|scorecard|self.?assess/,'Our free Multi-Site Audit Playbook is an 8-page self-audit: baseline worksheet, six-area scorecard, on-site checklist and a 30-60-90 day plan. <a data-popup="1">Get it free</a>.'],
- [/resource|guide|brief|download|ebook|checklist|whitepaper|case stud/,'We have guides and solution briefs, free with your work email. <a href="resources.html">Browse resources</a>. Case studies are being added; our team can share references on a discovery call.'],
- [/demo|talk|human|contact|price|cost|pricing|quote/,'Happy to connect you with the team. <a data-go="book">Book a discovery call</a> and pick a time that suits you.']
-];
+const KB=window.KNOWLEDGE||[];
+const STOP=new Set('a an the is are do does did i we you our your my me it this that of to for in on and or with can how what which who where when why be have has there any about please tell'.split(' '));
+const stem=w=>w.replace(/(ing|ies|es|s)$/,'');
+const toks=t=>t.toLowerCase().replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(w=>w&&!STOP.has(w)).map(stem);
+KB.forEach(e=>{e._kw=new Set(e.kw.flatMap(toks));e._q=[e.q,...e.alt].map(x=>({s:x.toLowerCase(),t:new Set(toks(x))}))});
+function findKB(q){const l=q.toLowerCase().trim(),qt=toks(q);if(!qt.length)return null;let best=null,bs=0;
+  KB.forEach(e=>{let sc=0;
+    e._q.forEach(v=>{if(v.s===l)sc=Math.max(sc,100);else if(l.includes(v.s)&&v.s.length>4)sc=Math.max(sc,12);
+      const ov=qt.filter(w=>v.t.has(w)).length;if(ov)sc=Math.max(sc,ov*3+(ov===v.t.size&&v.t.size>1?3:0))});
+    sc+=qt.filter(w=>e._kw.has(w)).length*2;if(sc>bs){bs=sc;best=e}});
+  return bs>=3?best:null}
+let lastKB=null;window.findKB=findKB;
 const open=()=>{box.classList.add('open');fab.classList.remove('nudge');tip.classList.remove('show');if(!msgs.children.length)greet();$('cin').focus()};
 const add=(t,who,html)=>{const d=document.createElement('div');d.className='m '+who;html?d.innerHTML=t:d.textContent=t;msgs.appendChild(d);msgs.scrollTop=1e9;return d};
 function page(){const secs=[...document.querySelectorAll('section[id]')];let cur='home';secs.forEach(x=>{if(x.getBoundingClientRect().top<innerHeight*.5)cur=x.id});
@@ -486,10 +471,11 @@ async function ask(q){add(q,'me');sugg.innerHTML='';const pg=page();
   const t=document.createElement('div');t.className='m bot typing';t.innerHTML='<i></i><i></i><i></i>';msgs.appendChild(t);msgs.scrollTop=1e9;
   let a='',html=false;
   if(CHAT_ENDPOINT){try{const r=await fetch(CHAT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,page:pg.name})});a=(await r.json()).answer}catch(e){a=''}}
-  if(!a){const l=q.toLowerCase();let hit=KB.find(k=>k[0].test(l));
-    if(/portfolio|chapter|this|here/.test(l)&&!hit&&pg.key==='portfolio'){}
-    if(hit){a=hit[1];html=/<a /.test(a)}else{a='I\'m not sure about that one. <a data-go="book">Book a discovery call</a> and our team will answer properly, or try one of the questions below.';html=true}}
-  await new Promise(r=>setTimeout(r,500));t.remove();add(a,'bot',html);setTimeout(()=>setSugg(PAGES[page().key].q),50)}
+  let hit=null;
+  if(!a){hit=findKB(q);if(hit){a=hit.a;html=true;lastKB=hit}else{a=window.KNOWLEDGE_FALLBACK||'Our team can answer that on a call.';html=true}}
+  await new Promise(r=>setTimeout(r,500));t.remove();add(a,'bot',html);
+  const nx=hit?hit.next.map(id=>KB.find(e=>e.id===id)).filter(Boolean).map(e=>e.q):null;
+  setTimeout(()=>setSugg(nx&&nx.length?nx:PAGES[page().key].q),50)}
 msgs.addEventListener('click',e=>{if(e.target.closest('[data-popup]')){box.classList.remove('open');const b=document.querySelector('[data-open-playbook]');b&&b.click();return}const g=e.target.closest('[data-go]');if(g){box.classList.remove('open');document.getElementById(g.dataset.go)&&document.getElementById(g.dataset.go).scrollIntoView({behavior:'smooth'})}});
 $('cform').addEventListener('submit',e=>{e.preventDefault();const v=$('cin').value.trim();if(v){$('cin').value='';ask(v)}});
 fab.onclick=()=>box.classList.contains('open')?box.classList.remove('open'):open();$('chat-x').onclick=()=>box.classList.remove('open');tip.onclick=open;

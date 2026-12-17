@@ -97,3 +97,22 @@ _ip=os.path.join(R,'index.html')
 _s=open(_ip).read()
 _s=re.sub(r'(<!-- HBLOG:START[^>]*-->).*?(\s*<!-- HBLOG:END -->)',lambda m:m.group(1)+'\n  '+_hblog()+m.group(2),_s,flags=re.S)
 open(_ip,'w').write(_s)
+
+# ---- chat knowledge bank -> knowledge.js (for the site chat) + KNOWLEDGE-BANK.md (for review / HubSpot)
+import importlib.util as _iu
+_sp=_iu.spec_from_file_location('kbmod',os.path.join(R,'content','knowledge.py'));_kb=_iu.module_from_spec(_sp);_sp.loader.exec_module(_kb)
+_ids={e['id'] for e in _kb.KB}
+for e in _kb.KB:
+    for n in e['next']: assert n in _ids,(e['id'],n)
+open(os.path.join(R,'knowledge.js'),'w').write('// Generated from content/knowledge.py by content/build.py. Edit that file, not this one.\nwindow.KNOWLEDGE='+json.dumps([{k:e[k] for k in ('id','topic','q','alt','kw','a','next')} for e in _kb.KB],ensure_ascii=False)+';\nwindow.KNOWLEDGE_FALLBACK='+json.dumps(_kb.FALLBACK,ensure_ascii=False)+';\n')
+_md=['# UNiLENZ chat knowledge bank','','Generated from `content/knowledge.py`. Edit that file and run `python3 content/build.py`.','Each answer lists its source. Nothing here is a price or a customer name.','']
+_byid={e['id']:e for e in _kb.KB}
+for t in dict.fromkeys(e['topic'] for e in _kb.KB):
+    _md+=['## '+t,'']
+    for e in [x for x in _kb.KB if x['topic']==t]:
+        _md+=['### '+e['q'],'',re.sub(r'<[^>]+>','',e['a']),'','- Also asked as: '+'; '.join(e['alt']),'- Follow-ups: '+'; '.join(_byid[n]['q'] for n in e['next']),'- Source: '+e['src'],'']
+open(os.path.join(R,'KNOWLEDGE-BANK.md'),'w').write('\n'.join(_md))
+print('knowledge bank:',len(_kb.KB),'entries')
+import hashlib as _hl
+_h=_hl.md5(open(os.path.join(R,'knowledge.js'),'rb').read()).hexdigest()[:8]
+_s=open(_ip).read();_s=re.sub(r'knowledge\.js\?v=[\w]+','knowledge.js?v='+_h,_s);open(_ip,'w').write(_s)
