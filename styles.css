@@ -18,7 +18,17 @@ section{position:relative}
 #loader.done{opacity:0;visibility:hidden}
 .logo{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.06em;font-size:1.35rem}
 .logo svg{width:34px;height:34px}
-#loader .logo{animation:pulse 1.2s ease-in-out infinite alternate}
+.logo .wm{height:25px;width:auto;display:block}
+footer .logo .wm{height:30px}
+#loader .ldr{width:min(320px,60vw)}
+#loader .ldr svg{display:block;width:100%;height:auto;overflow:visible}
+.ldr-w{fill:#fff;fill-opacity:0;stroke:#fff;stroke-width:9;stroke-dasharray:1;stroke-dashoffset:1;animation:ldrDraw .9s cubic-bezier(.6,0,.3,1) forwards,ldrFill .45s .75s ease forwards}
+.ldr-dot{fill:#ee1c25;transform-box:fill-box;transform-origin:50% 100%;opacity:0;animation:ldrDrop .6s .85s cubic-bezier(.3,1.6,.5,1) forwards}
+.ldr-ring{fill:none;stroke:#ee1c25;stroke-width:6;transform-box:fill-box;transform-origin:center;opacity:0;animation:ldrRing .9s 1.25s ease-out forwards}
+@keyframes ldrDraw{to{stroke-dashoffset:0}}
+@keyframes ldrFill{to{fill-opacity:1;stroke-width:0}}
+@keyframes ldrDrop{0%{opacity:0;transform:translateY(-260%) scale(.6)}40%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes ldrRing{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(3.2)}}
 @keyframes pulse{from{opacity:.4}to{opacity:1}}
 
 /* nav */
@@ -329,7 +339,7 @@ header{align-items:center}
   .fgrid{grid-template-columns:1fr 1fr}
   .scroll{display:none}
 }
-@media(prefers-reduced-motion:reduce){.track,#loader .logo,.live::before{animation:none}.reveal{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.track,.live::before{animation:none}.ldr-w{animation:none;fill-opacity:1;stroke-width:0}.ldr-dot{animation:none;opacity:1}.ldr-ring{display:none}.reveal{opacity:1;transform:none}}
 
 /* ===== discovery call, resources, testimonials, lead magnets ===== */
 .sub-hero{padding:clamp(130px,16vh,180px) var(--pad) 60px;background:radial-gradient(1000px 500px at 80% 0%,#173a9c 0%,var(--ink) 60%)}
