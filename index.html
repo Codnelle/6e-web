@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@200;300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=hv1">
+<link rel="stylesheet" href="styles.css?v=mq1">
 </head>
 <body>
 
@@ -236,8 +236,14 @@
 
 <section class="trust">
   <span class="eyebrow">Trusted by teams that run at scale</span>
-  <!-- TODO before launch: customer logos pending Sales sign-off -->
-  <div class="logos"><div>Customer logo</div><div>Customer logo</div><div>Customer logo</div><div>Customer logo</div><div>Customer logo</div></div>
+  <!-- Customer logo marquee. Logos pending Sales sign-off (DATA-NEEDED 4.1).
+       To add one: put an SVG or transparent PNG in logos/ and add <i data-logo="logos/name.svg" title="Company name"></i> below.
+       Every logo is recoloured to the site navy, so original colours don't matter. -->
+  <div class="marq" aria-label="Customers">
+    <div class="marq-t">
+      <i data-logo="" title="Customer logo"></i><i data-logo="" title="Customer logo"></i><i data-logo="" title="Customer logo"></i><i data-logo="" title="Customer logo"></i><i data-logo="" title="Customer logo"></i><i data-logo="" title="Customer logo"></i><i data-logo="" title="Customer logo"></i><i data-logo="" title="Customer logo"></i>
+    </div>
+  </div>
 </section>
 
 
@@ -332,6 +338,10 @@ document.querySelectorAll('.mega a').forEach(a=>a.addEventListener('click',()=>{
 // scroll progress bar
 const bar=document.getElementById('bar');
 addEventListener('scroll',()=>{bar.style.transform='scaleX('+(scrollY/(document.documentElement.scrollHeight-innerHeight))+')'},{passive:true});
+// customer logo marquee: recolour each logo to the palette via a mask, then duplicate the row for a seamless loop
+document.querySelectorAll('.marq').forEach(m=>{const t=m.querySelector('.marq-t');
+  t.querySelectorAll('i').forEach(i=>{if(i.dataset.logo){i.style.setProperty('--logo','url("'+i.dataset.logo+'")');i.classList.add('has');i.setAttribute('role','img');i.setAttribute('aria-label',i.title)}else{i.textContent=i.title}});
+  t.innerHTML+=t.innerHTML.replace(/<i /g,'<i aria-hidden="true" ');});
 // explainer lightbox
 function openEx(src,label){let d=document.getElementById('exbox');
   if(!d){d=document.createElement('dialog');d.id='exbox';d.innerHTML='<button class="exx" aria-label="Close">&times;</button><video controls playsinline></video>';document.body.appendChild(d);

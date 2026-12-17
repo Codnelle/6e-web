@@ -521,3 +521,14 @@ body.has-bar header#top{top:28px}
 .vph.ex .tone{transition:opacity .5s}
 .vph.ex.hov .pv{opacity:1}.vph.ex.hov .tone{opacity:0}
 .vph.ex.hov::after{opacity:.6}
+
+/* customer logo marquee */
+.marq{margin-top:30px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marq-t{display:flex;width:max-content;animation:marq 40s linear infinite}
+.marq:hover .marq-t{animation-play-state:paused}
+.marq-t i{flex:none;width:180px;height:64px;margin-right:64px;display:grid;place-items:center;font-style:normal;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#7b86a8;border:1px dashed rgba(8,20,63,.2);border-radius:4px}
+.marq-t i.has{border:0;background:#33406b;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat;opacity:.75;transition:opacity .3s,background .3s}
+.marq-t i.has:hover{opacity:1;background:#2c8f3c}
+@keyframes marq{to{transform:translateX(-50%)}}
+@media(max-width:600px){.marq-t i{width:130px;height:48px;margin-right:40px}}
+@media(prefers-reduced-motion:reduce){.marq-t{animation:none}}
