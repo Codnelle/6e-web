@@ -650,3 +650,25 @@ a.link:hover{text-decoration:underline;text-underline-offset:4px}
 .ind .track.js span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);margin:0 clamp(28px,3.4vw,56px);opacity:.9}
 .ind::before,.ind::after{content:"";position:absolute;top:0;bottom:0;width:12vw;z-index:2;pointer-events:none}
 .ind::before{left:0;background:linear-gradient(90deg,var(--ink),transparent)}.ind::after{right:0;background:linear-gradient(-90deg,var(--ink),transparent)}
+/* pin sections: step leads, headline recedes */
+@media(min-width:961px){
+  .pin .ptitle{transform-origin:0 0;transition:transform .7s cubic-bezier(.2,.7,.2,1),color .7s,margin .7s;margin-bottom:8px}
+  .pin.moved .ptitle{transform:scale(.52);color:#8e9bc8;margin-bottom:calc(-1 * clamp(1.5rem,2.4vw,2.2rem) * 1.1)}
+  .pnum{display:flex;align-items:flex-end;gap:14px;margin:0 0 6px;line-height:1}
+  .pnum-r{display:block;height:1em;overflow:hidden;font-size:clamp(4.5rem,13vh,8.5rem);font-weight:200;color:var(--accent);letter-spacing:-.04em}
+  .pnum-c{display:flex;flex-direction:column;transform:translateY(calc(var(--idx,0) * -1em));transition:transform .7s cubic-bezier(.7,0,.2,1)}
+  .pnum-c span{height:1em;line-height:1}
+  .pnum-of{font-size:.85rem;letter-spacing:.2em;color:var(--muted);padding-bottom:.9em}
+  .txt .bn{display:none}
+  .txts{height:clamp(230px,34vh,300px)}
+  .txt{transform:none;transition:opacity .35s}
+  .txt.done{transform:none}
+  .txt b,.txt h3,.txt p{display:block;opacity:0;transform:translateY(28px);filter:blur(6px);transition:opacity .6s,transform .7s cubic-bezier(.2,.7,.2,1),filter .6s}
+  .txt.done b,.txt.done h3,.txt.done p{transform:translateY(-20px)}
+  .txt.active b,.txt.active h3,.txt.active p{opacity:1;transform:none;filter:none}
+  .txt.active h3{transition-delay:.08s}.txt.active p{transition-delay:.18s}
+  .txt b{font-size:.85rem}
+  .txt h3{font-size:clamp(1.7rem,2.9vw,2.7rem);font-weight:300;line-height:1.1;margin:12px 0 16px;max-width:20ch;color:#fff}
+  .txt p{font-size:1.02rem;line-height:1.6}
+}
+@media(min-width:961px) and (max-height:760px){.txt h3{font-size:clamp(1.5rem,2.4vw,2.1rem)}.pnum-r{font-size:11vh}}
