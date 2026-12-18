@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@200;300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=hw44">
+<link rel="stylesheet" href="styles.css?v=hw45">
 </head>
 <body>
 
@@ -95,7 +95,14 @@
     <div class="stat"><div class="n"><span data-count="400">0</span><small>+</small></div><p>Customers in 18 countries</p></div>
     <div class="stat"><div class="n">&lt;<span data-count="1">0</span><small>min</small></div><p><i class="live-dot" aria-hidden="true"></i>To acknowledge an alert, day or night</p></div>
   </div>
-  <!-- Figures are from the 6E introduction deck (v23.0), pending verification before launch. -->
+  <div class="numx reveal">
+    <p class="numx-h">What the platform handles</p>
+    <div><b><span data-count="50">0</span>B+</b><span>data points processed every month</span></div>
+    <div><b><span data-count="2">0</span>M+</b><span>events analysed every month</span></div>
+    <div><b><span data-count="1600">0</span>+ GWh</b><span>of energy monitored</span></div>
+    <div><b><span data-count="140">0</span>+</b><span>device protocols supported</span></div>
+  </div>
+  <!-- Figures are from the 6E introduction deck (v24.0), pending verification before launch. -->
 </section>
 
 <!-- ============ HOW IT WORKS: scroll-pinned walkthrough ============ -->
@@ -195,6 +202,27 @@
     <div class="bx bx-bank reveal"><div class="bx-txt"><div class="bx-n"><span data-count="3000">0</span>+</div><p>bank branches running on autonomous HVAC control</p></div><div class="hv"><div class="hv-top"><span class="hv-clock" id="hvclk">06:00</span><span class="hv-st" id="hvst">AC off</span></div><svg viewBox="0 0 400 100" aria-hidden="true"><rect x="0" y="34" width="400" height="18" rx="3" class="hv-off"/><rect x="68.75" y="34" width="18.75" height="18" class="hv-pre"/><rect x="87.5" y="34" width="206.25" height="18" class="hv-on"/><text x="190.0" y="46.5" class="hv-in">AC on · 24 °C</text><text x="22" y="46.5" class="hv-in2">Off</text><text x="350" y="46.5" class="hv-in2">Off</text><line x1="68.75" y1="22" x2="68.75" y2="34" class="hv-tk"/><text x="68.75" y="17" class="hv-ev" text-anchor="end">Pre-cool starts</text><line x1="293.75" y1="22" x2="293.75" y2="34" class="hv-tk"/><text x="293.75" y="17" class="hv-ev">AC switched off</text><path d="M87.5 58v6H287.5v-6" class="hv-br"/><text x="187.5" y="77" class="hv-l" text-anchor="middle">Branch open hours</text><text x="0" y="97" class="hv-t" text-anchor="start">06:00</text><text x="100" y="97" class="hv-t" text-anchor="middle">10:00</text><text x="200" y="97" class="hv-t" text-anchor="middle">14:00</text><text x="300" y="97" class="hv-t" text-anchor="middle">18:00</text><text x="400" y="97" class="hv-t" text-anchor="end">22:00</text><line id="hvhead" x1="0" y1="26" x2="0" y2="60" class="hv-head"/></svg><p class="hv-note">One branch, one day. UNiLENZ cools it before the doors open and switches the AC off once it closes. Nobody touches a switch, at any branch, any day.</p></div></div>
   </div>
   <!-- Draft figures from the 6E introduction deck, pending sign-off by the CFO's team before launch. -->
+</section>
+
+<section class="proof" id="proof">
+  <div class="pf-txt">
+    <h2 class="reveal">It sees what changed, and tells you.</h2>
+    <p class="reveal">During armed hours, nothing should go near a site's diesel generator. In this test, someone left a box on top of one. The camera's edge AI compared the scene with its last clean frame, marked the change and sent both pictures to our command centre, so the engineer knew exactly what was different.</p>
+    <ul class="pf-steps reveal">
+      <li><b>Detected on site</b><span>The AI runs on the edge device, not in the cloud.</span></li>
+      <li><b>Before and after, side by side</b><span>No scrubbing through hours of footage.</span></li>
+      <li><b>Real alarms only</b><span>Cross-checked with other sensors, so the team isn't chasing noise.</span></li>
+    </ul>
+    <p class="pf-n reveal"><b>47,000+</b> cameras connected to UNiLENZ</p>
+  </div>
+  <figure class="pf-fig reveal">
+    <div class="pf-frames">
+      <div class="pf-f"><img src="img/proof/dg-before.jpg" alt="Generator area at night, nothing on the generator" loading="lazy" width="960" height="560"><span class="pf-tag">Last clean frame · 21:12</span></div>
+      <div class="pf-f pf-a"><img src="img/proof/dg-after.jpg" alt="Same generator with a cardboard box on top, outlined in red" loading="lazy" width="960" height="560"><span class="pf-tag">Change detected · 21:13</span></div>
+    </div>
+    <div class="pf-alert"><i></i><div><b>Object on generator · DG area, camera 3</b><span>Armed hours · sent to command centre with both frames</span></div></div>
+    <figcaption>Real frames from a 6th Energy edge-AI test. The box was placed on purpose.</figcaption>
+  </figure>
 </section>
 
 <section class="presence" id="presence">
