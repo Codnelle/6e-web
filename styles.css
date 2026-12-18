@@ -1223,34 +1223,43 @@ footer .f6{display:block;margin-top:6px}
 .sd-foot span{font-size:.66rem;color:#8e9bc8;line-height:1.3}
 @media(max-width:700px){.sd-foot{grid-template-columns:repeat(2,1fr)}}
 
-/* ===== Portfolio tour: index list left, contained 16:9 stage right ===== */
+/* ===== Portfolio tour: horizontal track ===== */
 @media(min-width:961px){
-  #portfolio .pin-in{display:grid;grid-template-columns:minmax(280px,.72fr) minmax(0,1.6fr);grid-template-rows:auto auto 1fr;grid-template-areas:"title stage" "rail stage" "txt stage";column-gap:clamp(40px,5vw,90px);row-gap:0;align-items:start;align-content:center;padding:100px var(--pad) 40px}
-  #portfolio .tv-top{display:contents}
+  #portfolio{--sw:calc(100vw - 2 * var(--pad) - 9vw);--sg:3vw}
+  #portfolio .pin-in{display:flex;flex-direction:column;justify-content:center;gap:clamp(22px,3.2vh,40px);padding:90px 0 30px}
+  #portfolio .tv-top{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;padding:0 var(--pad)}
   #portfolio .tv-top .eyebrow{display:none}
-  #portfolio .tv-top .ptitle,#portfolio.moved .tv-top .ptitle,#portfolio:not(.moved) .tv-top .ptitle{grid-area:title;margin:0 0 26px;transform:none;color:var(--text);max-width:22ch;font-size:clamp(1.3rem,1.8vw,1.75rem);font-weight:300;line-height:1.25}
-  #portfolio .tvtabs{grid-area:rail;flex-direction:column;gap:0;margin:0 0 26px;border-top:1px solid var(--line)}
-  #portfolio .tvtabs button{width:100%;flex-direction:row;align-items:center;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:.78rem;position:relative}
-  #portfolio .tvtabs button i{position:absolute;left:0;bottom:-1px;width:100%;height:1px;background:transparent}
-  #portfolio .tvtabs button span::before{content:"0" attr(data-n);margin-right:14px;color:#5f6c98;font-variant-numeric:tabular-nums}
+  #portfolio .tv-top .ptitle,#portfolio.moved .tv-top .ptitle,#portfolio:not(.moved) .tv-top .ptitle{margin:0;transform:none;color:var(--text);max-width:30ch;font-size:clamp(1.2rem,1.6vw,1.6rem);font-weight:300;line-height:1.25}
+  #portfolio .tvtabs{flex-direction:row;gap:0;margin:0;flex:0 0 auto}
+  #portfolio .tvtabs button{flex-direction:column;align-items:flex-start;gap:10px;padding:0 0 0 0;margin-left:clamp(18px,2.4vw,40px);font-size:.74rem;min-width:84px}
+  #portfolio .tvtabs button i{position:relative;display:block;width:100%;height:2px;background:rgba(255,255,255,.1)}
+  #portfolio .tvtabs button span::before{content:"0" attr(data-n);margin-right:10px;color:#5f6c98;font-variant-numeric:tabular-nums}
   #portfolio .tvtabs button.on span::before{color:var(--accent)}
-  #portfolio .txts{grid-area:txt;position:relative;height:200px;width:100%}
-  #portfolio .txt b{display:none}
+  #portfolio .vstage{position:relative;height:auto;width:100%;aspect-ratio:auto;max-height:none;margin:0;overflow:visible}
+  #portfolio .vtrack{display:flex;gap:var(--sg);padding-left:var(--pad);transform:translate3d(calc(var(--pos,0) * -1 * (var(--sw) + var(--sg))),0,0);will-change:transform}
+  #portfolio .vwrap{position:relative;inset:auto;flex:0 0 var(--sw);display:grid;grid-template-columns:minmax(240px,.5fr) minmax(0,1.5fr);grid-template-rows:auto auto;column-gap:clamp(30px,4vw,70px);align-items:center;opacity:.35;transform:none!important;transition:opacity .5s}
+  #portfolio .vwrap.active{opacity:1}
+  #portfolio .vwrap>.txt{grid-column:1;grid-row:1 / span 2;position:static;opacity:1!important;transform:none!important;visibility:visible;pointer-events:auto}
+  #portfolio .txt b{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:14px}
   #portfolio .txt h3{font-size:clamp(1.35rem,1.9vw,1.8rem)!important;line-height:1.15;margin:0 0 12px;font-weight:400}
-  #portfolio .txt p{color:#b7c3ea;margin:0;font-size:.98rem}
-  #portfolio .vstage{grid-area:stage;align-self:center;position:relative;height:auto;width:100%;aspect-ratio:16/9;max-height:calc(100vh - 190px);margin-bottom:50px}
-  #portfolio .vwrap{position:absolute;inset:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
-  #portfolio .vwrap.active{transform:none}#portfolio .vwrap.done{transform:translateY(-16px)}
-  #portfolio .vwrap .vph,#portfolio .vwrap .vph[data-ambient],#portfolio .vwrap .vph.ap,#portfolio .vwrap .vph.sd{position:absolute;inset:0;height:100%;width:100%;aspect-ratio:auto;border-radius:14px;border:1px solid rgba(140,165,235,.16);box-shadow:0 40px 90px -40px rgba(0,0,0,.8)}
-  #portfolio .vwrap .chips2{position:absolute;left:0;top:calc(100% + 14px);margin:0}
-  #portfolio .vph.sd{padding:22px 24px;align-content:center}
-  #portfolio .vph.ap{padding:22px;align-items:stretch}
-}
-@media(min-width:961px){
+  #portfolio .txt p{color:#b7c3ea;margin:0;font-size:.95rem}
+  #portfolio .vwrap .vph,#portfolio .vwrap .vph[data-ambient],#portfolio .vwrap .vph.ap,#portfolio .vwrap .vph.sd{grid-column:2;grid-row:1;position:relative;inset:auto;width:100%;height:auto;aspect-ratio:16/9;max-height:calc(100vh - 270px);border-radius:14px;border:1px solid rgba(140,165,235,.16);box-shadow:0 40px 90px -40px rgba(0,0,0,.8)}
+  #portfolio .vwrap .chips2{grid-column:2;grid-row:2;position:static;margin:14px 0 0}
+  #portfolio .vph.sd{padding:20px 22px;align-content:center}
+  #portfolio .vph.ap{padding:20px;align-items:center}
   #portfolio .sd-raw li:nth-child(n+6),#portfolio .sd-out li:nth-child(n+5){display:none}
   #portfolio .sd-bar{padding-bottom:10px;margin-bottom:12px}
   #portfolio .sd-foot{margin-top:12px;padding-top:12px}#portfolio .sd-foot b{font-size:1.15rem}
   #portfolio .sd ul{gap:6px}#portfolio .sd-raw li{padding:6px 9px}#portfolio .sd-out li{padding:7px 10px}
-  #portfolio .vph.ap{align-items:center}
-  #portfolio .ap-dash,#portfolio .ap-phone{align-self:center;min-height:260px}
+  #portfolio .ap-dash,#portfolio .ap-phone{align-self:center;min-height:240px}
+}
+@media(min-width:961px){
+  #portfolio .vwrap .txt b,#portfolio .vwrap .txt h3,#portfolio .vwrap .txt p{opacity:1;transform:none;filter:none}
+  #portfolio .tvtabs button{min-width:0;width:auto;padding-right:4px}
+  #portfolio .tvtabs button span{white-space:nowrap}
+}
+@media(min-width:961px){
+  #portfolio .tv-top{width:100%;max-width:none;margin:0;box-sizing:border-box}
+  #portfolio .pin-in{padding-top:110px}
+  #portfolio .vwrap .vph,#portfolio .vwrap .vph[data-ambient],#portfolio .vwrap .vph.ap,#portfolio .vwrap .vph.sd{max-height:calc(100vh - 300px)}
 }
