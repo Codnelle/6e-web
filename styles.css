@@ -1311,3 +1311,26 @@ footer .f6{display:block;margin-top:6px}
 }
 @media(min-width:961px) and (prefers-reduced-motion:reduce){#portfolio .vtrack,#portfolio .vwrap{transition:none!important}}
 @media(min-width:961px){#portfolio .vwrap>.txt{text-align:left}}
+/* ===== Stand-alone menu pages ===== */
+.pg-hero .btn{margin-top:26px;display:inline-block}
+.pg-hero p a{color:var(--accent);text-decoration:underline}
+.pg-media{padding:0 var(--pad) clamp(40px,6vw,80px)}
+.pg-media .pg-w{position:relative;inset:auto;opacity:1!important;transform:none!important;display:block}
+.pg-media .vph,.pg-media .vph.pg-vis,.pg-media .vph[data-ambient],.pg-media .vph.sd,.pg-media .vph.ap{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:16/9;max-height:78vh;border-radius:14px;border:1px solid rgba(140,165,235,.16);box-shadow:0 40px 90px -40px rgba(0,0,0,.8);overflow:hidden}
+.pg-media .vph.sd{padding:clamp(18px,2.4vw,34px);aspect-ratio:auto}
+.pg-media .vph.ap{padding:clamp(18px,2.4vw,34px);aspect-ratio:auto;min-height:440px}
+.pg-media .chips2{position:static;margin:16px 0 0}
+.pg-sec{padding:clamp(40px,6vw,90px) var(--pad);border-top:1px solid var(--line)}
+.pg-h{font-size:clamp(1.4rem,2.4vw,2.2rem);font-weight:300;margin:0 0 clamp(24px,3vw,40px);max-width:24ch}
+.pg-qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,48px) clamp(30px,5vw,80px)}
+.pg-q h3{font-size:1.15rem;font-weight:400;margin:0 0 10px;color:#fff}
+.pg-q p{color:#b7c3ea;font-weight:300;line-height:1.65;margin:0;max-width:60ch}
+.pg-q p a{color:var(--accent)}
+.pg-rel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pg-rel-i{display:flex;flex-direction:column;gap:10px;padding:24px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02);color:var(--text);text-decoration:none;transition:border-color .3s,background .3s;min-height:170px}
+.pg-rel-i:hover{border-color:rgba(82,213,106,.45);background:rgba(82,213,106,.05)}
+.pg-rel-i i{font-style:normal;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.pg-rel-i b{font-weight:400;font-size:1.05rem;line-height:1.35}
+.pg-rel-i span{margin-top:auto;color:#8e9bc8;font-size:.85rem}
+.pg-note p{max-width:60ch;color:#b7c3ea;font-weight:300;line-height:1.7}.pg-note a{color:var(--accent)}
+@media(max-width:800px){.pg-qa,.pg-rel{grid-template-columns:1fr}}

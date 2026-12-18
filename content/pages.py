@@ -1,0 +1,128 @@
+# Builds the stand-alone menu pages (platform, products, industries, use cases, company) from index.html,
+# and points the menu and footer on every page at them. Called by content/build.py.
+import re,os,html,importlib.util as iu
+R=os.path.join(os.path.dirname(__file__),'..')
+_sp=iu.spec_from_file_location('kbm',os.path.join(R,'content','knowledge.py'));_kb=iu.module_from_spec(_sp);_sp.loader.exec_module(_kb)
+KB={e['id']:e for e in _kb.KB}
+from content import POSTS,CASES
+POST={p['slug']:p for p in POSTS};CASE={c['slug']:c for c in CASES}
+esc=lambda s:html.escape(s,quote=True)
+
+# menu label -> page
+NAV={'How it works':'platform.html','SCALE X':'scale-x.html','ScaleData':'scaledata.html',
+ 'Energy &amp; sustainability':'energy-sustainability.html','Buildings &amp; data centres':'buildings-data-centres.html',
+ 'Safety &amp; security':'safety-security.html','Take the portfolio tour':'platform.html',
+ 'Banking &amp; ATMs':'banking.html','Data centres':'data-centres.html','Multi-site retail':'retail.html',
+ 'Telecom tower sites':'telecom.html','Enterprise buildings':'enterprise-buildings.html',
+ 'Solar, BESS &amp; DG optimisation':'solar-bess-dg.html','Prepaid &amp; postpaid energy at airports':'airport-energy-billing.html',
+ 'Generators across highway tolls':'highway-generators.html','Battery &amp; UPS monitoring':'battery-ups.html',
+ 'Command centre':'command-centre.html','Customers':'customers.html',
+ 'About 6th Energy':'about.html','Careers':'careers.html','Contact':'contact.html'}
+FOOTNAV={'How it works':'platform.html','Portfolio':'platform.html','Solutions':'banking.html','Command centre':'command-centre.html',
+ 'About 6th Energy':'about.html','Careers':'careers.html','Request a demo':'contact.html'}
+
+def fix_links(s):
+    """Point menu, footer and logo links at the stand-alone pages."""
+    def nav(m):
+        blk=m.group(0)
+        blk=re.sub(r'<a href="[^"]*"((?: class="[^"]*")?)>(<div class="vph[^>]*></div>)?<b>(.*?)</b>',
+                   lambda a:(f'<a href="{NAV[a.group(3)]}"{a.group(1)}>{a.group(2) or ""}<b>{a.group(3)}</b>' if a.group(3) in NAV else a.group(0)),blk)
+        blk=re.sub(r'<li><a href="[^"]*">(Command centre|Customers)</a></li>',lambda a:f'<li><a href="{NAV[a.group(1)]}">{a.group(1)}</a></li>',blk)
+        return blk
+    s=re.sub(r'<nav id="nav">.*?</nav>',nav,s,flags=re.S)
+    def foot(m):
+        return re.sub(r'<a href="[^"]*">([^<]+)</a>',lambda a:(f'<a href="{FOOTNAV[a.group(1)]}">{a.group(1)}</a>' if a.group(1) in FOOTNAV else a.group(0)),m.group(0))
+    s=re.sub(r'<footer>.*?</footer>',foot,s,flags=re.S)
+    s=s.replace('<a href="#home" class="logo">','<a href="index.html" class="logo">')
+    return s
+
+def section(src,sid):
+    i=src.index(f'id="{sid}"');a=src.rindex('<section',0,i);b=src.index('</section>',i)+10
+    return src[a:b]
+def block(src,start,end_tag):
+    a=src.index(start);d=0;i=a
+    for m in re.finditer(r'<(/?)'+end_tag+r'\b',src[a:]):
+        d+=-1 if m.group(1) else 1
+        if d==0:return src[a:a+m.end()+src[a+m.end():].index('>')+1]
+def qa(ids,title='Questions people ask'):
+    items=''.join(f'<div class="pg-q reveal"><h3>{esc(KB[i]["q"])}</h3><p>{KB[i]["a"]}</p></div>' for i in ids)
+    return f'<section class="pg-sec"><h2 class="pg-h reveal">{title}</h2><div class="pg-qa">{items}</div></section>'
+def related(links):
+    li=''.join(f'<a class="pg-rel-i reveal" href="{h}"><i>{esc(k)}</i><b>{esc(html.unescape(t))}</b><span>Read →</span></a>' for k,t,h in links)
+    return f'<section class="pg-sec"><h2 class="pg-h reveal">Keep reading</h2><div class="pg-rel">{li}</div></section>'
+def hero(eyebrow,h1,lead):
+    return f'<section class="sub-hero pg-hero"><span class="eyebrow">{eyebrow}</span><h1>{h1}</h1><p>{lead}</p><a href="contact.html" class="btn">Book a free demo</a></section>'
+def media(inner,chips=None):
+    c=''.join(f'<span>{x}</span>' for x in chips) if chips else ''
+    return f'<section class="pg-media reveal"><div class="vwrap active pg-w">{inner}</div>{f"<div class=chips2>{c}</div>" if c else ""}</section>'
+img=lambda path,label:f'<div class="vph pg-vis" data-label="{esc(label)}" data-img="{path}" data-ambient="1"></div>'
+cs=lambda slug:('Case study',CASE[slug]['title'],f'case-studies/{slug}.html')
+po=lambda slug:('Insight',POST[slug]['title'],f'insights/{slug}.html')
+pg=lambda label,href:('UNiLENZ',label,href)
+
+def build():
+    src=open(os.path.join(R,'index.html')).read()
+    head_end=src.index('<section class="hero"');HEAD=src[:head_end]
+    TAIL=src[src.index('<footer>'):]
+    BOOK=section(src,'book')
+    tour=section(src,'portfolio')
+    def chap(k):
+        v=block(tour,f'<div class="vwrap" data-s="{k}"','div')
+        v=re.sub(r'<div class="txt"[^>]*>.*?</div>','',v,count=1,flags=re.S)
+        inner=re.sub(r'^<div class="vwrap"[^>]*>','',v)[:-6]
+        return inner
+    def scard(sid):
+        a=block(src,f'<article class="scard reveal" id="{sid}"','article')
+        vid=re.search(r'<div class="vph sm"[^>]*></div>',a).group(0).replace('class="vph sm"','class="vph pg-vis"')
+        p=re.search(r'<p>(.*?)</p>',a).group(1);tags=re.findall(r'<li>(.*?)</li>',a)
+        return vid,p,tags
+    def smore(n):
+        m=re.findall(r'<b>([^<]*)</b><span>([^<]*)</span></div>',section(src,'solutions'))
+        return m[n]
+    P={}
+    P['platform.html']=('How UNiLENZ works | UNiLENZ','How UNiLENZ senses, collects, analyses, learns and acts across every site, on one platform.',
+        hero('Platform','How UNiLENZ works.',KB['how']['a'])+section(src,'numbers')+section(src,'platform')+tour+qa(['what','ai','bmsdiff','integrate'])+related([pg('SCALE X, the intelligent edge','scale-x.html'),pg('ScaleData, the data platform','scaledata.html'),po('what-is-unified-intelligence')]))
+    P['scale-x.html']=('SCALE X intelligent edge | UNiLENZ','SCALE X is the UNiLENZ edge gateway: local decisions, 140+ protocols, keeps working when the link drops.',
+        hero('Platform · Edge','SCALE X keeps every site thinking for itself.',KB['scalex']['a'])+media(chap(2))+qa(['hardware','sensors','integrate','security'])+related([pg('ScaleData, the data platform','scaledata.html'),pg('How UNiLENZ works','platform.html'),po('what-is-unified-intelligence')]))
+    P['scaledata.html']=('ScaleData platform | UNiLENZ','ScaleData collects machine data in any format, removes faulty readings and tags every value with its site and asset.',
+        hero('Platform · Data','ScaleData turns machine noise into plain answers.',KB['scaledata']['a'])+media(chap(3))+qa(['security','ai','integrate','apps'])+related([pg('SCALE X, the intelligent edge','scale-x.html'),pg('Energy &amp; sustainability','energy-sustainability.html'),po('bms-vs-dcim-vs-ems')]))
+    P['energy-sustainability.html']=('Energy & sustainability | UNiLENZ','EMS, solar, BESS and ESG reporting on one platform, read against opening hours, weather and tariffs.',
+        hero('Applications','See where the energy goes. Then stop paying for it.',KB['energy']['a'])+media(img('videos/hero-frames/02-solar-rooftop.jpg','Solar rooftop and energy monitoring'),['EMS','Solar','BESS','DG','ESG reporting'])+qa(['esg','solar','results','apps'])+related([cs('retail-ahu-scheduling'),po('cut-after-hours-energy-retail-stores'),pg('Solar, BESS &amp; DG optimisation','solar-bess-dg.html')]))
+    P['buildings-data-centres.html']=('Buildings & data centres | UNiLENZ','BMS, DCIM, HVAC and cooling AI for buildings and data centres, on one dashboard.',
+        hero('Applications','BMS, DCIM and cooling AI on one screen.',KB['bmsdiff']['a'])+media(chap(4))+qa(['datacentre','buildings','apps','integrate'])+related([cs('colocation-data-centres'),po('bms-vs-dcim-vs-ems'),cs('tech-park-buildings')]))
+    P['safety-security.html']=('Safety & security | UNiLENZ','Fire and life safety, access control and AI video analytics, linked on one platform.',
+        hero('Applications','Fire, access and cameras that work together.',KB['fire']['a'])+media(img('videos/hero-frames/05-banking.jpg','Bank branch security and safety monitoring'),['Fire &amp; life safety','Access control','CCTV analytics','Intrusion'])+qa(['cameras','banking','visits'])+related([po('bank-branch-monitoring-checklist'),cs('private-bank-branches'),pg('Banking &amp; ATMs','banking.html')]))
+    IND=[('banking.html','sol-banking','Banking &amp; ATMs','Every branch and ATM, watched from one place.',['banking','cameras','fire','deploy'],[cs('private-bank-branches'),po('bank-branch-monitoring-checklist'),pg('Safety &amp; security','safety-security.html')]),
+         ('data-centres.html','sol-datacentres','Data centres','Uptime you can see, from the generator to the rack.',['datacentre','battery','generators','deploy'],[cs('colocation-data-centres'),po('ups-battery-health-monitoring'),pg('Buildings &amp; data centres','buildings-data-centres.html')]),
+         ('retail.html','sol-retail','Multi-site retail','Store energy that follows opening hours, not habits.',['retail','energy','esg','deploy'],[cs('retail-ahu-scheduling'),po('cut-after-hours-energy-retail-stores'),pg('Energy &amp; sustainability','energy-sustainability.html')]),
+         ('telecom.html','sol-telecom','Telecom tower sites','Unmanned towers that tell you what is wrong before anyone drives out.',['telecom','generators','battery','visits'],[cs('tower-company-fuel'),po('diesel-theft-telecom-tower-sites'),pg('Generators across highway tolls','highway-generators.html')]),
+         ('enterprise-buildings.html','sol-buildings','Enterprise buildings','A building system that warns you before something fails.',['buildings','bmsdiff','fire','deploy'],[cs('tech-park-buildings'),po('basement-water-ingress-buildings'),pg('Buildings &amp; data centres','buildings-data-centres.html')])]
+    for f,sid,name,h1,ids,rel in IND:
+        vid,p,tags=scard(sid);t=re.sub('<[^>]+>','',html.unescape(name))
+        P[f]=(f'{t} | UNiLENZ',re.sub('<[^>]+>','',html.unescape(p))[:155],hero('Solutions · '+name,h1,p)+media(vid,tags)+qa(ids)+related(rel))
+    USE=[('solar-bess-dg.html',0,'videos/hero-frames/02-solar-rooftop.jpg','Solar, batteries and generators, scheduled against cost.',['solar','energy','esg'],[pg('Energy &amp; sustainability','energy-sustainability.html'),cs('retail-ahu-scheduling')]),
+         ('airport-energy-billing.html',1,'videos/hero-frames/08-airport.jpg','Tenant-wise metering and billing, without the spreadsheets.',['airports','energy','deploy'],[pg('Energy &amp; sustainability','energy-sustainability.html'),pg('ScaleData, the data platform','scaledata.html')]),
+         ('highway-generators.html',2,'videos/hero-frames/09-city-dusk.jpg','Every generator on the highway, fuelled and serviced on time.',['generators','visits','deploy'],[po('diesel-theft-telecom-tower-sites'),cs('tower-company-fuel')]),
+         ('battery-ups.html',3,'videos/hero-frames/07-data-centre.jpg','Know which battery fails next, before it does.',['battery','datacentre','visits'],[po('ups-battery-health-monitoring'),cs('colocation-data-centres')])]
+    for f,n,im,h1,ids,rel in USE:
+        name,line=smore(n);t=html.unescape(name)
+        P[f]=(f'{t} | UNiLENZ',html.unescape(line),hero('Use case · '+name,h1,line)+media(img(im,t))+qa(ids)+related(rel))
+    P['command-centre.html']=('24x7 command centre | UNiLENZ','People on watch around the clock with runbooks and remote diagnostics: faster triage, fewer site visits.',
+        hero('Command centre','A 24x7 command centre watching your sites.',KB['commandcentre']['a'])+section(src,'command-centre')+qa(['response','visits','deploy'])+related([po('ups-battery-health-monitoring'),cs('tech-park-buildings'),pg('How UNiLENZ works','platform.html')]))
+    P['customers.html']=('Customers | UNiLENZ','What changes at sites after UNiLENZ is switched on: less energy, fewer site visits, faster fixes.',
+        hero('Customers','What changes after UNiLENZ is switched on.',KB['results']['a'])+section(src,'impact')+section(src,'customers')+qa(['cases','scale','who']))
+    P['about.html']=('About 6th Energy | UNiLENZ','6th Energy builds UNiLENZ: its own hardware, data platform and applications for physical infrastructure.',
+        hero('Company','About 6th Energy.',KB['company']['a'])+section(src,'presence')+qa(['scale','where','security'],'More about us'))
+    P['careers.html']=('Careers | 6th Energy','Careers at 6th Energy, the team behind UNiLENZ.',
+        hero('Company','Careers at 6th Energy.','We build hardware, a data platform and the applications on top, and we run a 24x7 command centre. Open roles will be listed here.')+'<section class="pg-sec"><div class="pg-note reveal"><p>No roles are listed yet. To be considered for future openings in hardware, software, data or operations, get in touch through the <a href="contact.html">contact page</a>.</p></div></section>')
+    P['contact.html']=('Contact | UNiLENZ','Book a free 30-minute call with UNiLENZ engineers, or email sales@6thenergy.com.',
+        hero('Company','Talk to an engineer.','A free 30-minute call about your locations and systems. Or write to <a href="mailto:sales@6thenergy.com">sales@6thenergy.com</a>.').replace('<a href="contact.html" class="btn">Book a free demo</a>','')+BOOK+qa(['callwhat','deploy','price'],'Before the call'))
+    out=[]
+    for f,(title,desc,body) in P.items():
+        h=re.sub(r'<title>.*?</title>',f'<title>{esc(title)}</title>',HEAD,count=1,flags=re.S)
+        h=re.sub(r'<meta name="description" content="[^"]*">',f'<meta name="description" content="{esc(desc)}">',h,count=1)
+        h=h.replace('<body>','<body class="subpage">',1)
+        end=BOOK if f!='contact.html' else ''
+        open(os.path.join(R,f),'w').write(h+'<main>'+body+'</main>\n'+end+'\n'+TAIL)
+        out.append(f)
+    return out

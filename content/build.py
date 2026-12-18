@@ -2,13 +2,16 @@
 import re,json,os,html,sys
 sys.path.insert(0,os.path.dirname(__file__));from content import POSTS,CASES
 R=os.path.join(os.path.dirname(__file__),'..');BASE='https://codnelle.github.io/6e-web/'
+import pages as _pg
+for _f in ('index.html','resources.html','discovery-call.html'):
+    _p=os.path.join(R,_f);_t=_pg.fix_links(open(_p).read());open(_p,'w').write(_t)
 src=open(os.path.join(R,'resources.html')).read()
 HEAD_END=src.index('<section class="sub-hero">');HEADER=src[src.index('<div id="bar">'):HEAD_END]
 FOOT=src[src.index('<footer>'):src.index('</footer>')+9]
 def up(s):  # pages live one folder down
     return re.sub(r'(href|src)="(?!https?:|#|mailto:|/)([^"]*)"',lambda m:f'{m.group(1)}="../{m.group(2)}"',s)
 def esc(s):return html.escape(s,quote=True)
-def page(path,title,desc,body,ld,noindex=False,ver='hw57'):
+def page(path,title,desc,body,ld,noindex=False,ver='hw58'):
     canon=BASE+path
     return f'''<!doctype html>
 <html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -87,6 +90,8 @@ body=f'''<section class="post-hero list"><span class="eyebrow">Case studies</spa
 <section class="plist"><div class="illus"><b>Note.</b> The retail AHU case study is from a live deployment. The others are illustrative placeholders until approved case studies replace them.</div><div class="pgrid">{cards}</div></section>'''
 open(os.path.join(R,'case-studies/index.html'),'w').write(page('case-studies/','Case studies | UNiLENZ by 6th Energy','How banks, data centres, retailers, tower companies and building owners run their sites on UNiLENZ.',body,{"@context":"https://schema.org","@type":"CollectionPage","name":"Case studies"},noindex=True))
 # ---- sitemap + robots
+import pages as _pg
+urls+=[(f,None) for f in _pg.NAV.values() if (f,None) not in urls]
 core=[('',None),('resources.html',None),('discovery-call.html',None)]
 sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{BASE}{u}</loc>{f"<lastmod>{d}</lastmod>" if d else ""}</url>\n' for u,d in core+urls)+'</urlset>\n'
 open(os.path.join(R,'sitemap.xml'),'w').write(sm)
@@ -122,3 +127,6 @@ print('knowledge bank:',len(_kb.KB),'entries')
 import hashlib as _hl
 _h=_hl.md5(open(os.path.join(R,'knowledge.js'),'rb').read()).hexdigest()[:8]
 _s=open(_ip).read();_s=re.sub(r'knowledge\.js\?v=[\w]+','knowledge.js?v='+_h,_s);open(_ip,'w').write(_s)
+
+# ---- stand-alone menu pages
+print('pages:',len(_pg.build()))
