@@ -1235,3 +1235,14 @@ footer .f6{display:block;margin-top:6px}
   #portfolio .vwrap .chips2{position:absolute;z-index:3;left:var(--pad);bottom:40px;margin:0;justify-content:flex-start}
   #portfolio .vwrap .chips2 span{background:rgba(5,12,44,.5);backdrop-filter:blur(6px)}
 }
+/* Devices chapter: real product line-up (photos from deck v24.0, slide 9) */
+.vph.pd{cursor:default;background:radial-gradient(120% 90% at 70% 40%,#13286e 0%,#0a1748 60%,#071035 100%)}
+.pd-g{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%;max-width:640px;margin:auto}
+.pd-g figure{margin:0;background:#fff;border-radius:10px;padding:14px 12px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+.vwrap.active .pd-g figure{opacity:1;transform:none}
+.pd-g figure:nth-child(2){transition-delay:.05s}.pd-g figure:nth-child(3){transition-delay:.1s}.pd-g figure:nth-child(4){transition-delay:.15s}.pd-g figure:nth-child(5){transition-delay:.2s}.pd-g figure:nth-child(6){transition-delay:.25s}.pd-g figure:nth-child(7){transition-delay:.3s}.pd-g figure:nth-child(8){transition-delay:.35s}.pd-g figure:nth-child(9){transition-delay:.4s}
+.pd-g img{position:static!important;width:auto!important;height:clamp(64px,9vh,104px)!important;max-width:100%;object-fit:contain!important;mix-blend-mode:multiply;transform:none!important}
+.pd-g figcaption{font-size:.72rem;letter-spacing:.04em;color:#26335f;text-align:center;line-height:1.25}
+@media(min-width:961px){#portfolio .vph.pd{padding:150px var(--pad) 60px calc(var(--pad) + 46vw);box-sizing:border-box}}
+@media(max-width:960px){.vph.pd{padding:18px;aspect-ratio:auto}.pd-g{gap:8px}}
+@media(min-width:961px){#portfolio .vstage:has(.vwrap.active .pd)::after,#portfolio .vstage:has(.vwrap.active .sd)::after,#portfolio .vstage:has(.vwrap.active .ap)::after{background:linear-gradient(180deg,rgba(5,12,44,.6) 0%,rgba(5,12,44,0) 22%)}}
