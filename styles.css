@@ -1477,7 +1477,7 @@ footer .f6{display:block;margin-top:6px}
 .sx-btn{margin-left:auto;font:inherit;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:12px 20px;border:1px solid #ff8a7a;color:#ffb3a8;background:transparent;cursor:pointer;transition:.3s}
 .sx-btn:hover{background:rgba(255,138,122,.12)}.sx-box.off .sx-btn{border-color:var(--accent);color:var(--accent)}.sx-box.off .sx-btn:hover{background:rgba(82,213,106,.1)}
 .sx-log{list-style:none;margin:0;padding:0;min-height:300px}
-.sx-log li{display:grid;grid-template-columns:90px 1fr 1.3fr auto;gap:18px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);opacity:0;transform:translateY(-8px);transition:opacity .5s,transform .5s}
+.sx-log li{display:grid;grid-template-columns:90px 1fr 1.3fr auto;gap:18px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);opacity:0;transform:translateY(-8px);transition:opacity .25s,transform .25s}
 .sx-log li.in{opacity:1;transform:none}.sx-log time{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;color:var(--muted)}
 .sx-log b{font-weight:400}.sx-log span{color:#c9d2ec;font-weight:300}
 .sx-log em{font-style:normal;font-size:.7rem;letter-spacing:.06em;color:var(--accent);white-space:nowrap}

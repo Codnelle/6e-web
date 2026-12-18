@@ -216,7 +216,7 @@ def build():
      'customers.html':T('Customers | UNiLENZ','What changes at sites after UNiLENZ is switched on: less energy, fewer site visits, faster fixes.',S2.customers(cases())),
      'about.html':T('About 6th Energy | UNiLENZ','6th Energy builds UNiLENZ: its own hardware, edge, data platform and applications, run by a 24x7 command centre.',S2.about())})
     P.update(SIG)
-    TAIL=TAIL.replace('</body>','<script src="sub.js?v=s2"></script>\n</body>',1)
+    TAIL=TAIL.replace('</body>','<script src="sub.js?v=s3"></script>\n</body>',1)
     out=[]
     for f,(title,desc,body) in P.items():
         h=re.sub(r'<title>.*?</title>',f'<title>{esc(title)}</title>',HEAD,count=1,flags=re.S)

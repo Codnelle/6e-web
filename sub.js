@@ -12,13 +12,13 @@ $$('[data-sim]').forEach(box=>{
   let on=true,n=0,held=0,i=0,t;
   const add=(a,b,k)=>{const li=document.createElement('li');li.className=k||'';
     const d=new Date();li.innerHTML=`<time>${d.toTimeString().slice(0,8)}</time><b>${a}</b><span>${b}</span><em>${k==='sync'?'Synced':on?'Local rule · sent to ScaleData':'Local rule · held on device'}</em>`;
-    log.prepend(li);requestAnimationFrame(()=>li.classList.add('in'));while(log.children.length>5)log.lastChild.remove()};
+    log.prepend(li);requestAnimationFrame(()=>li.classList.add('in'));while(log.children.length>6)log.lastChild.remove()};
   const tick=()=>{const e=EV[i++%EV.length];add(e[0],e[1]);if(!on){held+=Math.floor(180+Math.random()*90);buf.textContent=held.toLocaleString()}};
   const tickR=()=>{if(!on){held+=Math.floor(20+Math.random()*30);buf.textContent=held.toLocaleString()}};
   btn.addEventListener('click',()=>{on=!on;box.classList.toggle('off',!on);
     if(on){st.textContent='Connected';btn.textContent='Cut the connection';add('Connection restored',`${held.toLocaleString()} held readings synced to ScaleData, in order`,'sync');held=0;buf.textContent='0'}
     else{st.textContent='Offline';btn.textContent='Restore the connection'}});
-  onView(box,()=>{tick();t=setInterval(tick,2600);setInterval(tickR,400)});
+  onView(box,()=>{tick();t=setInterval(tick,1000);setInterval(tickR,150)});
 });
 
 // SCALE X: wiring map (curves from each input to the gateway)
