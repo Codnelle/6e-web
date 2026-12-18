@@ -1139,3 +1139,12 @@ footer .f6{display:block;margin-top:6px}
 .csg-more{display:flex;justify-content:center;margin-top:36px}
 .csg-go{font-size:.88rem;font-weight:600;display:inline-flex;align-items:center;gap:6px}
 .csg-c:hover .csg-go{text-decoration:underline;text-underline-offset:4px}
+
+.hv-off{fill:rgba(255,255,255,.07)}.hv-pre{fill:#4f8fd6}.hv-on{fill:var(--accent)}
+.hv-in{fill:#0b1c56;font-size:9px;font-weight:600;letter-spacing:.08em;text-anchor:middle}
+.hv-in2{fill:#6f7ca8;font-size:8px;letter-spacing:.12em;text-transform:uppercase;text-anchor:middle}
+.hv-ev{fill:#dfe5f7;font-size:8.5px;letter-spacing:.04em}
+.hv-tk{stroke:rgba(255,255,255,.45);stroke-width:.8}
+.hv-br{fill:none;stroke:rgba(255,255,255,.35);stroke-width:.8}
+.hv-t{fill:#6f7ca8;font-size:7.5px;letter-spacing:.06em}
+.hv-head{stroke:#fff;stroke-width:1.2}
