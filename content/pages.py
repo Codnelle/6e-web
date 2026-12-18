@@ -5,6 +5,7 @@ R=os.path.join(os.path.dirname(__file__),'..')
 _sp=iu.spec_from_file_location('kbm',os.path.join(R,'content','knowledge.py'));_kb=iu.module_from_spec(_sp);_sp.loader.exec_module(_kb)
 KB={e['id']:e for e in _kb.KB}
 from content import POSTS,CASES
+from deckdata import D as DECK
 POST={p['slug']:p for p in POSTS};CASE={c['slug']:c for c in CASES}
 esc=lambda s:html.escape(s,quote=True)
 
@@ -84,6 +85,39 @@ def careers():
         out+=(f'<details class="job reveal"><summary><div class="job-t"><b>{r["title"]}</b><span>{r["team"]} · {r["exp"]} · Full-time</span></div><i aria-hidden="true">+</i></summary>'
               f'<div class="job-b"><p class="job-sum">{r["summary"]}</p>{sec}<a class="btn" href="contact.html">Apply for this role</a></div></details>')
     return f'<section class="pg-sec" id="roles"><h2 class="pg-h reveal">Open roles</h2><div class="jobs">{out}</div></section>'
+def _li(items):return ''.join(f'<li><b>{a}</b>{f"<span>{b}</span>" if b else ""}</li>' for a,b in items)
+def deck(f):
+    out=''
+    for b in DECK.get(f,[]):
+        k=b[0]
+        if k=='feat':
+            out+=f'<section class="pg-sec dk-feat"><div class="dk-col reveal"><h2 class="pg-h">Key features</h2><ul class="dk-list">{_li(b[1])}</ul></div><div class="dk-col reveal"><h2 class="pg-h">What you get</h2><ul class="dk-list dk-ben">{_li(b[2])}</ul></div></section>'
+        elif k=='cover':
+            it=''.join(f'<div class="dk-c"><i>{n+1:02d}</i><b>{a}</b>{f"<span>{c}</span>" if c else ""}</div>' for n,(a,c) in enumerate(b[3]))
+            out+=f'<section class="pg-sec"><h2 class="pg-h reveal">{b[1]}</h2><p class="dk-intro reveal">{b[2]}</p><div class="dk-cover reveal">{it}</div></section>'
+        elif k=='groups':
+            it=''.join(f'<div class="dk-g reveal"><b>{a}</b>{f"<p>{c}</p>" if c else ""}<div class="chips2">{"".join(f"<span>{t}</span>" for t in tags)}</div></div>' for a,c,tags in b[3])
+            out+=f'<section class="pg-sec"><h2 class="pg-h reveal">{b[1]}</h2><p class="dk-intro reveal">{b[2]}</p><div class="dk-groups n{len(b[3])}">{it}</div></section>'
+        elif k=='flow':
+            it=''.join(f'<div class="dk-f reveal"><i>{n}</i><b>{a}</b><p>{c}</p><div class="chips2">{"".join(f"<span>{t}</span>" for t in tags)}</div>{f"<em>{st}</em>" if st else ""}</div>' for n,a,c,tags,st in b[3])
+            out+=f'<section class="pg-sec"><h2 class="pg-h reveal">{b[1]}</h2><p class="dk-intro reveal">{b[2]}</p><div class="dk-flow">{it}</div></section>'
+        elif k=='case':
+            _,t,q,data,intel,act,outc=b
+            ol=''.join(f'<div><b>{v}</b><span>{l}</span></div>' for v,l in outc)
+            out+=(f'<section class="pg-sec"><h2 class="pg-h reveal">{t}</h2><p class="dk-q reveal">{q}</p><div class="dk-case reveal">'
+                  f'<div><h4>Data it uses</h4><div class="chips2">{"".join(f"<span>{x}</span>" for x in data)}</div></div>'
+                  f'<div><h4>Intelligence applied</h4><ul>{"".join(f"<li>{x}</li>" for x in intel)}</ul></div>'
+                  f'<div><h4>Actions taken</h4><ul>{"".join(f"<li>{x}</li>" for x in act)}</ul></div></div>'
+                  f'<div class="dk-out reveal"><em>Outcomes (illustrative)</em>{ol}</div></section>')
+        elif k=='case2':
+            out+=f'<section class="pg-sec"><div class="dk-test reveal"><em>Field test</em><h2 class="pg-h">{b[1]}</h2><div class="dk-tc"><div><h4>Scenario</h4><p>{b[2]}</p></div><div><h4>Result</h4><p>{b[3]}</p></div></div></div></section>'
+        elif k=='stats':
+            it=''.join(f'<div><b>{v}</b><span>{l}</span></div>' for v,l in b[2])
+            out+=f'<section class="pg-sec"><h2 class="pg-h reveal">{b[1]}</h2><div class="dk-stats reveal">{it}</div></section>'
+        elif k=='grid':
+            it=''.join(f'<div class="dk-gi"><b>{a}</b>{f"<span>{c}</span>" if c else ""}</div>' for a,c in b[3])
+            out+=f'<section class="pg-sec"><h2 class="pg-h reveal">{b[1]}</h2>{f"<p class=dk-intro>{b[2]}</p>" if b[2] else ""}<div class="dk-grid reveal">{it}</div></section>'
+    return out
 def build():
     src=open(os.path.join(R,'index.html')).read()
     head_end=src.index('<section class="hero"');HEAD=src[:head_end]
@@ -153,6 +187,11 @@ def build():
         h=re.sub(r'<title>.*?</title>',f'<title>{esc(title)}</title>',HEAD,count=1,flags=re.S)
         h=re.sub(r'<meta name="description" content="[^"]*">',f'<meta name="description" content="{esc(desc)}">',h,count=1)
         h=h.replace('<body>','<body class="subpage">',1)
+        dk=deck(f)
+        if dk:
+            m='<section class="pg-sec"><h2 class="pg-h reveal">'
+            i=body.find(m+'Questions people ask');i=i if i>=0 else body.find(m+'Keep reading')
+            body=body[:i]+dk+body[i:] if i>=0 else body+dk
         end=BOOK if f not in ('contact.html','careers.html') else ''
         open(os.path.join(R,f),'w').write(h+'<main>'+body+'</main>\n'+end+'\n'+TAIL)
         out.append(f)
