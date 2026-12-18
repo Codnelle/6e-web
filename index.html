@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@200;300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=hw55">
+<link rel="stylesheet" href="styles.css?v=hw56">
 </head>
 <body>
 
@@ -398,7 +398,7 @@ function updPins(){if(innerWidth<=960)return;
     if(r.bottom<0||r.top>innerHeight)return;
     const p=Math.min(.9999,Math.max(0,-r.top/total)),idx=Math.floor(p*n),frac=p*n-idx;
     sec.querySelectorAll('[data-s]').forEach(e=>{const k=+e.dataset.s-1;e.classList.toggle('active',k===idx);e.classList.toggle('done',k<idx)});
-    sec.style.setProperty('--idx',idx);{const h=Math.min(1,Math.max(0,(frac-.45)/.55)),e=h*h*(3-2*h);sec._tp=idx>=n-1?n-1:idx+e;if(!sec._raf){const tick=()=>{sec._cp=(sec._cp??sec._tp)+(sec._tp-(sec._cp??sec._tp))*.06;if(Math.abs(sec._tp-sec._cp)<.0005)sec._cp=sec._tp;sec.style.setProperty('--pos',sec._cp.toFixed(4));sec._raf=sec._cp!==sec._tp?requestAnimationFrame(tick):0};sec._raf=requestAnimationFrame(tick)}}sec.querySelectorAll('.pnum-c span').forEach((x,k)=>x.classList.toggle('on',k===idx));sec.classList.toggle('moved',p>0.015);
+    sec.style.setProperty('--idx',idx);{const h=Math.min(1,Math.max(0,(frac-.45)/.55)),e=h*h*(3-2*h);sec._tp=idx>=n-1?n-1:idx+e;if(!sec._raf){const tick=()=>{sec._cp=(sec._cp??sec._tp)+(sec._tp-(sec._cp??sec._tp))*.06;if(Math.abs(sec._tp-sec._cp)<.0005)sec._cp=sec._tp;sec.style.setProperty('--pos',sec._cp.toFixed(4));{const tr=sec.querySelector('.vtrack');if(tr){const w=[...tr.children],a=Math.floor(sec._cp),b=Math.min(w.length-1,a+1),t=sec._cp-a,x=w[a].offsetLeft+(w[b].offsetLeft-w[a].offsetLeft)*t-w[0].offsetLeft;tr.style.transform='translate3d('+(-x).toFixed(1)+'px,0,0)'}}sec._raf=sec._cp!==sec._tp?requestAnimationFrame(tick):0};sec._raf=requestAnimationFrame(tick)}}sec.querySelectorAll('.pnum-c span').forEach((x,k)=>x.classList.toggle('on',k===idx));sec.classList.toggle('moved',p>0.015);
     sec.querySelectorAll('.rail.lab button').forEach((b,k)=>b.classList.toggle('on',k===idx));
     sec.querySelectorAll('.rail i').forEach((i,k)=>i.style.setProperty('--f',k<idx?1:k===idx?frac:0))})}
 addEventListener('scroll',updPins,{passive:true});addEventListener('resize',updPins);updPins();

@@ -1272,3 +1272,22 @@ footer .f6{display:block;margin-top:6px}
   #portfolio .vwrap,#portfolio .vwrap.active{transition:none;opacity:clamp(0,calc(1 - max(var(--pos,0) - var(--i,0), var(--i,0) - var(--pos,0)) * 1.25),1)}
 }
 @media(min-width:961px){#portfolio.pin{height:calc(var(--n) * 160vh + 100vh)}}
+/* Applications panel: fill the card */
+@media(min-width:961px){
+  #portfolio .vph.ap{grid-template-columns:1.1fr 1.25fr .5fr;gap:clamp(14px,1.6vw,26px);align-items:stretch;padding:clamp(20px,2.4vw,36px)}
+  #portfolio .ap-apps{display:flex;flex-direction:column;min-height:0}
+  #portfolio .ap-apps ul{flex:1;grid-auto-rows:1fr;gap:8px}
+  #portfolio .ap-apps li{font-size:clamp(.7rem,.85vw,.88rem);padding:0 12px;gap:10px;border-radius:7px}
+  #portfolio .ap-apps li i{width:24px;height:13px;border-radius:7px}
+  #portfolio .ap-apps li i::after{width:11px;height:11px}
+  #portfolio .ap-apps li.on i::after{transform:translateX(11px)}
+  #portfolio .ap-dash,#portfolio .ap-phone{align-self:stretch;min-height:0}
+  #portfolio .ap-dash{padding:clamp(14px,1.4vw,22px);border-radius:10px}
+  #portfolio .ap-dash ul,#portfolio .ap-phone ul{gap:9px}
+  #portfolio .ap-dash li{padding:clamp(10px,1vw,15px) 14px;font-size:clamp(.72rem,.85vw,.9rem)}
+  #portfolio .ap-dash li b{font-size:clamp(.62rem,.7vw,.74rem)}
+  #portfolio .ap-h{font-size:clamp(.62rem,.7vw,.74rem);margin-bottom:14px}
+  #portfolio .ap-phone{border-radius:22px;padding:22px 10px 12px}
+  #portfolio .ap-phone li{font-size:clamp(.58rem,.66vw,.7rem);padding:8px 9px}
+  #portfolio .ap-phone li b{font-size:clamp(.52rem,.58vw,.62rem)}
+}
