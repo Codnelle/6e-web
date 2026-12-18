@@ -1795,3 +1795,4 @@ footer .f6{display:block;margin-top:6px}
 .bh-g{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}.bh-g span{display:block;font-size:.76rem;color:var(--muted)}
 .bh-g b{font-size:3rem;font-weight:300}.bh-g div:first-child b{color:#ff8a7a}.bh-g i{font-style:normal;color:var(--muted);margin-left:4px}
 .sg-hero>*{min-width:0}
+.bk-wall{grid-template-columns:repeat(12,minmax(0,1fr))}.cells{grid-template-columns:repeat(8,minmax(0,1fr))}@media(max-width:900px){.cells{grid-template-columns:repeat(6,minmax(0,1fr))}.bk-wall{gap:5px}}
