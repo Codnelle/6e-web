@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@200;300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=hw46">
+<link rel="stylesheet" href="styles.css?v=hw47">
 </head>
 <body>
 
@@ -62,7 +62,7 @@
 </header>
 
 <section class="hero" id="home">
-  <video id="heroVid" muted loop playsinline autoplay preload="auto" poster="videos/hero-poster.jpg?v=2"><source src="videos/hero.mp4?v=3" type="video/mp4" onerror="this.parentNode.remove()"></video>
+  <video id="heroVid" muted loop playsinline autoplay preload="auto" poster="videos/hero-poster.jpg?v=3"><source src="videos/hero.mp4?v=4" type="video/mp4" onerror="this.parentNode.remove()"></video>
   <div class="hero-shade"></div>
   <canvas id="net"></canvas>
   <div class="hero-in">
@@ -137,18 +137,7 @@
 <!-- ============ PORTFOLIO TOUR: scroll-pinned, one chapter per product ============ -->
 <section class="pin tour" id="portfolio" data-pin="5" style="--n:5">
   <div class="pin-in">
-    <div class="pcopy">
-      <span class="eyebrow">Portfolio tour</span>
-      <h2 class="ptitle">Our own hardware, data platform and applications. Nothing stitched together.</h2>
-      <div class="txts">
-        <div class="txt" data-s="1"><b>01 / 05 · Devices</b><h3>Sensors, cameras and meters.</h3><p>Proprietary hardware built in-house: 20+ sensor types (environmental, thermal, electrical), 8 camera types including thermal, power-quality meters and 7 gateway variants.</p></div>
-        <div class="txt" data-s="2"><b>02 / 05 · Edge</b><h3>SCALE X, the intelligent edge.</h3><p>Local intelligence and real-time decisions at the site. Connects over Wi-Fi, cellular, LoRa and Ethernet, and speaks BACnet, Modbus, OPC UA, SNMP, MQTT and more.</p></div>
-        <div class="txt" data-s="3"><b>03 / 05 · Data</b><h3>ScaleData, one trusted foundation.</h3><p>Ingests, validates, maps and contextualises data from machines and business systems. Deploy on private cloud, public cloud or on-premises. You own your data.</p></div>
-        <div class="txt" data-s="4"><b>04 / 05 · Applications</b><h3>UNiLENZ applications for every asset.</h3><p>Ready-to-use applications you configure rather than build, on one dashboard and one mobile app.</p></div>
-        <div class="txt" data-s="5"><b>05 / 05 · People</b><h3>The 24x7 command centre.</h3><p>Real people on watch with runbooks and remote diagnostics. Faster triage, fewer site visits, less downtime.</p></div>
-      </div>
-      <div class="rail"><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i></div>
-    </div>
+    <div class="tv-top"><span class="eyebrow">Portfolio tour</span><h2 class="ptitle">Our own hardware, data platform and applications. Nothing stitched together.</h2><div class="rail lab tvtabs"><button type="button" data-go="1"><i style="--k:1"></i><span>Devices</span></button><button type="button" data-go="2"><i style="--k:2"></i><span>Edge</span></button><button type="button" data-go="3"><i style="--k:3"></i><span>Data</span></button><button type="button" data-go="4"><i style="--k:4"></i><span>Applications</span></button><button type="button" data-go="5"><i style="--k:5"></i><span>People</span></button></div></div>
     <div class="vstage">
       <div class="vwrap" data-s="1"><div class="vph" data-label="Devices: sensors, cameras and meters" data-img="videos/portfolio/01-devices.jpg?v=9" data-ambient="1"></div><div class="chips2"><span>Environmental</span><span>Thermal</span><span>Electrical</span><span>AI cameras</span><span>Gateways</span></div></div>
       <div class="vwrap" data-s="2"><div class="vph" data-label="SCALE X: the intelligent edge" data-img="videos/portfolio/02-edge.jpg?v=8" data-ambient="1"></div><div class="chips2"><span>BACnet</span><span>Modbus</span><span>OPC UA</span><span>SNMP</span><span>MQTT</span><span>140+ protocols</span></div></div>
@@ -160,6 +149,13 @@
       <div class="vwrap" data-s="4"><div class="vph ap" role="img" aria-label="UNiLENZ applications switch on one by one and all report into one dashboard and one mobile app."><div class="ap-apps"><div class="ap-h">Applications <em>switch on, don't build</em></div><ul id="aptiles"><li><i></i><span>BMS</span></li><li><i></i><span>EMS</span></li><li><i></i><span>DCIM</span></li><li><i></i><span>HVAC &amp; cooling AI</span></li><li><i></i><span>Battery health</span></li><li><i></i><span>Power quality</span></li><li><i></i><span>Fire &amp; life safety</span></li><li><i></i><span>Access control</span></li><li><i></i><span>CCTV analytics</span></li><li><i></i><span>Solar &amp; BESS</span></li><li><i></i><span>EV charging</span></li><li><i></i><span>ESG</span></li></ul></div><div class="ap-dash"><div class="ap-h">UNiLENZ · one dashboard <b id="apcount">0 apps live</b></div><ul id="aprows"></ul></div><div class="ap-phone"><div class="ap-notch"></div><div class="ap-ph">UNiLENZ app</div><ul id="apnotes"></ul></div></div></div>
       <div class="vwrap" data-s="5"><div class="vph" data-label="The 24x7 command centre" data-img="videos/portfolio/05-command.jpg?v=8" data-ambient="1"></div><div class="chips2"><span>&lt;1 min acknowledgement</span><span>Runbooks</span><span>Remote diagnostics</span><span>Dispatch</span></div></div>
     </div>
+    <div class="txts">
+        <div class="txt" data-s="1"><b>01 / 05 · Devices</b><h3>Sensors, cameras and meters.</h3><p>Proprietary hardware built in-house: 20+ sensor types (environmental, thermal, electrical), 8 camera types including thermal, power-quality meters and 7 gateway variants.</p></div>
+        <div class="txt" data-s="2"><b>02 / 05 · Edge</b><h3>SCALE X, the intelligent edge.</h3><p>Local intelligence and real-time decisions at the site. Connects over Wi-Fi, cellular, LoRa and Ethernet, and speaks BACnet, Modbus, OPC UA, SNMP, MQTT and more.</p></div>
+        <div class="txt" data-s="3"><b>03 / 05 · Data</b><h3>ScaleData, one trusted foundation.</h3><p>Ingests, validates, maps and contextualises data from machines and business systems. Deploy on private cloud, public cloud or on-premises. You own your data.</p></div>
+        <div class="txt" data-s="4"><b>04 / 05 · Applications</b><h3>UNiLENZ applications for every asset.</h3><p>Ready-to-use applications you configure rather than build, on one dashboard and one mobile app.</p></div>
+        <div class="txt" data-s="5"><b>05 / 05 · People</b><h3>The 24x7 command centre.</h3><p>Real people on watch with runbooks and remote diagnostics. Faster triage, fewer site visits, less downtime.</p></div>
+      </div>
   </div>
 </section>
 
