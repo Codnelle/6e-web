@@ -5,18 +5,21 @@ const onView=(el,fn)=>{const io=new IntersectionObserver(e=>{if(e[0].isIntersect
 
 // SCALE X: link-down simulation
 $$('[data-sim]').forEach(box=>{
-  const log=$('[data-log]',box),st=$('[data-st]',box),buf=$('[data-buf]',box),btn=$('[data-cut]',box);
-  const EV=[['Battery room at 34°C','Exhaust fan switched on'],['Grid supply lost','Generator start command sent'],
-    ['Door opened outside hours','Camera snapshot taken, alert raised'],['UPS load at 82%','Non-critical load switched off'],
-    ['Chiller return water high','Setpoint stepped down'],['Diesel level dropped 6% in 10 min','Possible theft flagged']];
-  let on=true,n=0,held=0,i=0,t;
-  const add=(a,b,k)=>{const li=document.createElement('li');li.className=k||'';
-    const d=new Date();li.innerHTML=`<time>${d.toTimeString().slice(0,8)}</time><b>${a}</b><span>${b}</span><em>${k==='sync'?'Synced':on?'Local rule · sent to ScaleData':'Local rule · held on device'}</em>`;
+  const log=$('[data-log]',box),st=$('[data-st]',box),buf=$('[data-buf]',box),btn=$('[data-cut]',box),K=k=>$(`[data-k="${k}"]`,box);
+  // trigger, action, KPI it moved
+  const EV=[['Battery room at 34°C','Exhaust fan switched on','Room temp 34 → 29°C'],['Grid supply lost','Generator start command sent','DG on load in 11 s'],
+    ['Door opened outside hours','Camera snapshot taken, alert raised','Alert in 1.8 s'],['UPS load at 82%','Non-critical load switched off','UPS load 82 → 64%'],
+    ['Chiller return water high','Setpoint stepped down','Return water 14.2 → 12.6°C'],['Diesel level dropped 6% in 10 min','Possible theft flagged','42 L at risk']];
+  let on=true,held=0,sent=0,fired=0,ms=0,i=0,t;
+  const f=n=>n.toLocaleString();
+  const kpis=()=>{K('fired').textContent=f(fired);K('ms').textContent=(ms/Math.max(fired,1)/1000).toFixed(2)+' s';K('sent').textContent=f(sent);buf.textContent=f(held)};
+  const add=(a,b,c,k)=>{const li=document.createElement('li');li.className=k||'';
+    const d=new Date();li.innerHTML=`<time>${d.toTimeString().slice(0,8)}</time><b>${a}</b><span>${b}</span><strong>${c}</strong><em>${k==='sync'?'Synced':on?'Local rule · sent to ScaleData':'Local rule · held on device'}</em>`;
     log.prepend(li);requestAnimationFrame(()=>li.classList.add('in'));while(log.children.length>6)log.lastChild.remove()};
-  const tick=()=>{const e=EV[i++%EV.length];add(e[0],e[1]);if(!on){held+=Math.floor(180+Math.random()*90);buf.textContent=held.toLocaleString()}};
-  const tickR=()=>{if(!on){held+=Math.floor(20+Math.random()*30);buf.textContent=held.toLocaleString()}};
+  const tick=()=>{const e=EV[i++%EV.length];fired++;ms+=180+Math.random()*320;add(e[0],e[1],e[2]);kpis()};
+  const tickR=()=>{const n=Math.floor(20+Math.random()*30);if(on)sent+=n;else held+=n;kpis()};
   btn.addEventListener('click',()=>{on=!on;box.classList.toggle('off',!on);
-    if(on){st.textContent='Connected';btn.textContent='Cut the connection';add('Connection restored',`${held.toLocaleString()} held readings synced to ScaleData, in order`,'sync');held=0;buf.textContent='0'}
+    if(on){st.textContent='Connected';btn.textContent='Cut the connection';add('Connection restored','Held readings synced to ScaleData, in order',`${f(held)} readings, 0 lost`,'sync');sent+=held;held=0;kpis()}
     else{st.textContent='Offline';btn.textContent='Restore the connection'}});
   onView(box,()=>{tick();t=setInterval(tick,1000);setInterval(tickR,150)});
 });

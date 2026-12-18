@@ -33,6 +33,8 @@ def scalex():
         '<div class="sx-box reveal" data-sim><div class="sx-top"><div class="sx-link"><i></i><span>Cloud link</span><b data-st>Connected</b></div>'
         '<div class="sx-buf"><span>Readings held on SCALE X</span><b data-buf>0</b></div>'
         '<button class="sx-btn" type="button" data-cut>Cut the connection</button></div>'
+        '<div class="sx-kpi"><div><span>Rules fired on site</span><b data-k="fired">0</b></div><div><span>Average time to act</span><b data-k="ms">0.00 s</b></div>'
+        '<div><span>Readings sent to ScaleData</span><b data-k="sent">0</b></div><div><span>Control during outage</span><b>Uninterrupted</b></div></div>'
         '<ol class="sx-log" data-log></ol><em class="sx-note">Simulation. Rules shown are examples of what teams set up.</em></div></section>')
     # signature: wiring map
     L=['Mains supply','Backup genset','Diesel tank','Switchgear','Temperature','Humidity','Smoke','Intrusion']
