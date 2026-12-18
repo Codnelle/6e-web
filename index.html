@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@200;300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=hw49">
+<link rel="stylesheet" href="styles.css?v=hw50">
 </head>
 <body>
 
@@ -135,9 +135,9 @@
       <div class="vwrap" data-s="1"><div class="vph" data-label="6th Energy devices: sensors, cameras, gateways, controllers and SCALE X" data-img="videos/portfolio/01-devices.jpg?v=12" data-ambient="1"></div><div class="chips2"><span>Environmental</span><span>Thermal</span><span>Electrical</span><span>AI cameras</span><span>Gateways</span></div></div>
       <div class="vwrap" data-s="2"><div class="vph" data-label="SCALE X: the intelligent edge" data-img="videos/portfolio/02-edge.jpg?v=8" data-ambient="1"></div><div class="chips2"><span>BACnet</span><span>Modbus</span><span>OPC UA</span><span>SNMP</span><span>MQTT</span><span>140+ protocols</span></div></div>
       <div class="vwrap" data-s="3"><div class="vph sd" role="img" aria-label="ScaleData turns raw machine readings in many formats into clean, contextualised data: ingest, validate, normalise, contextualise.">
-          <div class="sd-col sd-raw"><h5>Raw signals</h5><ul id="sdraw"></ul></div>
+          <div class="sd-bar"><span><i></i>ScaleData · live pipeline</span><em>Illustrative</em></div><div class="sd-col sd-raw"><h5>Raw signals</h5><ul id="sdraw"></ul></div>
           <div class="sd-mid"><div class="sd-brand">ScaleData</div><ol id="sdst"><li>Ingest</li><li>Validate</li><li>Normalise</li><li>Contextualise</li></ol><i class="sd-tok" id="sdtok"></i></div>
-          <div class="sd-col sd-out"><h5>Trusted data</h5><ul id="sdout"></ul></div>
+          <div class="sd-col sd-out"><h5>Trusted data</h5><ul id="sdout"></ul></div><div class="sd-foot"><div><b id="sdn">12,480</b><span>readings this minute</span></div><div><b>140+</b><span>protocols understood</span></div><div><b id="sdx">37</b><span>bad readings stopped</span></div><div><b>3</b><span>deploy options: private, public, on-prem</span></div></div>
         </div><div class="chips2"><span>Ingest</span><span>Validate</span><span>Normalise</span><span>Contextualise</span><span>50B+ data points a month</span></div></div>
       <div class="vwrap" data-s="4"><div class="vph ap" role="img" aria-label="UNiLENZ applications switch on one by one and all report into one dashboard and one mobile app."><div class="ap-apps"><div class="ap-h">Applications <em>switch on, don't build</em></div><ul id="aptiles"><li><i></i><span>BMS</span></li><li><i></i><span>EMS</span></li><li><i></i><span>DCIM</span></li><li><i></i><span>HVAC &amp; cooling AI</span></li><li><i></i><span>Battery health</span></li><li><i></i><span>Power quality</span></li><li><i></i><span>Fire &amp; life safety</span></li><li><i></i><span>Access control</span></li><li><i></i><span>CCTV analytics</span></li><li><i></i><span>Solar &amp; BESS</span></li><li><i></i><span>EV charging</span></li><li><i></i><span>ESG</span></li></ul></div><div class="ap-dash"><div class="ap-h">UNiLENZ · one dashboard <b id="apcount">0 apps live</b></div><ul id="aprows"></ul></div><div class="ap-phone"><div class="ap-notch"></div><div class="ap-ph">UNiLENZ app</div><ul id="apnotes"></ul></div></div></div>
       <div class="vwrap" data-s="5"><div class="vph" data-label="The 24x7 command centre" data-img="videos/portfolio/05-command.jpg?v=8" data-ambient="1"></div><div class="chips2"><span>&lt;1 min acknowledgement</span><span>Runbooks</span><span>Remote diagnostics</span><span>Dispatch</span></div></div>
@@ -599,14 +599,17 @@ addEventListener('scroll',()=>{const pg=page();if(pg.name===last)return;last=pg.
    ['modbus 30017 = 2301','Delhi · ATM 7718','UPS · input','230.1 V','normal',0]];
   let i=0,timer=null;const cap=(ul,n)=>{while(ul.children.length>n)ul.lastChild.remove()};
   function step(){const d=D[i++%D.length];
-    const r=document.createElement('li');r.textContent=d[0];raw.prepend(r);cap(raw,6);requestAnimationFrame(()=>r.classList.add('in'));
+    const r=document.createElement('li');r.textContent=d[0];raw.prepend(r);cap(raw,7);requestAnimationFrame(()=>r.classList.add('in'));
     const drop=d[1]===null,stops=drop?2:4;let k=0;
     tok.className='sd-tok go';
     (function hop(){st.forEach((x,j)=>x.classList.toggle('on',j===k));tok.style.setProperty('--k',k);
       if(drop&&k===1){st[1].classList.add('bad');r.classList.add('drop');r.setAttribute('data-why',d[2]);setTimeout(()=>{st[1].classList.remove('bad');st.forEach(x=>x.classList.remove('on'));tok.className='sd-tok'},450);return}
       if(++k<stops){setTimeout(hop,230)}else{setTimeout(()=>{st.forEach(x=>x.classList.remove('on'));tok.className='sd-tok';
-        const o=document.createElement('li');o.innerHTML='<b>'+d[1]+'</b><span>'+d[2]+'</span><em>'+d[3]+'</em><i class="'+(d[5]?'w':'ok')+'">'+d[4]+'</i>';out.prepend(o);cap(out,5);requestAnimationFrame(()=>o.classList.add('in'));r.classList.add('done')},230)}})();}
+        const o=document.createElement('li');o.innerHTML='<b>'+d[1]+'</b><span>'+d[2]+'</span><em>'+d[3]+'</em><i class="'+(d[5]?'w':'ok')+'">'+d[4]+'</i>';out.prepend(o);cap(out,6);requestAnimationFrame(()=>o.classList.add('in'));r.classList.add('done')},230)}})();}
   function start(){if(timer)return;step();timer=setInterval(step,1500)}function stop(){clearInterval(timer);timer=null}
+  (function prefill(){D.slice(0,7).reverse().forEach(d=>{const r=document.createElement('li');r.textContent=d[0];r.className='in done';if(d[1]===null){r.classList.add('drop');r.setAttribute('data-why',d[2])}raw.prepend(r);
+    if(d[1]!==null){const o=document.createElement('li');o.className='in';o.innerHTML='<b>'+d[1]+'</b><span>'+d[2]+'</span><em>'+d[3]+'</em><i class="'+(d[5]?'w':'ok')+'">'+d[4]+'</i>';out.prepend(o)}});cap(raw,7);cap(out,6);i=7;})();
+  (function counters(){const n=document.getElementById('sdn'),x=document.getElementById('sdx');if(!n)return;let a=12480,b=37;setInterval(()=>{if(!box.closest('.vwrap').classList.contains('active'))return;a+=Math.floor(180+Math.random()*90);if(Math.random()<.25)b++;n.textContent=a.toLocaleString('en-IN');x.textContent=b},1000)})();
   if(rm){for(let n=0;n<5;n++)step();return}
   new IntersectionObserver(e=>{const on=e[0].isIntersecting&&box.closest('.vwrap').classList.contains('active');on?start():stop()},{threshold:.3}).observe(box);
   new MutationObserver(()=>{box.closest('.vwrap').classList.contains('active')?start():stop()}).observe(box.closest('.vwrap'),{attributes:true,attributeFilter:['class']});
