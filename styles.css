@@ -1271,3 +1271,4 @@ footer .f6{display:block;margin-top:6px}
 @media(min-width:961px){
   #portfolio .vwrap,#portfolio .vwrap.active{transition:none;opacity:clamp(0,calc(1 - max(var(--pos,0) - var(--i,0), var(--i,0) - var(--pos,0)) * 1.25),1)}
 }
+@media(min-width:961px){#portfolio.pin{height:calc(var(--n) * 160vh + 100vh)}}
