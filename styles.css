@@ -1263,3 +1263,11 @@ footer .f6{display:block;margin-top:6px}
   #portfolio .pin-in{padding-top:110px}
   #portfolio .vwrap .vph,#portfolio .vwrap .vph[data-ambient],#portfolio .vwrap .vph.ap,#portfolio .vwrap .vph.sd{max-height:calc(100vh - 300px)}
 }
+@media(min-width:961px){
+  #portfolio{--sw:calc(100vw - 2 * var(--pad));--sg:calc(2 * var(--pad))}
+  #portfolio .vwrap{opacity:0;transition:opacity .7s ease}
+  #portfolio .vwrap.active{opacity:1}
+}
+@media(min-width:961px){
+  #portfolio .vwrap,#portfolio .vwrap.active{transition:none;opacity:clamp(0,calc(1 - max(var(--pos,0) - var(--i,0), var(--i,0) - var(--pos,0)) * 1.25),1)}
+}
