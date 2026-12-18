@@ -1246,3 +1246,4 @@ footer .f6{display:block;margin-top:6px}
 @media(min-width:961px){#portfolio .vph.pd{padding:150px var(--pad) 60px calc(var(--pad) + 46vw);box-sizing:border-box}}
 @media(max-width:960px){.vph.pd{padding:18px;aspect-ratio:auto}.pd-g{gap:8px}}
 @media(min-width:961px){#portfolio .vstage:has(.vwrap.active .pd)::after,#portfolio .vstage:has(.vwrap.active .sd)::after,#portfolio .vstage:has(.vwrap.active .ap)::after{background:linear-gradient(180deg,rgba(5,12,44,.6) 0%,rgba(5,12,44,0) 22%)}}
+@media(min-width:961px){#portfolio .vwrap[data-s="1"] .vph img{object-position:center bottom}}
