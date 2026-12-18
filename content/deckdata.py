@@ -11,13 +11,40 @@ ARCH=('groups','End-to-end, from device to decision','Three layers, one architec
   ('Applications &amp; intelligence','Turn data into alerts, insights and actions.',['Alarms','Dashboards','Live images &amp; video analytics','Predictive analytics','Recommended actions','Web &amp; mobile app'])])
 
 D={
-'platform.html':[ARCH,
-  ('grid','What the application layer gives you','',[
-    ('Ingestion','Collect data from diverse devices and systems.'),('Alarms','Real-time alerts and notifications.'),
-    ('Analytics','Actionable insights and dashboards.'),('Images','Live view, snapshots and video analytics.'),
-    ('Predictive analytics','Forecast failures and get early alerts.'),('Recommended actions','Prescriptive, governed execution.'),
-    ('Mobile app','Monitor and manage on the go.'),('Web app','Centralised, web-based access.'),
-    ('Tryxi AI engine','Deeper insights and autonomous actions. In development.')])],
+'platform.html':[
+  ('cols','One platform, two worlds','UNiLENZ connects enterprise IT and physical infrastructure, then turns the unified data into decisions and action.',[
+    ('Enterprise IT','Business applications and functions','',[('Finance','ERP, financial planning, costing'),('Sales','CRM, orders, revenue'),('HR','People and workforce planning'),
+      ('Procurement','Vendors, contracts, spend'),('Operations','Process, projects, performance'),('IT &amp; helpdesk','Service management and assets'),('Documents','Policies, compliance, knowledge')]),
+    ('The core','What sits in the middle','core',[('ScaleData','Unified data platform for IT and OT'),('Tryxi','AI intelligence engine, in development'),('SCALE X','Intelligent edge for the physical world'),
+      ('Devices','Sensors, cameras, meters, controllers')]),
+    ('Physical infrastructure','Assets, sites and operations','',[('Buildings','BMS, facilities, space'),('Data centres','Power, cooling, capacity, uptime'),('Manufacturing','Equipment, production, OEE'),
+      ('Energy &amp; utilities','Generation, distribution, renewables'),('Airports &amp; transport','Terminals, baggage, runways, rail'),('Warehouses','Inventory, fleet, cold chain'),('Multi-site operations','Plants, branches, offices, remote sites')])]),
+  ('flow','Intent-to-Intelligence','Start from the business need, not the technology. An intelligent, executable solution without traditional development.',[
+    ('01','Define','The business problem or the outcome you want.',[],''),('02','Connect','The relevant IT, OT and enterprise data.',[],''),
+    ('03','Configure','Applications, intelligence, rules and workflows.',[],''),('04','Execute','Measurable business outcomes.',[],'')]),
+  ('cols','The old way, and the new way','',[
+    ('The old way','Technology-led, bottom-up','bad',[('Siloed devices','Infrastructure that operates independently'),('Data silos','Data not integrated or trusted'),('Too many applications','BMS, DCIM, EMS and unused features'),('Reports first','Outcomes come last')]),
+    ('The new way','Business-led, outcome-driven','good',[('Outcomes and KPIs first','The business decides what matters'),('Unified intelligence','Analytics, AI, business rules and workflows together'),('Enterprise systems connected','ERP, CRM, finance, billing'),('IT and OT assets unified','Sensors, meters, controllers, infrastructure')])]),
+  ('grid','Six core capabilities','',[('Data ingestion &amp; integration','Structured, unstructured and real-time data.'),('Contextualisation','Business, operational and asset context.'),
+    ('AI &amp; analytics','Predict, optimise and recommend.'),('Application development','Apps, workflows and experiences without traditional coding.'),
+    ('Workflow automation','Orchestrated across IT and OT systems.'),('Governance &amp; security','Trusted, compliant, role-based access.')]),
+  ARCH,
+  ('grid','Edge to cloud, on our own hardware','Proprietary devices, multi-protocol connectivity and real-time intelligence.',[('Sensors','20+ types.'),('Cameras','8 types, including thermal.'),
+    ('Meters','Power quality.'),('Gateways','7 variants.'),('SCALE X','Intelligent edge, 1U.'),('Connectivity','Wi-Fi, 4G/5G, Ethernet, LoRa, Bluetooth.')]),
+  ('groups','Applications we build and unify','Switch them on as you need them. They share one dashboard, one mobile app and one data platform.',[
+    ('Buildings &amp; facilities','',['BMS','IWMS','Lighting controls','Water &amp; utility','Asset management','Ticketing &amp; service']),
+    ('Energy &amp; power','',['EMS','Power quality','Solar','BESS','DG monitoring','EV charging','LV panel','ESG']),
+    ('Critical infrastructure','',['DCIM','HVAC &amp; cooling AI','Battery health','Predictive maintenance']),
+    ('Safety &amp; security','',['Fire &amp; life safety','Access control','CCTV &amp; video analytics','Thermal cameras'])]),
+  ('cols','Brownfield or greenfield','',[
+    ('Brownfield','Make what you already have intelligent','good',[('Legacy and new systems','Connected together'),('No rip-and-replace','Keep existing equipment'),('Multi-vendor, multi-protocol','Any OEM'),('Rapid deployment','Measurable outcomes early')]),
+    ('Greenfield','Intelligent from day one','good',[('Integrated design and deployment','Planned in from the start'),('Edge, sensors and applications','6th Energy and partner OEM devices'),('Scales across sites and regions','One architecture everywhere'),('Future-ready','For AI and sustainability goals')])]),
+  ('grid','Why UNiLENZ','',[('22 years of domain expertise','Physical infrastructure and enterprise operations, proven at large enterprises.'),
+    ('One vendor-neutral platform','140+ protocols and multiple OEMs, with no dependency on a single vendor.'),
+    ('Your data, your IP, your control','Cloud, on-premises or your own cloud. No mandatory third-party cloud.'),
+    ('Lower technology costs','One platform across use cases replaces point solutions and integration work.'),
+    ('Any segment, any site','Start with one function, asset or site, IT or OT, and expand at your pace.'),
+    ('Enterprise-grade security','Role-based access, audit trails, deployed in BFSI and government.')])],
 'scale-x.html':[
   ('feat',[('Local processing &amp; control','Decisions run at the site, so a lost connection does not stop control.'),
            ('140+ protocols','BACnet, Modbus, OPC UA, SNMP, MQTT and more. Legacy and new equipment join without rip-and-replace.'),
@@ -182,6 +209,9 @@ D={
            ('UPS and battery uptime','Backed by real-time data.'),('Longer battery life','Predictive maintenance.'),
            ('Full battery health score','From cycle count, depth of discharge, current, SoC, impedance, voltage and temperature.')]),
   ('grid','What every battery reports','',[('Voltage',''),('Internal impedance',''),('Temperature',''),('State of charge',''),('Charge / discharge current',''),('Cycle count','')])],
+'about.html':[
+  ('stats','6th Energy in numbers',[('22+','years of domain expertise'),('15+','years in mission-critical operations'),('400+','end customers'),('18','countries, 4 continents'),('24x7','command centre')]),
+  ('grid','What we are built on','',[('Full-stack technology ownership','Proprietary hardware, firmware, edge intelligence, software and analytics.'),('UNiLENZ','Unifying enterprise IT and physical infrastructure through ScaleData and Tryxi (in development).'),('SCALE X intelligent edge','Local intelligence, multi-protocol connectivity and physical-world integration.'),('Managed operations at scale','A 24x7 command centre, governed actions and continuous optimisation.'),('Vendor-neutral','Hardware-agnostic, integrates with any OEM.'),('Built in India','Proven in mission-critical environments, ready for the world.')])],
 'command-centre.html':[
   ('stats','Impact at a glance',[('24x7','continuous monitoring'),('&lt;1 min','average alert acknowledgement'),('30–50%','faster resolution'),
     ('10–20%','lower operating cost'),('99%+','infrastructure uptime')]),

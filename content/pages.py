@@ -114,10 +114,22 @@ def deck(f):
         elif k=='stats':
             it=''.join(f'<div><b>{v}</b><span>{l}</span></div>' for v,l in b[2])
             out+=f'<section class="pg-sec"><h2 class="pg-h reveal">{b[1]}</h2><div class="dk-stats reveal">{it}</div></section>'
+        elif k=='cols':
+            cs=''
+            for t,sub,kind,items in b[3]:
+                cs+=f'<div class="dk-col2 {kind} reveal"><h3>{t}</h3><p>{sub}</p><ul>{_li(items)}</ul></div>'
+            out+=f'<section class="pg-sec"><h2 class="pg-h reveal">{b[1]}</h2>{f"<p class=dk-intro>{b[2]}</p>" if b[2] else ""}<div class="dk-cols n{len(b[3])}">{cs}</div></section>'
         elif k=='grid':
             it=''.join(f'<div class="dk-gi"><b>{a}</b>{f"<span>{c}</span>" if c else ""}</div>' for a,c in b[3])
             out+=f'<section class="pg-sec"><h2 class="pg-h reveal">{b[1]}</h2>{f"<p class=dk-intro>{b[2]}</p>" if b[2] else ""}<div class="dk-grid reveal">{it}</div></section>'
     return out
+def cases():
+    it=''
+    for c in CASES:
+        st=''.join(f'<div><b>{v}</b><span>{l}</span></div>' for v,l in c['stats'][:2])
+        tag='Live deployment' if c.get('real') else 'Illustrative'
+        it+=f'<a class="cs-card reveal" href="case-studies/{c["slug"]}.html"><i>{esc(c["v"])}<em>{tag}</em></i><b>{esc(c["title"])}</b><span class="cs-who">{esc(c["who"])}</span><div class="cs-st">{st}</div><span class="cs-go">Read the case study →</span></a>'
+    return f'<section class="pg-sec"><h2 class="pg-h reveal">Deployments, one per industry</h2><div class="cs-grid">{it}</div></section>'
 def build():
     src=open(os.path.join(R,'index.html')).read()
     head_end=src.index('<section class="hero"');HEAD=src[:head_end]
@@ -143,10 +155,10 @@ def build():
     stack=''.join(f'<div class="stk-l" style="--d:{k}"><i>{n}</i><b>{t}</b><span>{d}</span></div>' for k,(n,t,d) in enumerate(STACK))
     phero=('<section class="pf-hero"><div class="pf-copy"><span class="eyebrow">Platform</span><h1>One platform, from the machine to the fix.</h1>'
            '<p>Our own devices, edge gateway, data platform and applications, with a 24x7 command centre on top. Built to work as one, so nothing gets lost between vendors.</p>'
-           '<div class="pf-cta"><a href="contact.html" class="btn">Book a free demo</a><a href="#platform" class="pf-link">Follow one alert through it ↓</a></div></div>'
+           '<div class="pf-cta"><a href="contact.html" class="btn">Book a free demo</a><a href="#explore" class="pf-link">Explore the platform ↓</a></div></div>'
            f'<div class="pf-stack" aria-hidden="true">{stack}</div></section>')
     P['platform.html']=('How UNiLENZ works | UNiLENZ','How UNiLENZ senses, collects, analyses, learns and acts across every site, on one platform.',
-        phero+section(src,'platform')+tour+section(src,'numbers')+qa(['what','ai','bmsdiff','integrate'])+related([pg('SCALE X, the intelligent edge','scale-x.html'),pg('ScaleData, the data platform','scaledata.html'),po('what-is-unified-intelligence')]))
+        phero+qa(['what','ai','bmsdiff','integrate'])+related([pg('SCALE X, the intelligent edge','scale-x.html'),pg('ScaleData, the data platform','scaledata.html'),po('what-is-unified-intelligence')]))
     P['scale-x.html']=('SCALE X intelligent edge | UNiLENZ','SCALE X is the UNiLENZ edge gateway: local decisions, 140+ protocols, keeps working when the link drops.',
         hero('Platform · Edge','SCALE X keeps every site thinking for itself.',KB['scalex']['a'])+media(chap(2))+qa(['hardware','sensors','integrate','security'])+related([pg('ScaleData, the data platform','scaledata.html'),pg('How UNiLENZ works','platform.html'),po('what-is-unified-intelligence')]))
     P['scaledata.html']=('ScaleData platform | UNiLENZ','ScaleData collects machine data in any format, removes faulty readings and tags every value with its site and asset.',
@@ -173,11 +185,11 @@ def build():
         name,line=smore(n);t=html.unescape(name)
         P[f]=(f'{t} | UNiLENZ',html.unescape(line),hero('Use case · '+name,h1,line)+media(img(im,t))+qa(ids)+related(rel))
     P['command-centre.html']=('24x7 command centre | UNiLENZ','People on watch around the clock with runbooks and remote diagnostics: faster triage, fewer site visits.',
-        hero('Command centre','A 24x7 command centre watching your sites.',KB['commandcentre']['a'])+section(src,'command-centre')+qa(['response','visits','deploy'])+related([po('ups-battery-health-monitoring'),cs('tech-park-buildings'),pg('How UNiLENZ works','platform.html')]))
+        hero('Command centre','A 24x7 command centre watching your sites.',KB['commandcentre']['a'])+media(img('videos/portfolio/05-command.jpg','The 6th Energy 24x7 command centre'),['Always on','Proactive and predictive','Rapid response','SLA tracking','Customer first'])+qa(['response','visits','deploy'])+related([po('ups-battery-health-monitoring'),cs('tech-park-buildings'),pg('How UNiLENZ works','platform.html')]))
     P['customers.html']=('Customers | UNiLENZ','What changes at sites after UNiLENZ is switched on: less energy, fewer site visits, faster fixes.',
-        hero('Customers','What changes after UNiLENZ is switched on.',KB['results']['a'])+section(src,'impact')+section(src,'customers')+qa(['cases','scale','who']))
+        hero('Customers','What changes after UNiLENZ is switched on.',KB['results']['a'])+cases()+qa(['cases','scale','who']))
     P['about.html']=('About 6th Energy | UNiLENZ','6th Energy builds UNiLENZ: its own hardware, data platform and applications for physical infrastructure.',
-        hero('Company','About 6th Energy.',KB['company']['a'])+section(src,'presence')+qa(['scale','where','security'],'More about us'))
+        hero('Company','About 6th Energy.',KB['company']['a'])+qa(['scale','where','security'],'More about us'))
     P['careers.html']=('Careers | 6th Energy','Open roles at 6th Energy, the team behind UNiLENZ: hardware, edge software, data platform and 24x7 operations.',
         hero('Company','Build the systems that run real sites.','We make our own sensors, gateways, data platform and applications, and we run the 24x7 command centre that watches them. Your work ships to equipment in banks, towers, stores and data centres.').replace('<a href="contact.html" class="btn">Book a free demo</a>','<a href="#roles" class="btn">See open roles</a>')+careers())
     P['contact.html']=('Contact | UNiLENZ','Book a free 30-minute call with UNiLENZ engineers, or email sales@6thenergy.com.',
@@ -189,8 +201,9 @@ def build():
         h=h.replace('<body>','<body class="subpage">',1)
         dk=deck(f)
         if dk:
+            dk='<span id="explore"></span>'+dk
             m='<section class="pg-sec"><h2 class="pg-h reveal">'
-            i=body.find(m+'Questions people ask');i=i if i>=0 else body.find(m+'Keep reading')
+            q=body.find('<div class="pg-qa">');i=body.rfind('<section',0,q) if q>=0 else body.find(m+'Keep reading')
             body=body[:i]+dk+body[i:] if i>=0 else body+dk
         end=BOOK if f not in ('contact.html','careers.html') else ''
         open(os.path.join(R,f),'w').write(h+'<main>'+body+'</main>\n'+end+'\n'+TAIL)
