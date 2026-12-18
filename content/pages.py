@@ -6,7 +6,7 @@ _sp=iu.spec_from_file_location('kbm',os.path.join(R,'content','knowledge.py'));_
 KB={e['id']:e for e in _kb.KB}
 from content import POSTS,CASES
 from deckdata import D as DECK
-import signature as SG
+import signature as SG, signature2 as S2
 POST={p['slug']:p for p in POSTS};CASE={c['slug']:c for c in CASES}
 esc=lambda s:html.escape(s,quote=True)
 
@@ -198,8 +198,25 @@ def build():
     SIG={'scale-x.html':('SCALE X intelligent edge | UNiLENZ','SCALE X is the UNiLENZ edge gateway: 140+ protocols, local rules, and control that keeps running when the connection drops.',SG.scalex()),
          'banking.html':('Banking & ATM monitoring | UNiLENZ','What UNiLENZ watches in a bank branch and at an ATM, room by room: 18 points in a branch, 16 at an ATM, on one screen.',SG.banking(CASE['private-bank-branches'])),
          'solar-bess-dg.html':('Solar, BESS & DG optimisation | UNiLENZ','UNiLENZ runs solar, batteries and generators in the cheapest order that keeps the site up.',SG.solar())}
+    T=lambda t,d,b:(t,d,b)
+    SIG.update({
+     'platform.html':T('How UNiLENZ works | UNiLENZ','How UNiLENZ connects enterprise IT and physical infrastructure: devices, SCALE X edge, ScaleData and applications, on one platform.',S2.platform()),
+     'scaledata.html':T('ScaleData platform | UNiLENZ','ScaleData brings OT, enterprise and unstructured data together, tags it with context and runs on private cloud, public cloud or on-premises.',S2.scaledata()),
+     'energy-sustainability.html':T('Energy & sustainability | UNiLENZ','24x7 energy monitoring, optimisation and audit-ready ESG reporting for Scope 1, 2 and 3.',S2.energy()),
+     'buildings-data-centres.html':T('Buildings & data centres | UNiLENZ','BMS, DCIM, EMS, cooling AI and battery health on one data layer and one screen.',S2.bdc()),
+     'safety-security.html':T('Safety & security | UNiLENZ','AI on your existing CCTV, linked to fire, access and intrusion signals. Field-tested on armed-hours battery removal.',S2.safety()),
+     'data-centres.html':T('Data centre monitoring | UNiLENZ','Monitoring for data centres, MSCs, container data centres and smart racks: power, cooling, fire and access.',S2.datacentres()),
+     'retail.html':T('Multi-site retail energy | UNiLENZ','AHU scheduling that follows store hours: 29.9% lower energy at the best store in a live four-store deployment.',S2.retail(CASE['retail-ahu-scheduling'])),
+     'telecom.html':T('Telecom tower monitoring | UNiLENZ','Remote monitoring for tower sites: HVAC, DG, fuel, battery, access and cameras, with fuel theft alerts.',S2.telecom(CASE['tower-company-fuel'])),
+     'enterprise-buildings.html':T('Enterprise building monitoring | UNiLENZ','HVAC, lighting, meters, water, fire, access and CCTV from every floor of every building on one view.',S2.buildings(CASE['tech-park-buildings'])),
+     'airport-energy-billing.html':T('Airport tenant energy billing | UNiLENZ','Prepaid and postpaid tenant metering for airports, with remote cut-off, reinstatement and reconciliation.',S2.airport()),
+     'highway-generators.html':T('Highway generator monitoring | UNiLENZ','Every DG across highway toll plazas on one platform: predictive fuel fills, maintenance and pilferage alerts.',S2.highway()),
+     'battery-ups.html':T('Battery & UPS monitoring | UNiLENZ','Battery-by-battery health scores for every UPS: voltage, impedance and temperature, so you replace only what needs it.',S2.battery()),
+     'command-centre.html':T('24x7 command centre | UNiLENZ','People on watch around the clock with runbooks and remote diagnostics. Under one minute average alert acknowledgement.',S2.command()),
+     'customers.html':T('Customers | UNiLENZ','What changes at sites after UNiLENZ is switched on: less energy, fewer site visits, faster fixes.',S2.customers(cases())),
+     'about.html':T('About 6th Energy | UNiLENZ','6th Energy builds UNiLENZ: its own hardware, edge, data platform and applications, run by a 24x7 command centre.',S2.about())})
     P.update(SIG)
-    TAIL=TAIL.replace('</body>','<script src="sub.js?v=s1"></script>\n</body>',1)
+    TAIL=TAIL.replace('</body>','<script src="sub.js?v=s2"></script>\n</body>',1)
     out=[]
     for f,(title,desc,body) in P.items():
         h=re.sub(r'<title>.*?</title>',f'<title>{esc(title)}</title>',HEAD,count=1,flags=re.S)

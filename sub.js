@@ -37,9 +37,9 @@ $$('[data-wire]').forEach(w=>{
 
 // Banking: floor plan <-> list
 $$('[data-bk]').forEach(w=>{
-  const sec=w.closest('.bk'),tabs=$$('.bk-tog button',sec);
-  const show=k=>{w.dataset.k=k;tabs.forEach(b=>{const o=b.dataset.k===k;b.classList.toggle('on',o);b.setAttribute('aria-selected',o)})};
-  tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.k)));show('branch');
+  const sec=w.closest('.bk'),tabs=sec?$$('.bk-tog button',sec):[];
+  const show=k=>{w.dataset.k=k;$$('[data-plan]',w).forEach(e=>e.classList.toggle('cur',e.dataset.plan===k));tabs.forEach(b=>{const o=b.dataset.k===k;b.classList.toggle('on',o);b.setAttribute('aria-selected',o)})};
+  tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.k)));show(w.dataset.k||'branch');
   const hi=(plan,i,o)=>{$$(`[data-plan="${plan}"] [data-i="${i}"]`,w).forEach(e=>e.classList.toggle('hi',o))};
   $$('[data-plan] [data-i]',w).forEach(e=>{const plan=e.closest('[data-plan]').dataset.plan,i=e.dataset.i;
     ['mouseenter','focus'].forEach(v=>e.addEventListener(v,()=>hi(plan,i,true)));
@@ -55,4 +55,46 @@ $$('[data-sl]').forEach(box=>{
   onView(box,()=>setTimeout(()=>{if(box.dataset.m!=='b'&&!box.dataset.touched)set('b')},2200));
   bs.forEach(b=>b.addEventListener('click',()=>box.dataset.touched=1));
 });
+
+// Generic tabs (also lights up a matching floor in an svg next to it)
+$$('[data-tabs]').forEach(t=>{const bs=$$('.tb-b button',t),ps=$$('.tb-p',t),host=t.parentElement;
+  const set=k=>{bs.forEach(b=>b.classList.toggle('on',b.dataset.t===k));ps.forEach(p=>p.classList.toggle('on',p.dataset.p===k));
+    $$('[data-f]',host).forEach(g=>g.classList.toggle('on',g.dataset.f===k))};
+  bs.forEach(b=>b.addEventListener('click',()=>set(b.dataset.t)));
+  $$('[data-f]',host).forEach(g=>g.addEventListener('click',()=>set(g.dataset.f)));set(bs[0].dataset.t)});
+
+// Stepper: auto-advances until someone clicks
+$$('[data-stp]').forEach(w=>{const bs=$$('.stp-n button',w),ps=$$('.stp-p',w),bar=$('.stp-bar i',w);let i=0,t,man=false;
+  const set=n=>{i=n;bs.forEach((b,k)=>{b.classList.toggle('on',k===n);b.classList.toggle('done',k<n)});ps.forEach((p,k)=>p.classList.toggle('on',k===n));
+    if(bar)bar.style.width=((n+1)/bs.length*100)+'%'};
+  bs.forEach((b,k)=>b.addEventListener('click',()=>{man=true;clearInterval(t);set(k)}));set(0);
+  onView(w,()=>{t=setInterval(()=>{if(!man)set((i+1)%bs.length)},4200)})});
+
+// Switchboard
+$$('[data-sw]').forEach(w=>{const bs=$$('.sw-b button',w),c=$('[data-c]',w);
+  const upd=()=>{const n=bs.filter(b=>b.classList.contains('on')).length;c.textContent=n+(n===1?' application on':' applications on')};
+  bs.forEach(b=>b.addEventListener('click',()=>{b.classList.toggle('on');$(`.sw-g [data-a="${b.dataset.a}"]`,w).classList.toggle('on',b.classList.contains('on'));upd()}));
+  onView(w,()=>{let k=2;const t=setInterval(()=>{if(k>=bs.length||w.dataset.touched){clearInterval(t);return}bs[k].click();k++},700)});
+  w.addEventListener('pointerdown',()=>w.dataset.touched=1,{capture:true})});
+
+// A/B toggles with positioned bars (retail schedule)
+$$('[data-ab]').forEach(box=>{const bs=$$('.sl-tog button',box);
+  const set=m=>{bs.forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+    $$('.gt-t i[data-a]',box).forEach(i=>{const [l,w]=i.dataset[m].split(',');i.style.left=l;i.style.width=w});
+    $$('.sl-read b',box).forEach(b=>b.textContent=b.dataset[m])};
+  bs.forEach(b=>b.addEventListener('click',()=>{box.dataset.touched=1;set(b.dataset.m)}));
+  onView(box,()=>setTimeout(()=>{if(!box.dataset.touched)set('b')},2000))});
+
+// Highway route
+$$('[data-route]').forEach(w=>{const ns=$$('.pz',w),ds=$$('.pz-d',w);
+  const set=k=>{ns.forEach(n=>n.classList.toggle('sel',n.dataset.z===k));ds.forEach(d=>d.classList.toggle('on',d.dataset.z===k))};
+  ns.forEach(n=>{n.addEventListener('click',()=>set(n.dataset.z));n.addEventListener('keydown',e=>{if(e.key==='Enter')set(n.dataset.z)})});set('2')});
+
+// Battery string
+$$('[data-cells]').forEach(w=>{const o=k=>$(`[data-o="${k}"]`,w);
+  const show=c=>{$$('.cl',w).forEach(x=>x.classList.toggle('sel',x===c));o('n').textContent='Battery '+c.dataset.n;o('v').textContent=c.dataset.v+' V';
+    o('z').textContent=c.dataset.z+' mΩ';o('t').textContent=c.dataset.t+' °C';const s=o('s');
+    s.className=c.classList.contains('bad')?'bad':c.classList.contains('mid')?'mid':'';
+    s.textContent=c.classList.contains('bad')?'Replace soon. Impedance is nearly double the string average.':c.classList.contains('mid')?'Watch. Impedance is rising.':'Healthy.'};
+  $$('.cl',w).forEach(c=>{c.addEventListener('mouseenter',()=>show(c));c.addEventListener('click',()=>show(c))});show($('.cl.bad',w))});
 })();
