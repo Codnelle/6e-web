@@ -60,9 +60,34 @@ cs=lambda slug:('Case study',CASE[slug]['title'],f'case-studies/{slug}.html')
 po=lambda slug:('Insight',POST[slug]['title'],f'insights/{slug}.html')
 pg=lambda label,href:('UNiLENZ',label,href)
 
+ROLES=[dict(title='Embedded Systems Engineer, Yocto Linux &amp; kernel',team='Hardware &amp; edge',exp='1–3 years',
+  summary='Build and maintain the custom Linux that runs on our edge devices: Yocto images, BitBake recipes, and kernel patches from silicon vendors and our own hardware team.',
+  sections=[('What you will do',['<b>Yocto BSP development.</b> Design, configure and maintain custom Yocto/OpenEmbedded layers, recipes and configuration.',
+    '<b>Kernel and driver integration.</b> Apply, test and debug kernel patches, device trees and drivers from chip vendors (NXP, TI, ST) and our hardware team.',
+    '<b>Security and maintenance.</b> Track security patches (CVEs) and software updates and bring them into the OS image.',
+    '<b>Tooling and automation.</b> Build CI/CD pipelines that generate, test and deploy OS images.']),
+   ('What you bring',['B.Tech or M.Tech in Electronics &amp; Communication, Computer Science, Embedded Systems, Electrical Engineering or a related field.',
+    '1–3 years in software engineering focused on embedded Linux or firmware.',
+    'Hands-on experience shipping and supporting production embedded Linux products.',
+    'Deep Yocto knowledge: BitBake, metadata, writing .bb and .bbappend recipes, task overrides and layer management.',
+    'Strong C and Python, solid operating-system fundamentals, and shell scripting for automation.']),
+   ('Nice to have',['OTA update frameworks such as Mender, RAUC or SWUpdate.',
+    'Embedded Linux security: Secure Boot, DM-Verity, LUKS encryption.',
+    'Hardware-in-the-loop test rigs with Jenkins or GitLab CI.',
+    'Open-source contributions to the Linux kernel or Yocto layers.',
+    'Containers at the edge: Docker, Balena or Podman.',
+    'Renesas RZ-series devices.'])])]
+def careers():
+    out=''
+    for r in ROLES:
+        sec=''.join(f'<div class="job-s"><h4>{h}</h4><ul>'+''.join(f'<li>{x}</li>' for x in items)+'</ul></div>' for h,items in r['sections'])
+        out+=(f'<details class="job reveal"><summary><div class="job-t"><b>{r["title"]}</b><span>{r["team"]} · {r["exp"]} · Full-time</span></div><i aria-hidden="true">+</i></summary>'
+              f'<div class="job-b"><p class="job-sum">{r["summary"]}</p>{sec}<a class="btn" href="contact.html">Apply for this role</a></div></details>')
+    return f'<section class="pg-sec" id="roles"><h2 class="pg-h reveal">Open roles</h2><div class="jobs">{out}</div></section>'
 def build():
     src=open(os.path.join(R,'index.html')).read()
     head_end=src.index('<section class="hero"');HEAD=src[:head_end]
+    HEAD=re.sub(r'<div id="loader">[^\n]*\n','',HEAD,count=1)
     TAIL=src[src.index('<footer>'):]
     BOOK=section(src,'book')
     tour=section(src,'portfolio')
@@ -80,8 +105,14 @@ def build():
         m=re.findall(r'<b>([^<]*)</b><span>([^<]*)</span></div>',section(src,'solutions'))
         return m[n]
     P={}
+    STACK=[('05','Execute','Command centre, alerts &amp; work orders'),('04','Learn','Rules &amp; AI'),('03','Analyse','ScaleData platform'),('02','Collect','SCALE X intelligent edge'),('01','Sense','6E devices + your equipment')]
+    stack=''.join(f'<div class="stk-l" style="--d:{k}"><i>{n}</i><b>{t}</b><span>{d}</span></div>' for k,(n,t,d) in enumerate(STACK))
+    phero=('<section class="pf-hero"><div class="pf-copy"><span class="eyebrow">Platform</span><h1>One platform, from the machine to the fix.</h1>'
+           '<p>Our own devices, edge gateway, data platform and applications, with a 24x7 command centre on top. Built to work as one, so nothing gets lost between vendors.</p>'
+           '<div class="pf-cta"><a href="contact.html" class="btn">Book a free demo</a><a href="#platform" class="pf-link">Follow one alert through it ↓</a></div></div>'
+           f'<div class="pf-stack" aria-hidden="true">{stack}</div></section>')
     P['platform.html']=('How UNiLENZ works | UNiLENZ','How UNiLENZ senses, collects, analyses, learns and acts across every site, on one platform.',
-        hero('Platform','How UNiLENZ works.',KB['how']['a'])+section(src,'numbers')+section(src,'platform')+tour+qa(['what','ai','bmsdiff','integrate'])+related([pg('SCALE X, the intelligent edge','scale-x.html'),pg('ScaleData, the data platform','scaledata.html'),po('what-is-unified-intelligence')]))
+        phero+section(src,'platform')+tour+section(src,'numbers')+qa(['what','ai','bmsdiff','integrate'])+related([pg('SCALE X, the intelligent edge','scale-x.html'),pg('ScaleData, the data platform','scaledata.html'),po('what-is-unified-intelligence')]))
     P['scale-x.html']=('SCALE X intelligent edge | UNiLENZ','SCALE X is the UNiLENZ edge gateway: local decisions, 140+ protocols, keeps working when the link drops.',
         hero('Platform · Edge','SCALE X keeps every site thinking for itself.',KB['scalex']['a'])+media(chap(2))+qa(['hardware','sensors','integrate','security'])+related([pg('ScaleData, the data platform','scaledata.html'),pg('How UNiLENZ works','platform.html'),po('what-is-unified-intelligence')]))
     P['scaledata.html']=('ScaleData platform | UNiLENZ','ScaleData collects machine data in any format, removes faulty readings and tags every value with its site and asset.',
@@ -113,8 +144,8 @@ def build():
         hero('Customers','What changes after UNiLENZ is switched on.',KB['results']['a'])+section(src,'impact')+section(src,'customers')+qa(['cases','scale','who']))
     P['about.html']=('About 6th Energy | UNiLENZ','6th Energy builds UNiLENZ: its own hardware, data platform and applications for physical infrastructure.',
         hero('Company','About 6th Energy.',KB['company']['a'])+section(src,'presence')+qa(['scale','where','security'],'More about us'))
-    P['careers.html']=('Careers | 6th Energy','Careers at 6th Energy, the team behind UNiLENZ.',
-        hero('Company','Careers at 6th Energy.','We build hardware, a data platform and the applications on top, and we run a 24x7 command centre. Open roles will be listed here.')+'<section class="pg-sec"><div class="pg-note reveal"><p>No roles are listed yet. To be considered for future openings in hardware, software, data or operations, get in touch through the <a href="contact.html">contact page</a>.</p></div></section>')
+    P['careers.html']=('Careers | 6th Energy','Open roles at 6th Energy, the team behind UNiLENZ: hardware, edge software, data platform and 24x7 operations.',
+        hero('Company','Build the systems that run real sites.','We make our own sensors, gateways, data platform and applications, and we run the 24x7 command centre that watches them. Your work ships to equipment in banks, towers, stores and data centres.').replace('<a href="contact.html" class="btn">Book a free demo</a>','<a href="#roles" class="btn">See open roles</a>')+careers())
     P['contact.html']=('Contact | UNiLENZ','Book a free 30-minute call with UNiLENZ engineers, or email sales@6thenergy.com.',
         hero('Company','Talk to an engineer.','A free 30-minute call about your locations and systems. Or write to <a href="mailto:sales@6thenergy.com">sales@6thenergy.com</a>.').replace('<a href="contact.html" class="btn">Book a free demo</a>','')+BOOK+qa(['callwhat','deploy','price'],'Before the call'))
     out=[]
@@ -122,7 +153,7 @@ def build():
         h=re.sub(r'<title>.*?</title>',f'<title>{esc(title)}</title>',HEAD,count=1,flags=re.S)
         h=re.sub(r'<meta name="description" content="[^"]*">',f'<meta name="description" content="{esc(desc)}">',h,count=1)
         h=h.replace('<body>','<body class="subpage">',1)
-        end=BOOK if f!='contact.html' else ''
+        end=BOOK if f not in ('contact.html','careers.html') else ''
         open(os.path.join(R,f),'w').write(h+'<main>'+body+'</main>\n'+end+'\n'+TAIL)
         out.append(f)
     return out

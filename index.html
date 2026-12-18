@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@200;300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=hw58">
+<link rel="stylesheet" href="styles.css?v=hw60">
 </head>
 <body>
 
@@ -312,7 +312,7 @@ function step(){timer=null;if(!vis)return;
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lenis/1.1.13/lenis.min.js"></script>
 <script>
 // loader
-(function(){const L=document.getElementById('loader'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+(function(){const L=document.getElementById('loader'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;if(!L)return;
   const navLogo=document.querySelector('header .logo'),navWm=navLogo&&navLogo.querySelector('.wm'),navBy=navLogo&&navLogo.querySelector('span');
   if(rm||!navWm){setTimeout(()=>L.classList.add('done'),rm?300:1700);return;}
   document.documentElement.classList.add('ldr-pending');
