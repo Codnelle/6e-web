@@ -279,7 +279,7 @@ def _fuel():
     d='M'+' L'.join(f'{X(h):.1f},{Y(v):.1f}' for h,v in pts)
     ax=''.join(f'<text x="{X(h):.0f}" y="{H-8}">{"Day 2 · " if h>=24 else "Day 1 · "}{int(h%24):02d}:00</text>' for h in (2,12,24,36,46))
     ex,ey=X(ev[0]),Y(ev[1])
-    return (f'<svg viewBox="0 0 {W} {H}" class="fu" role="img" aria-label="Diesel level over two days with a sudden drop flagged"><g class="ax">{ax}</g>'
+    return (f'<svg viewBox="0 0 {W} {H}" class="fuel" role="img" aria-label="Diesel level over two days with a sudden drop flagged"><g class="ax">{ax}</g>'
             f'<rect x="{X(18):.0f}" y="20" width="{X(22)-X(18):.0f}" height="{H-50}" class="run"/><rect x="{X(40):.0f}" y="20" width="{X(44)-X(40):.0f}" height="{H-50}" class="run"/>'
             f'<path d="{d}" class="ln"/><circle cx="{ex:.0f}" cy="{ey+30:.0f}" r="7" class="al"/>'
             f'<text x="{ex+14:.0f}" y="{ey+60:.0f}" class="alt">02:30 · 140 L gone, DG off</text><text x="{ex+14:.0f}" y="{ey+80:.0f}" class="alt2">Flagged as possible theft</text>'
@@ -321,7 +321,7 @@ def buildings(case):
 
 # ================================================================ AIRPORT ENERGY BILLING
 def airport():
-    card=('<div class="tn"><div class="tn-h"><b>Tenant 14 · Café, Terminal 1</b><span>Prepaid</span></div><div class="tn-bal"><span>Balance</span><b>₹ 2,340</b></div>'
+    card=('<div class="acard"><div class="tn-h"><b>Tenant 14 · Café, Terminal 1</b><span>Prepaid</span></div><div class="tn-bal"><span>Balance</span><b>₹ 2,340</b></div>'
           '<div class="tn-bar"><i></i></div><div class="tn-r"><span>Today</span><b>86 kWh</b></div><div class="tn-r"><span>Grace period</span><b>48 h</b></div><div class="tn-r"><span>Holiday rule</span><b>On</b></div><em>Sample tenant</em></div>')
     hero=split_hero('','Every tenant metered, billed and settled, without the spreadsheets.',
         'Airports supply power to dozens of shops, lounges and counters. UNiLENZ meters each one, bills them prepaid or postpaid, and can cut off or restore supply remotely, by the rules you set.',
@@ -353,7 +353,7 @@ def highway():
     det=''.join(f'<div class="pz-d{" on" if n==2 else ""}" data-z="{n}"><h4>{a}</h4><div class="pz-g"><div><span>Fuel</span><b>{f}%</b></div><div><span>Run hours since service</span><b>{rh}</b></div><div><span>Next fuel fill</span><b>{nf}</b></div></div>{f"<p class={k}>{note}</p>" if note else "<p>All normal.</p>"}</div>' for n,(a,k,f,rh,nf,note) in enumerate(PLZ))
     hero=split_hero('','Every generator on the highway, fuelled and serviced on time.',
         'Toll plazas sit kilometres apart, each with its own diesel generator. UNiLENZ watches every one from a single platform, predicts when it needs fuel or service, and flags fuel that goes missing.',
-        ('<div class="tn"><div class="tn-h"><b>Toll plaza 5 · DG</b><span class="wn">Service due</span></div><div class="tn-bal"><span>Next fuel fill</span><b>in 12 days</b></div>'
+        ('<div class="acard"><div class="tn-h"><b>Toll plaza 5 · DG</b><span class="wn">Service due</span></div><div class="tn-bal"><span>Next fuel fill</span><b>in 12 days</b></div>'
          '<div class="tn-bar"><i style="width:64%;animation:none"></i></div><div class="tn-r"><span>Fuel</span><b>64%</b></div><div class="tn-r"><span>Run hours since service</span><b>498 of 500</b></div><div class="tn-r"><span>Grid available today</span><b>91%</b></div><em>Sample generator</em></div>'),[('1','platform for scattered DGs'),('24x7','status of every generator'),('Predictive','fuel fills and maintenance'),('Remote','control and configuration')])
     route=sec(head('','Click a plaza.','Status, fuel, run hours and the next fill, for each generator on the route.'),
         f'<div class="rt reveal" data-route>{svg}<div class="pz-ds">{det}</div><em class="sg-note">Illustrative route and readings.</em></div>')
@@ -373,11 +373,11 @@ def battery():
         cells+=f'<button class="cl {k}" data-v="{v:.2f}" data-z="{z:.1f}" data-t="{t:.1f}" data-n="{n+1}"><i style="--h:{min(100,(v-11.8)/1.1*100):.0f}%"></i><span>{n+1}</span></button>'
     hero=split_hero('','Know which battery fails next, before it does.',
         'UPS batteries rarely fail all at once. One cell weakens and takes the string with it. UNiLENZ measures every battery and gives each one a health score, so you replace the weak one, not the whole bank on a calendar.',
-        ('<div class="tn bh"><div class="tn-h"><b>UPS 2 · String A · Battery 17</b><span class="bd">Replace soon</span></div><div class="bh-g"><div><span>Health score</span><b>38</b><i>/100</i></div><div><span>String average</span><b>91</b><i>/100</i></div></div>'
+        ('<div class="acard bh"><div class="tn-h"><b>UPS 2 · String A · Battery 17</b><span class="bd">Replace soon</span></div><div class="bh-g"><div><span>Health score</span><b>38</b><i>/100</i></div><div><span>String average</span><b>91</b><i>/100</i></div></div>'
          '<div class="tn-r"><span>Internal impedance</span><b>7.9 mΩ · string 4.3</b></div><div class="tn-r"><span>Temperature</span><b>34.1 °C · string 27.2</b></div><div class="tn-r"><span>Other 23 batteries</span><b>Healthy, keep in service</b></div><em>Sample reading</em></div>'),
         [('Every','battery measured'),('Wireless','non-intrusive sensors'),('Cloud, on-prem','or edge'),('Deferred','capex')])
     string=sec(head('','One UPS string, battery by battery.','Hover or tap a battery. Voltage, internal impedance and temperature are read at the negative lead of each one.'),
-        f'<div class="cs reveal" data-cells><div class="cells">{cells}</div><div class="cr"><h4 data-o="n">Battery 17</h4><div><span>Voltage</span><b data-o="v">12.08 V</b></div><div><span>Internal impedance</span><b data-o="z">7.9 mΩ</b></div><div><span>Temperature</span><b data-o="t">34.1 °C</b></div><p data-o="s" class="bad">Replace soon. Impedance is nearly double the string average.</p></div></div>'
+        f'<div class="bstr reveal" data-cells><div class="cells">{cells}</div><div class="cr"><h4 data-o="n">Battery 17</h4><div><span>Voltage</span><b data-o="v">12.08 V</b></div><div><span>Internal impedance</span><b data-o="z">7.9 mΩ</b></div><div><span>Temperature</span><b data-o="t">34.1 °C</b></div><p data-o="s" class="bad">Replace soon. Impedance is nearly double the string average.</p></div></div>'
         '<em class="sg-note">Sample string and readings.</em>')
     sc=sec(head('','What goes into the health score.'),'<div class="hs reveal">'+''.join(f'<span style="--w:{w}">{a}</span>' for a,w in [('Cycle count',14),('Depth of discharge',14),('Charge / discharge current',16),('State of charge',12),('Internal impedance',18),('Voltage',14),('Temperature',12)])+'</div>')
     cap=sec(head('','Replace batteries when they need it, not when the calendar says.'),
