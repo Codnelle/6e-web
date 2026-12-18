@@ -6,6 +6,7 @@ _sp=iu.spec_from_file_location('kbm',os.path.join(R,'content','knowledge.py'));_
 KB={e['id']:e for e in _kb.KB}
 from content import POSTS,CASES
 from deckdata import D as DECK
+import signature as SG
 POST={p['slug']:p for p in POSTS};CASE={c['slug']:c for c in CASES}
 esc=lambda s:html.escape(s,quote=True)
 
@@ -194,18 +195,23 @@ def build():
         hero('Company','Build the systems that run real sites.','We make our own sensors, gateways, data platform and applications, and we run the 24x7 command centre that watches them. Your work ships to equipment in banks, towers, stores and data centres.').replace('<a href="contact.html" class="btn">Book a free demo</a>','<a href="#roles" class="btn">See open roles</a>')+careers())
     P['contact.html']=('Contact | UNiLENZ','Book a free 30-minute call with UNiLENZ engineers, or email sales@6thenergy.com.',
         hero('Company','Talk to an engineer.','A free 30-minute call about your locations and systems. Or write to <a href="mailto:sales@6thenergy.com">sales@6thenergy.com</a>.').replace('<a href="contact.html" class="btn">Book a free demo</a>','')+BOOK+qa(['callwhat','deploy','price'],'Before the call'))
+    SIG={'scale-x.html':('SCALE X intelligent edge | UNiLENZ','SCALE X is the UNiLENZ edge gateway: 140+ protocols, local rules, and control that keeps running when the connection drops.',SG.scalex()),
+         'banking.html':('Banking & ATM monitoring | UNiLENZ','What UNiLENZ watches in a bank branch and at an ATM, room by room: 18 points in a branch, 16 at an ATM, on one screen.',SG.banking(CASE['private-bank-branches'])),
+         'solar-bess-dg.html':('Solar, BESS & DG optimisation | UNiLENZ','UNiLENZ runs solar, batteries and generators in the cheapest order that keeps the site up.',SG.solar())}
+    P.update(SIG)
+    TAIL=TAIL.replace('</body>','<script src="sub.js?v=s1"></script>\n</body>',1)
     out=[]
     for f,(title,desc,body) in P.items():
         h=re.sub(r'<title>.*?</title>',f'<title>{esc(title)}</title>',HEAD,count=1,flags=re.S)
         h=re.sub(r'<meta name="description" content="[^"]*">',f'<meta name="description" content="{esc(desc)}">',h,count=1)
         h=h.replace('<body>','<body class="subpage">',1)
-        dk=deck(f)
+        dk=deck(f) if f not in SIG else ''
         if dk:
             dk='<span id="explore"></span>'+dk
             m='<section class="pg-sec"><h2 class="pg-h reveal">'
             q=body.find('<div class="pg-qa">');i=body.rfind('<section',0,q) if q>=0 else body.find(m+'Keep reading')
             body=body[:i]+dk+body[i:] if i>=0 else body+dk
-        end=BOOK if f not in ('contact.html','careers.html') else ''
+        end=BOOK if f not in ('contact.html','careers.html') and f not in SIG else ''
         open(os.path.join(R,f),'w').write(h+'<main>'+body+'</main>\n'+end+'\n'+TAIL)
         out.append(f)
     return out
