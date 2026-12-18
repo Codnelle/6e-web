@@ -42,7 +42,7 @@ ScaleData is our data platform. It ingests readings from machines and business s
 Yes. Rules and AI compare each site with its own history and with similar sites, flag anomalies early, predict failures and recommend the fix. Multimodal sensor fusion keeps alert accuracy at 99%, so teams act on real problems, not noise.
 
 - Also asked as: machine learning; predictive; predict failures; artificial intelligence
-- Follow-ups: What results do customers see?; What does the command centre do?; Book a discovery call
+- Follow-ups: Can your cameras detect intrusions or tampering?; What does the command centre do?; Book a discovery call
 - Source: Deck v23.0
 
 ### Which applications are there?
@@ -92,6 +92,14 @@ You own your data. Deploy on-premises, in a private cloud or a public cloud, wit
 - Also asked as: who owns the data; is my data safe; privacy; compliance; on premises; cloud
 - Follow-ups: Does it integrate with our systems?; How long does deployment take?; Book a discovery call
 - Source: Deck v23.0
+
+### Can your cameras detect intrusions or tampering?
+
+Yes. Edge AI on the camera compares each scene with its last clean frame, so a battery taken from a rack or an object left on a generator during armed hours is flagged on site. The alert reaches our command centre with the before and after pictures side by side, so the engineer sees exactly what changed. It is cross-checked with door, motion and vibration sensors to cut false alarms. 47,000+ cameras are connected to UNiLENZ today.
+
+- Also asked as: cctv; video analytics; camera ai; surveillance; object detection; armed hours; theft
+- Follow-ups: What does the command centre do?; Diesel generator monitoring; Book a discovery call
+- Source: Deck v24.0
 
 ## Results
 
@@ -219,6 +227,14 @@ Solar, battery storage, generators and EV chargers report into the same platform
 - Follow-ups: Can it help with ESG reporting?; How do you cut energy costs?; Book a discovery call
 - Source: Deck v23.0
 
+### Diesel generator monitoring
+
+Generators spread across many sites report into one platform: status, run hours, fuel level and consumption. UNiLENZ predicts refill dates from real usage, raises maintenance alerts from run hours, flags fuel pilferage as it happens and can identify generators that are not working, without anyone visiting the site.
+
+- Also asked as: dg monitoring; genset; diesel generator; fuel theft; fuel pilferage; toll plaza
+- Follow-ups: Telecom tower sites; Can your cameras detect intrusions or tampering?; Book a discovery call
+- Source: Deck v24.0
+
 ### Fire and safety
 
 Heat, smoke and camera signals are fused so only confirmed risks raise an alert, and the command centre responds at once. UNiLENZ has flagged 500+ potential fire incidents early.
@@ -239,11 +255,11 @@ UNiLENZ is built by 6th Energy, with 22+ years running mission-critical operatio
 
 ### How many sites do you run?
 
-45,000+ sites deployed, 500,000+ sensors, 400+ customers in 18 countries. These figures come from our company deck and are being verified before launch; our team can share current references on a call.
+45,000+ sites deployed, 500,000+ sensors and 47,000+ cameras connected, for 400+ customers in 18 countries. Every month the platform processes 50 billion+ data points and analyses 2 million+ events, and it has monitored 1,600+ GWh of energy. These figures come from our company deck and are being verified before launch; our team can share current references on a call.
 
-- Also asked as: how big are you; scale; how many customers; numbers
-- Follow-ups: Do you have case studies?; What results do customers see?; Book a discovery call
-- Source: Deck v23.0
+- Also asked as: how big are you; scale; how many customers; numbers; how much data do you process; data volume
+- Follow-ups: Do you have case studies?; Can your cameras detect intrusions or tampering?; Book a discovery call
+- Source: Deck v24.0
 
 ### Where are you based?
 
