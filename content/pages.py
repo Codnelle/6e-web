@@ -62,7 +62,7 @@ cs=lambda slug:('Case study',CASE[slug]['title'],f'case-studies/{slug}.html')
 po=lambda slug:('Insight',POST[slug]['title'],f'insights/{slug}.html')
 pg=lambda label,href:('UNiLENZ',label,href)
 
-ROLES=[dict(title='Embedded Systems Engineer, Yocto Linux &amp; kernel',team='Hardware &amp; edge',exp='1–3 years',
+ROLES=[dict(slug='careers-embedded-systems-engineer',title='Embedded Systems Engineer, Yocto Linux &amp; kernel',team='Hardware &amp; edge',exp='1–3 years',
   summary='Build and maintain the custom Linux that runs on our edge devices: Yocto images, BitBake recipes, and kernel patches from silicon vendors and our own hardware team.',
   sections=[('What you will do',['<b>Yocto BSP development.</b> Design, configure and maintain custom Yocto/OpenEmbedded layers, recipes and configuration.',
     '<b>Kernel and driver integration.</b> Apply, test and debug kernel patches, device trees and drivers from chip vendors (NXP, TI, ST) and our hardware team.',
@@ -79,12 +79,49 @@ ROLES=[dict(title='Embedded Systems Engineer, Yocto Linux &amp; kernel',team='Ha
     'Open-source contributions to the Linux kernel or Yocto layers.',
     'Containers at the edge: Docker, Balena or Podman.',
     'Renesas RZ-series devices.'])])]
+
+APPLY_TO='kashish.sharma@6thenergy.com'
+def role_page(r):
+    sec=''.join(f'<div class="job-s"><h4>{h}</h4><ul>'+''.join(f'<li>{x}</li>' for x in items)+'</ul></div>' for h,items in r['sections'])
+    plain=html.unescape(r['title'])
+    form=(f'<form class="apf" id="apf" action="https://formsubmit.co/{APPLY_TO}" method="POST" enctype="multipart/form-data">'
+      f'<input type="hidden" name="_subject" value="Job application: {esc(plain)}">'
+      f'<input type="hidden" name="Role" value="{esc(plain)}">'
+      '<input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" id="apnext" value="">'
+      '<input type="text" name="_honey" class="aphp" tabindex="-1" autocomplete="off" aria-hidden="true">'
+      '<label>Full name<input name="Name" required autocomplete="name"></label>'
+      '<label>Email<input name="email" type="email" required autocomplete="email"></label>'
+      '<label>Phone<input name="Phone" type="tel" required autocomplete="tel"></label>'
+      '<label>LinkedIn or GitHub <small>optional</small><input name="Profile" type="url" placeholder="https://"></label>'
+      '<label>Notice period<select name="Notice period" required><option value="">Select</option><option>Immediate</option><option>Up to 30 days</option><option>31–60 days</option><option>61–90 days</option><option>More than 90 days</option></select></label>'
+      '<label>Why this role <small>optional</small><textarea name="Note" rows="3" maxlength="1500"></textarea></label>'
+      '<label class="apfile"><span class="apl">CV / resume</span><input type="file" name="attachment" id="apcv" accept=".pdf,.doc,.docx" required>'
+      '<span class="apdrop"><b id="apfn">Drop your CV here or click to upload</b><small>PDF or Word, up to 5 MB</small></span></label>'
+      '<label class="chk"><input type="checkbox" required> I agree that 6th Energy may store my details and contact me about this and future roles.</label>'
+      '<p class="aperr" id="aperr" role="alert"></p>'
+      '<button class="btn" id="apbtn">Submit application</button></form>'
+      '<div class="apdone" id="apdone" hidden><h3>Thanks, your application is in.</h3><p>Our hiring team will read it and get back to you by email.</p><a class="btn ghost" href="careers.html">See other roles</a></div>')
+    js=("<script>(()=>{const f=document.getElementById('apf');if(!f)return;"
+      "if(new URLSearchParams(location.search).has('sent')){f.hidden=true;document.getElementById('apdone').hidden=false}"
+      "const cv=document.getElementById('apcv'),fn=document.getElementById('apfn'),er=document.getElementById('aperr');"
+      "cv.addEventListener('change',()=>{const x=cv.files[0];er.textContent='';if(!x){fn.textContent='Drop your CV here or click to upload';return}"
+      "if(x.size>5*1024*1024){er.textContent='That file is over 5 MB. Please upload a smaller PDF.';cv.value='';fn.textContent='Drop your CV here or click to upload';return}"
+      "fn.textContent=x.name});"
+      "f.addEventListener('submit',e=>{if(f._honey&&f._honey.value){e.preventDefault();return}"
+      "document.getElementById('apnext').value=location.origin+location.pathname+'?sent=1#apply';"
+      "const b=document.getElementById('apbtn');b.disabled=true;b.textContent='Sending…'})})()</script>")
+    hero_=(f'<section class="sub-hero pg-hero role-hero"><a class="role-back" href="careers.html">← All open roles</a>'
+      f'<h1>{r["title"]}</h1><div class="role-meta"><span>{r["team"]}</span><span>{r["exp"]}</span><span>Full-time</span>{f'<span>{r["loc"]}</span>' if r.get('loc') else ''}</div>'
+      f'<p>{r["summary"]}</p><a href="#apply" class="btn">Apply now</a></section>')
+    body=(hero_+f'<section class="role-wrap"><div class="role-desc">{sec}</div>'
+      f'<aside class="role-apply" id="apply"><h2>Apply for this role</h2><p class="apsub">Takes about two minutes. Your CV goes straight to our hiring team.</p>{form}</aside></section>'+js)
+    return body
 def careers():
     out=''
     for r in ROLES:
         sec=''.join(f'<div class="job-s"><h4>{h}</h4><ul>'+''.join(f'<li>{x}</li>' for x in items)+'</ul></div>' for h,items in r['sections'])
         out+=(f'<details class="job reveal"><summary><div class="job-t"><b>{r["title"]}</b><span>{r["team"]} · {r["exp"]} · Full-time</span></div><i aria-hidden="true">+</i></summary>'
-              f'<div class="job-b"><p class="job-sum">{r["summary"]}</p>{sec}<a class="btn" href="contact.html">Apply for this role</a></div></details>')
+              f'<div class="job-b"><p class="job-sum">{r["summary"]}</p>{sec}<a class="btn" href="{r['slug']}.html#apply">Apply for this role</a> <a class="job-more" href="{r['slug']}.html">Open the role page →</a></div></details>')
     return f'<section class="pg-sec" id="roles"><h2 class="pg-h reveal">Open roles</h2><div class="jobs">{out}</div></section>'
 def _li(items):return ''.join(f'<li><b>{a}</b>{f"<span>{b}</span>" if b else ""}</li>' for a,b in items)
 def deck(f):
@@ -193,6 +230,8 @@ def build():
         hero('Company','About 6th Energy.',KB['company']['a'])+qa(['scale','where','security'],'More about us'))
     P['careers.html']=('Careers | 6th Energy','Open roles at 6th Energy, the team behind UNiLENZ: hardware, edge software, data platform and 24x7 operations.',
         hero('Company','Build the systems that run real sites.','We make our own sensors, gateways, data platform and applications, and we run the 24x7 command centre that watches them. Your work ships to equipment in banks, towers, stores and data centres.').replace('<a href="contact.html" class="btn">Book a free demo</a>','<a href="#roles" class="btn">See open roles</a>')+careers())
+    for r in ROLES:
+        P[r['slug']+'.html']=(html.unescape(r['title'])+' | Careers at 6th Energy',html.unescape(r['summary']),role_page(r))
     P['contact.html']=('Contact | UNiLENZ','Book a free 30-minute call with UNiLENZ engineers, or email sales@6thenergy.com.',
         hero('Company','Talk to an engineer.','A free 30-minute call about your locations and systems. Or write to <a href="mailto:sales@6thenergy.com">sales@6thenergy.com</a>.').replace('<a href="contact.html" class="btn">Book a free demo</a>','')+BOOK+qa(['callwhat','deploy','price'],'Before the call'))
     SIG={'scale-x.html':('SCALE X intelligent edge | UNiLENZ','SCALE X is the UNiLENZ edge gateway: 140+ protocols, local rules, and control that keeps running when the connection drops.',SG.scalex()),
@@ -228,7 +267,7 @@ def build():
             m='<section class="pg-sec"><h2 class="pg-h reveal">'
             q=body.find('<div class="pg-qa">');i=body.rfind('<section',0,q) if q>=0 else body.find(m+'Keep reading')
             body=body[:i]+dk+body[i:] if i>=0 else body+dk
-        end=BOOK if f not in ('contact.html','careers.html') and f not in SIG else ''
+        end=BOOK if f not in ('contact.html','careers.html') and f not in SIG and not f.startswith('careers-') else ''
         open(os.path.join(R,f),'w').write(h+'<main>'+body+'</main>\n'+end+'\n'+TAIL)
         out.append(f)
     return out
