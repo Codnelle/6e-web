@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@200;300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=hw84">
+<link rel="stylesheet" href="styles.css?v=hw85">
 </head>
 <body>
 
@@ -84,15 +84,16 @@
   <div class="pq-stick">
     <div class="pq-txt">
       <div class="pq-ph on" data-ph="0">
-        <p class="pq-lead">Most enterprises have multiple systems, multiple applications and enormous amounts of data.</p>
-        <h2>Yet, very few have a unified view of their entire business.</h2>
-        <p class="pq-tag">Twelve screens. Twelve logins. Nobody sees the whole picture.</p>
+        <h2 class="pq-lines"><span class="on">Most enterprises have multiple systems.</span><span>Multiple applications.</span><span>And enormous amounts of data.</span></h2>
       </div>
       <div class="pq-ph" data-ph="1">
+        <h2 class="pq-big">Yet, very few have a unified view of their <em>entire business.</em></h2>
+      </div>
+      <div class="pq-ph" data-ph="2">
         <p class="pq-us">That&rsquo;s the problem we solve at 6th Energy.</p>
         <h2>We bring together enterprise IT and physical infrastructure, and unify their data.</h2>
       </div>
-      <div class="pq-ph" data-ph="2">
+      <div class="pq-ph" data-ph="3">
         <p class="pq-us">Then we apply intelligence and enable action across the organisation.</p>
         <h2>We call this <b>Unified Intelligence</b>.</h2>
         <a class="pq-more" href="insights/what-is-unified-intelligence.html">What it means →</a>
@@ -633,6 +634,6 @@ addEventListener('scroll',()=>{const pg=page();if(pg.name===last)return;last=pg.
   if(innerWidth<=960){new IntersectionObserver(e=>e[0].isIntersecting?start():stop()).observe(box)}
 })();
 </script>
-<script src="pq.js?v=2"></script>
+<script src="pq.js?v=3"></script>
 </body>
 </html>
