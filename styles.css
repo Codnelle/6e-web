@@ -1920,3 +1920,7 @@ footer .f6{display:block;margin-top:6px}
 .pq.uni .pq-w{border-top-color:var(--accent);background:linear-gradient(180deg,rgba(20,41,138,.55),rgba(13,29,90,.55))}
 .pq.uni .w-zones i.hot{background:rgba(82,213,106,.4)}.pq.uni .w-bats i.lo,.pq.uni .w-net circle.dn{background:var(--accent);fill:var(--accent)}
 .pq-w{transition:border-color .6s,background .6s}
+
+.hero+.pq{margin-top:0}
+.hero+.pq .pq-stick::before{content:"";position:absolute;left:0;right:0;top:0;height:0}
+.hero+.pq{background:linear-gradient(180deg,var(--ink) 0,var(--ink-2) 28vh,var(--ink-2) 100%)}
