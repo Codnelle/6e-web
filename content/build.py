@@ -11,7 +11,7 @@ FOOT=src[src.index('<footer>'):src.index('</footer>')+9]
 def up(s):  # pages live one folder down
     return re.sub(r'(href|src)="(?!https?:|#|mailto:|/)([^"]*)"',lambda m:f'{m.group(1)}="../{m.group(2)}"',s)
 def esc(s):return html.escape(s,quote=True)
-def page(path,title,desc,body,ld,noindex=False,ver='hw87'):
+def page(path,title,desc,body,ld,noindex=False,ver='hw89'):
     canon=BASE+path
     return f'''<!doctype html>
 <html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -41,7 +41,7 @@ for i,p in enumerate(POSTS):
     faq=''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q,a in p['faq'])
     rel=[q for q in POSTS if q is not p][:3]
     relh=''.join(f'<a class="pcard" href="{q["slug"]}.html"><i>{esc(q["tag"])}</i><b>{esc(q["title"])}</b><span>{q["mins"]} min read</span></a>' for q in rel)
-    body=f'''<section class="post-hero"><nav class="crumb"><a href="../index.html">Home</a> / <a href="index.html">Insights</a> / <span>{esc(p["tag"])}</span></nav>
+    body=f'''<section class="post-hero"><nav class="crumb"><a href="../index.html">Home</a> / <a href="index.html">Blog</a> / <span>{esc(p["tag"])}</span></nav>
 <span class="eyebrow">{esc(p["tag"])}</span><h1>{esc(p["title"])}</h1><p class="meta">By the 6th Energy team · {fmt(p["date"])} · {p["mins"]} min read</p></section>
 <article class="post"><div class="answer"><b>The short answer</b><p>{esc(p["answer"])}</p></div>
 {signs}
@@ -54,19 +54,19 @@ for i,p in enumerate(POSTS):
     ld={"@context":"https://schema.org","@graph":[
       {"@type":"Article","headline":p['title'],"description":p['desc'],"datePublished":p['date'],"dateModified":p['date'],"author":ORG,"publisher":ORG,"mainEntityOfPage":BASE+path,"articleSection":p['tag'],"inLanguage":"en-IN"},
       {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in p['faq']]},
-      {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":BASE},{"@type":"ListItem","position":2,"name":"Insights","item":BASE+"insights/"},{"@type":"ListItem","position":3,"name":p['title']}]}]}
-    open(os.path.join(R,path),'w').write(page(path,p['title']+' | UNiLENZ Insights',p['desc'],body,ld))
+      {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":BASE},{"@type":"ListItem","position":2,"name":"Blog","item":BASE+"insights/"},{"@type":"ListItem","position":3,"name":p['title']}]}]}
+    open(os.path.join(R,path),'w').write(page(path,p['title']+' | UNiLENZ Blog',p['desc'],body,ld))
 # ---- insights index
 tags=sorted({p['tag'] for p in POSTS})
 f=POSTS[0]
 cards=''.join(f'<a class="pcard" href="{p["slug"]}.html" data-tag="{esc(p["tag"])}"><i>{esc(p["tag"])}</i><b>{esc(p["title"])}</b><p>{esc(p["desc"])}</p><span>{fmt(p["date"])} · {p["mins"]} min read</span></a>' for p in POSTS[1:])
 chips='<button class="on" data-f="">All</button>'+''.join(f'<button data-f="{esc(t)}">{esc(t)}</button>' for t in tags)
-body=f'''<section class="post-hero list"><span class="eyebrow">Insights</span><h1>Answers for people who run locations.</h1><p class="meta">Practical guides on energy, uptime, safety and security across branches, stores, towers, buildings and data centres.</p></section>
+body=f'''<section class="post-hero list"><span class="eyebrow">Blog</span><h1>The UNiLENZ blog.</h1><p class="meta">Practical guides on energy, uptime, safety and security across branches, stores, towers, buildings and data centres.</p></section>
 <section class="plist"><a class="pfeat" href="{f["slug"]}.html"><i>{esc(f["tag"])} · Featured</i><b>{esc(f["title"])}</b><p>{esc(f["desc"])}</p><span>Read the guide →</span></a>
 <div class="pchips">{chips}</div><div class="pgrid">{cards}</div></section>
 <script>document.querySelectorAll('.pchips button').forEach(b=>b.onclick=()=>{{document.querySelectorAll('.pchips button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.plist .pgrid .pcard').forEach(c=>c.hidden=b.dataset.f&&c.dataset.tag!==b.dataset.f)}})</script>'''
-ld={"@context":"https://schema.org","@type":"Blog","name":"UNiLENZ Insights","url":BASE+"insights/","publisher":ORG,"blogPost":[{"@type":"BlogPosting","headline":p['title'],"url":BASE+f'insights/{p["slug"]}.html',"datePublished":p['date']} for p in POSTS]}
-open(os.path.join(R,'insights/index.html'),'w').write(page('insights/','Insights: energy, uptime and safety across every site | UNiLENZ','Practical guides for multi-site operators: energy waste, fuel theft, water ingress, battery health, BMS vs DCIM vs EMS and more.',body,ld))
+ld={"@context":"https://schema.org","@type":"Blog","name":"UNiLENZ Blog","url":BASE+"insights/","publisher":ORG,"blogPost":[{"@type":"BlogPosting","headline":p['title'],"url":BASE+f'insights/{p["slug"]}.html',"datePublished":p['date']} for p in POSTS]}
+open(os.path.join(R,'insights/index.html'),'w').write(page('insights/','Blog: energy, uptime and safety across every site | UNiLENZ','Practical guides for multi-site operators: energy waste, fuel theft, water ingress, battery health, BMS vs DCIM vs EMS and more.',body,ld))
 urls.insert(0,('insights/',POSTS[0]['date']))
 # ---- case studies (real ones indexed; illustrative ones noindex and labelled)
 def _ctable(c):
