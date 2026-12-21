@@ -19,7 +19,7 @@ function draw(){if(!G)geo();const r=sec.getBoundingClientRect(),tot=sec.offsetHe
     w.style.transform=`translate(${x}px,${y}px) rotate(${rot}deg) scale(${sx},${sy})`;w.style.zIndex=m>.5?2:(i%5)+2});
   frame.style.opacity=cl((p-.42)/.2);frame.style.transform=`scale(${.94+.06*cl((p-.42)/.2)})`;
   sec.classList.toggle('uni',m>.85);
-  const ph=p<.32?0:p<.68?1:2;phs.forEach((e,k)=>e.classList.toggle('on',k===ph));
+  const ph=p<.32?0:p<.68?1:2;phs.forEach((e,k)=>{e.classList.toggle('on',k===ph);e.classList.toggle('past',k<ph)});
   const st=p<.3?0:p<.5?1:p<.68?2:p<.82?3:4;steps.forEach((e,k)=>e.classList.toggle('on',k<st))}
 let q=0;const tick=()=>{q=0;draw()};addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(tick)},{passive:true});
 addEventListener('resize',()=>{G=null;draw()});draw()})();
