@@ -11,7 +11,7 @@ FOOT=src[src.index('<footer>'):src.index('</footer>')+9]
 def up(s):  # pages live one folder down
     return re.sub(r'(href|src)="(?!https?:|#|mailto:|/)([^"]*)"',lambda m:f'{m.group(1)}="../{m.group(2)}"',s)
 def esc(s):return html.escape(s,quote=True)
-def page(path,title,desc,body,ld,noindex=False,ver='hw90'):
+def page(path,title,desc,body,ld,noindex=False,ver='hw91'):
     canon=BASE+path
     return f'''<!doctype html>
 <html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -87,7 +87,7 @@ for c in CASES:
     open(os.path.join(R,path),'w').write(page(path,c['title']+' | UNiLENZ case study',c['who'],body,{"@context":"https://schema.org","@type":"Article","headline":c['title'],"author":ORG,"publisher":ORG},noindex=not c.get('real')))
 cards=''.join(f'<a class="pcard cs" href="{c["slug"]}.html"><i>{esc(c["v"])}{' · Live deployment' if c.get('real') else ' · Illustrative'}</i><b>{esc(c["title"])}</b><div class="cmini">{"".join(f"<span><em>{esc(a)}</em>{esc(b)}</span>" for a,b in c["stats"][:2])}</div><span>Read the case study →</span></a>' for c in CASES)
 body=f'''<section class="post-hero list"><span class="eyebrow">Case studies</span><h1>What changes when every site reports in.</h1><p class="meta">One story per vertical: the problem, what we installed and what it changed.</p></section>
-<section class="plist"><div class="illus"><b>Note.</b> The retail AHU case study is from a live deployment. The others are illustrative placeholders until approved case studies replace them.</div><div class="pgrid">{cards}</div></section>'''
+<section class="plist"><div class="pgrid">{cards}</div></section>'''
 open(os.path.join(R,'case-studies/index.html'),'w').write(page('case-studies/','Case studies | UNiLENZ by 6th Energy','How banks, data centres, retailers, tower companies and building owners run their sites on UNiLENZ.',body,{"@context":"https://schema.org","@type":"CollectionPage","name":"Case studies"},noindex=True))
 # ---- sitemap + robots
 import pages as _pg

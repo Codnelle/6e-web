@@ -1980,3 +1980,4 @@ footer .f6{display:block;margin-top:6px}
 /* tighten case studies -> blog gap */
 #customers.csg{padding-bottom:clamp(36px,4vw,56px)}
 .lm.hblog{padding-top:clamp(36px,4vw,56px)}
+.csg-h h2{font-size:clamp(1.7rem,3.2vw,2.8rem)}
