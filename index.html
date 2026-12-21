@@ -279,7 +279,7 @@
   <div class="db-card">
     <div class="db-head"><span class="db-dot"></span>Next available calls</div>
     <div class="db-slots" id="dbslots"></div>
-    <a href="discovery-call.html" class="btn db-cta" id="dbcta">Book my free call →</a>
+    <a href="discovery-call.html" class="btn db-cta" id="dbcta">Book my free demo →</a>
     <p class="db-trust"><span>Free</span><span>30 minutes</span><span>Online</span></p>
     <p class="db-proof">Trusted by 400+ customers across 18 countries.</p>
   </div>
@@ -555,7 +555,7 @@ addEventListener('scroll',()=>{const pg=page();if(pg.name===last)return;last=pg.
     a.innerHTML='<small>'+c.toLocaleDateString('en-IN',{weekday:'short'})+'</small><b>'+c.getDate()+' '+c.toLocaleDateString('en-IN',{month:'short'})+'</b><span>'+t+' IST</span>';
     a.onmouseenter=()=>{cta.href=a.href;cta.textContent='Book '+c.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})+', '+t+' →'};
     box.appendChild(a)});
-  box.onmouseleave=()=>{cta.href='discovery-call.html';cta.textContent='Book my free call →'};
+  box.onmouseleave=()=>{cta.href='discovery-call.html';cta.textContent='Book my free demo →'};
 })();
 
 /* statement: many locations -> one live view */
