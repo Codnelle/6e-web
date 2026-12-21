@@ -1976,3 +1976,7 @@ footer .f6{display:block;margin-top:6px}
 .apf[hidden],.apdone[hidden]{display:none!important}
 
 .hb-h{margin:16px 0 40px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}.hb-h h2{margin:0}.hb-h a{color:#2c8f3c;font-weight:600;font-size:.9rem;text-decoration:none;white-space:nowrap}.hb-h a:hover{text-decoration:underline}
+
+/* tighten case studies -> blog gap */
+#customers.csg{padding-bottom:clamp(36px,4vw,56px)}
+.lm.hblog{padding-top:clamp(36px,4vw,56px)}
