@@ -205,7 +205,7 @@ For buildings and campuses we work alongside your BMS and cover what it misses: 
 
 ### Airports and tenant billing
 
-At airports we handle tenant-wise energy allocation, prepaid and postpaid billing, remote load cut-off and reconciliation.
+At airports we handle tenant-wise energy allocation, prepaid and postpaid billing, tariffs from the airport’s ERP, payment tracking and reconciliation. Supply is only cut remotely after an authorised person at the airport approves it.
 
 - Also asked as: airport; prepaid metering; tenant energy
 - Follow-ups: How do you cut energy costs?; Does it integrate with our systems?; Book a discovery call

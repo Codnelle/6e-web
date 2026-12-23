@@ -248,7 +248,7 @@ def build():
      'retail.html':T('Multi-site retail energy | UNiLENZ','AHU scheduling that follows store hours: 29.9% lower energy at the best store in a live four-store deployment.',S2.retail(CASE['retail-ahu-scheduling'])),
      'telecom.html':T('Telecom tower monitoring | UNiLENZ','Remote monitoring for tower sites: HVAC, DG, fuel, battery, access and cameras, with fuel theft alerts.',S2.telecom(CASE['tower-company-fuel'])),
      'enterprise-buildings.html':T('Enterprise building monitoring | UNiLENZ','HVAC, lighting, meters, water, fire, access and CCTV from every floor of every building on one view.',S2.buildings(CASE['tech-park-buildings'])),
-     'airport-energy-billing.html':T('Airport tenant energy billing | UNiLENZ','Prepaid and postpaid tenant metering for airports, with remote cut-off, reinstatement and reconciliation.',S2.airport()),
+     'airport-energy-billing.html':T('Airport tenant energy billing | UNiLENZ','Prepaid and postpaid tenant metering for airports: ERP tariffs, invoices, payment tracking, and remote cut-off only after a person approves it.',S2.airport()),
      'highway-generators.html':T('Highway generator monitoring | UNiLENZ','Every DG across highway toll plazas on one platform: predictive fuel fills, maintenance and pilferage alerts.',S2.highway()),
      'battery-ups.html':T('Battery & UPS monitoring | UNiLENZ','Battery-by-battery health scores for every UPS: voltage, impedance and temperature, so you replace only what needs it.',S2.battery()),
      'command-centre.html':T('24x7 command centre | UNiLENZ','People on watch around the clock with runbooks and remote diagnostics. Under one minute average alert acknowledgement.',S2.command()),

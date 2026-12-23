@@ -324,22 +324,42 @@ def airport():
     card=('<div class="acard"><div class="tn-h"><b>Tenant 14 · Café, Terminal 1</b><span>Prepaid</span></div><div class="tn-bal"><span>Balance</span><b>₹ 2,340</b></div>'
           '<div class="tn-bar"><i></i></div><div class="tn-r"><span>Today</span><b>86 kWh</b></div><div class="tn-r"><span>Grace period</span><b>48 h</b></div><div class="tn-r"><span>Holiday rule</span><b>On</b></div><em>Sample tenant</em></div>')
     hero=split_hero('','Every tenant metered, billed and settled, without the spreadsheets.',
-        'Airports supply power to dozens of shops, lounges and counters. UNiLENZ meters each one, bills them prepaid or postpaid, and can cut off or restore supply remotely, by the rules you set.',
-        card,[('Prepaid','and postpaid billing'),('Remote','cut-off and reinstatement'),('Per tenant','metering and allocation'),('All','submeters on one platform')])
-    S=[('Meter','Every tenant has a dedicated meter. Readings arrive live.',100),('Bill','Consumption is charged to the tenant’s account, prepaid or postpaid.',70),
-       ('Warn','A low balance triggers an alert to the tenant.',22),('Grace','A grace period, or holiday rules, keep the lights on while they pay.',6),
-       ('Cut off','If the balance logic says so, supply is cut remotely.',0),('Restore','Once dues are paid or the minimum balance is met, power comes back remotely.',85)]
-    stp=('<div class="stp ap reveal" data-stp><div class="stp-n">'+''.join(f'<button{" class=on" if n==0 else ""} data-s="{n}"><i>{n+1:02d}</i>{a}</button>' for n,(a,b,v) in enumerate(S))+'</div><div class="stp-ps">'+
-         ''.join(f'<div class="stp-p{" on" if n==0 else ""}" data-s="{n}"><h3>{a}</h3><p>{b}</p><div class="apb"><span>Account balance</span><div><i style="width:{v}%" class="{"z" if v==0 else "l" if v<25 else ""}"></i></div><b>{"Supply off" if v==0 else "Supply on"}</b></div></div>' for n,(a,b,v) in enumerate(S))+
+        'Airports supply power to dozens of shops, lounges and counters. UNiLENZ meters each one, applies the tariff from the airport’s ERP, bills them prepaid or postpaid and tracks every payment. Supply is only ever cut after an authorised person at the airport approves it.',
+        card,[('Prepaid','and postpaid billing'),('ERP','tariffs and contract terms'),('Per tenant','metering and invoicing'),('Approval','before any disconnection')])
+    pend='<!-- PENDING: whether this is live, at which airport, and any results [confirm with Dan] -->'
+    # (step, copy, balance %, status text)
+    S=[('Measure','Each tenant’s own meter records what they use.',100,'Supply on'),
+       ('Apply the tariff','The tenant’s rate and contract terms come from the airport’s ERP.',100,'Supply on'),
+       ('Invoice','Charges are calculated and the invoice is generated.',70,'Supply on'),
+       ('Check payment','Prepaid balances and unpaid invoices are tracked.',22,'Supply on'),
+       ('Warn','The tenant gets an email or SMS. Grace periods and holiday rules apply.',6,'Supply on · grace period'),
+       ('Approve','An authorised person at the airport reviews and approves any disconnection.',6,'Supply on · awaiting approval'),
+       ('Continue or cut off','If the tenant pays, supply continues. If not, power is cut remotely, with safety checks, and restored once dues are paid.',0,'Off until dues are paid')]
+    stp=('<div class="stp ap reveal" data-stp><div class="stp-n">'+''.join(f'<button{" class=on" if n==0 else ""} data-s="{n}"><i>{n+1:02d}</i>{a}</button>' for n,(a,b,v,t) in enumerate(S))+'</div><div class="stp-ps">'+
+         ''.join(f'<div class="stp-p{" on" if n==0 else ""}" data-s="{n}"><h3>{a}</h3><p>{b}</p><div class="apb"><span>Account balance</span><div><i style="width:{v}%" class="{"z" if v==0 else "l" if v<25 else ""}"></i></div><b>{t}</b></div></div>' for n,(a,b,v,t) in enumerate(S))+
          '</div><div class="stp-bar"><i></i></div></div>')
-    life=sec(head('','The life of a tenant account.','One workflow, from the meter to the money.'),stp)
+    life=sec(head('','From the meter to the money.','Seven steps, from a tenant’s reading to a paid invoice. Nothing is disconnected without a person’s approval.')+pend,stp)
+    # sample dashboard (figures from the illustrative dashboard in the 6E deck)
+    T=[('Retail',74),('Food and beverage',100),('Duty free',62),('Airlines',41),('Lounges',33),('Offices',22)]
+    bars=''.join(f'<div class="apd-b"><span>{a}</span><div><i style="--w:{w}%"></i></div></div>' for a,w in T)
+    P=[('Paid',72,'p'),('Pending',34,'n'),('Overdue',14,'o'),('Up for disconnection review',8,'x')]
+    tot=sum(v for _,v,_ in P);acc=0;arcs=''
+    for lab,v,k in P:
+        arcs+=f'<circle class="apd-{k}" r="15.9" cx="20" cy="20" pathLength="100" stroke-dasharray="{v/tot*100:.2f} {100-v/tot*100:.2f}" stroke-dashoffset="{-acc/tot*100:.2f}"/>';acc+=v
+    leg=''.join(f'<li><i class="apd-{k}"></i>{a}<b>{v}</b></li>' for a,v,k in P)
+    K=[('Tenants','128'),('Consumption this month','245,320 kWh'),('Invoices generated','128'),('Collected','₹ 1.24 Cr')]
+    kp=''.join(f'<div><span>{a}</span><b>{b}</b></div>' for a,b in K)
+    dash=('<div class="apd reveal"><div class="apd-h"><b>Tenant billing</b><span>Illustrative</span></div>'
+          f'<div class="apd-k">{kp}</div><div class="apd-g"><div><h4>Consumption by tenant type</h4>{bars}</div>'
+          f'<div><h4>Payment status</h4><div class="apd-d"><svg viewBox="0 0 40 40" aria-hidden="true"><circle class="apd-tr" r="15.9" cx="20" cy="20"/>{arcs}</svg><div><b>{tot}</b><span>tenants</span></div></div><ul class="apd-l">{leg}</ul></div></div></div>')
+    db=sec(head('','One screen for operations and finance.','Who uses what, what has been billed and who has paid, across every tenant type.'),dash)
     pp=sec(head('','Prepaid or postpaid. Both on the same platform.'),
-        '<div class="sx-two reveal"><div><h4>Prepaid</h4><p>Tenants top up. The balance runs down with use. Cut-off and reinstatement follow the balance logic, with grace periods and holiday rules.</p></div>'
-        '<div><h4>Postpaid</h4><p>Consumption is billed at the end of the cycle from the tenant’s own meter, reconciled against what the airport bought.</p></div></div>')
+        '<div class="sx-two reveal"><div><h4>Prepaid</h4><p>Tenants top up. The balance runs down with use. A low balance sends a warning, with grace periods and holiday rules. Any cut-off waits for an authorised person to approve it.</p></div>'
+        '<div><h4>Postpaid</h4><p>Consumption is billed at the end of the cycle from the tenant’s own meter, at the tariff in the airport’s ERP, and reconciled against what the airport bought.</p></div></div>')
     rec=sec(head('','Every unit the airport buys, accounted for.'),steps([('Real-time monitoring','Live consumption per tenant.'),('Tenant-wise allocation','Energy distributed and charged correctly.'),
         ('Reconciliation','Supply matched against billing.'),('Existing submeters','Integrated alongside ours, on one platform.')]))
-    return hero+life+pp+rec+cta('Stop chasing tenants for power bills.','Tell us how many tenants and meters you have. We will map the workflow.')+\
-        nxt([('Applications','Energy &amp; sustainability','energy-sustainability.html'),('Platform','ScaleData, the data platform','scaledata.html'),('Use case','Generators across highway tolls','highway-generators.html')])
+    return hero+life+db+pp+rec+cta('Stop chasing tenants for power bills.','Tell us how many tenants and meters you have. We will map the workflow.')+\
+        nxt([('Platform','Business systems','business-systems.html'),('Applications','Energy &amp; sustainability','energy-sustainability.html'),('Platform','ScaleData, the data platform','scaledata.html')])
 
 # ================================================================ HIGHWAY GENERATORS
 PLZ=[('Toll plaza 1','ok',72,214,'14 days',''),('Toll plaza 2','ok',55,188,'9 days',''),('Toll plaza 3','alert',31,240,'Now','140 L dropped with the DG off. Possible theft.'),
