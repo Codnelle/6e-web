@@ -27,7 +27,7 @@ $$('[data-sim]').forEach(box=>{
 // SCALE X: wiring map (curves from each input to the gateway)
 $$('[data-wire]').forEach(w=>{
   const svg=$('.sx-svg',w),core=$('.sx-dev',w);
-  const draw=()=>{const R=w.getBoundingClientRect(),C=core.getBoundingClientRect();if(innerWidth<900){svg.innerHTML='';return}
+  const draw=()=>{const R=w.getBoundingClientRect(),C=core.getBoundingClientRect();if(innerWidth<900&&!w.hasAttribute('data-wire-m')){svg.innerHTML='';return}
     svg.setAttribute('viewBox',`0 0 ${R.width} ${R.height}`);let p='';
     $$('li',w).forEach((li,k)=>{const b=li.getBoundingClientRect(),s=li.dataset.w;let x1,y1,x2,y2,d;
       if(s==='l'){x1=b.right-R.left+6;y1=b.top+b.height/2-R.top;x2=C.left-R.left;y2=C.top+C.height/2-R.top+(y1-(C.top+C.height/2-R.top))*.25;d=`M${x1},${y1} C${(x1+x2)/2},${y1} ${(x1+x2)/2},${y2} ${x2},${y2}`}
@@ -37,6 +37,12 @@ $$('[data-wire]').forEach(w=>{
     svg.innerHTML=p};
   draw();addEventListener('resize',draw);onView(w,()=>{draw();w.classList.add('lit')});
 });
+
+// Business systems: example questions -> where the answer comes from
+$$('[data-bq]').forEach(w=>{const bs=$$('.bq-l button',w),ps=$$('.bq-p',w);
+  const set=k=>{bs.forEach(b=>{const o=b.dataset.q===k;b.classList.toggle('on',o);b.setAttribute('aria-selected',o)});ps.forEach(p=>p.classList.toggle('on',p.dataset.q===k))};
+  bs.forEach((b,i)=>{b.addEventListener('click',()=>set(b.dataset.q));
+    b.addEventListener('keydown',e=>{const d=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;if(d){e.preventDefault();const n=bs[(i+d+bs.length)%bs.length];n.focus();set(n.dataset.q)}})})});
 
 // Banking: floor plan <-> list
 $$('[data-bk]').forEach(w=>{
