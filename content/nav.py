@@ -31,14 +31,14 @@ RACK=('<svg class="mdc-art" viewBox="0 0 120 150" aria-hidden="true"><rect x="22
       +''.join(f'<rect x="30" y="{16+k*17}" width="60" height="11" rx="1.5" class="u"/><circle cx="84" cy="{21.5+k*17}" r="1.6" class="{"al" if k==4 else "ok"}"/>' for k in range(7))
       +'<path d="M8 40h12M8 75h12M100 58h12M100 110h12" class="w"/><circle cx="8" cy="40" r="2.4" class="s"/><circle cx="8" cy="75" r="2.4" class="s"/><circle cx="112" cy="58" r="2.4" class="s"/><circle cx="112" cy="110" r="2.4" class="s"/></svg>')
 
-def _rail(groups,feat,pre,all_link=None):
-    side=''
-    for n,(g,items) in enumerate(groups):
-        links=''.join(f'<a href="{pre}{h}"><b>{a}</b><span>{b}</span></a>' for a,b,h in items)
-        side+=(f'<div class="mr-g{" on" if n==0 else ""}"><button type="button" class="mr-t" aria-expanded="{"true" if n==0 else "false"}">{g}</button>'
-               f'<div class="mr-p"><h5>{g}</h5>{links}</div></div>')
-    foot=f'<a class="mr-all" href="{pre}{all_link[1]}">{all_link[0]}</a>' if all_link else ''
-    return f'<div class="mega"><div class="mcols mrail"><div class="mr-side">{side}</div>{feat}{foot}</div></div>'
+def _links(items,pre):
+    return ''.join(f'<a href="{pre}{h}"><b>{a}</b><span>{b}</span></a>' for a,b,h in items)
+# Everything in a menu is on screen at once: no second level to hover through.
+def _flat(cols,feat,pre,kind,all_link=None):
+    # cols: list of columns, each a list of (heading, items)
+    body=''.join('<div class="mflt-c">'+''.join(f'<div class="mflt-g"><h5>{g}</h5><div class="mflt-l">{_links(i,pre)}</div></div>' for g,i in c)+'</div>' for c in cols)
+    foot=f'<a class="mflt-all" href="{pre}{all_link[1]}">{all_link[0]}</a>' if all_link else ''
+    return f'<div class="mega"><div class="mcols mflt mflt-{kind}">{body}{feat}{foot}</div></div>'
 
 def nav(pre=''):
     mdc=(f'<a href="{pre}data-centres.html#rk" class="feat mf-mdc"><em>Featured</em>{RACK}<b>Micro data centres</b>'
@@ -55,8 +55,8 @@ def nav(pre=''):
          f'<b>UNiLENZ in two minutes</b><span>Banks, towers, stores, data centres, mills and solar.</span></div>')
     res=(f'<div class="mega mres"><div class="mcols"><div class="mres-l"><a href="{pre}insights/index.html"><b>Blog</b><span>Every article, newest first</span></a><a href="{pre}case-studies/index.html"><b>Case studies</b><span>One story per vertical</span></a></div>{vid}</div></div>')
     return ('<nav id="nav"><ul class="mn">\n    '
-            +li('Products',_rail(PRODUCTS,mdc,pre,('All products →','products.html')))+'\n    '
-            +li('Solutions',_rail(SOLUTIONS,case,pre))+'\n    '
+            +li('Products',_flat([[PRODUCTS[0]],[PRODUCTS[1],PRODUCTS[3]],[PRODUCTS[2]]],mdc,pre,'p',('All products →','products.html')))+'\n    '
+            +li('Solutions',_flat([[SOLUTIONS[0]],[SOLUTIONS[1]]],case,pre,'s'))+'\n    '
             +f'<li><a href="{pre}platform.html">How it works</a></li>\n    '
             +li('Resources',res)+'\n    '
             +li('Company',narrow([('About 6th Energy','22+ years, 18 countries','about.html'),('Careers','Join the team','careers.html'),('Contact','Talk to a human','contact.html')]))
