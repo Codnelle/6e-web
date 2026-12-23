@@ -119,7 +119,7 @@ UNiLENZ reads the records in your ERP, sales and finance systems, finds exceptio
 
 ### What is a micro data centre?
 
-A small data centre in a rack or a container. UNiLENZ watches the power, cooling, fire, access and cameras on one screen: 16 points in a smart rack, 15 in a container. See the smart rack or the container.
+A small data centre in a rack or a container. UNiLENZ watches the power, cooling, fire, access and cameras on one screen: 16 points in a smart rack, 15 in a container. See micro data centres.
 
 - Also asked as: micro data centre; micro dc; smart rack; what is a smart rack; container data centre; edge data centre
 - Follow-ups: Data centres; Can I get a datasheet?; Book a free demo

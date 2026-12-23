@@ -90,7 +90,7 @@ def products():
     sums=''.join(f'<p data-l="{k}"><b>{len(p)} points</b> we watch in {"an" if t=="ATM" else "a"} {t if t=="ATM" else t.lower()}, and the product behind each one. <a href="{h}">{pg} →</a></p>' for k,t,p,h,pg in LOC)
     bar=('<div class="pd-bar"><div class="pd-sw" role="group" aria-label="Browse products"><button type="button" class="on" data-m="product" aria-pressed="true">By product</button><button type="button" data-m="location" aria-pressed="false">By location type</button></div>'
          f'<div class="pd-loc" role="group" aria-label="Location type">{chips}</div></div><div class="pd-sum" aria-live="polite">{sums}</div>')
-    mdc=(f'<a class="pd-mdc" id="systems" href="data-centres.html#rk">{RACK}<div><h3>Micro data centres</h3><p>Smart racks and container data centres. Power, cooling, fire, access and cameras, on one screen.</p><span>See micro data centres →</span></div>'
+    mdc=(f'<a class="pd-mdc" id="systems" href="micro-data-centres.html">{RACK}<div><h3>Micro data centres</h3><p>Smart racks and container data centres. Power, cooling, fire, access and cameras, on one screen.</p><span>See micro data centres →</span></div>'
          '<dl><div><dt>16</dt><dd>points in a smart rack</dd></div><div><dt>15</dt><dd>points in a container data centre</dd></div></dl></a><!-- PENDING: whether the micro data centre cabinet is our own product, what is inside it, photo [confirm] -->')
     grp=''
     for gid,t,ct,l,ids in G:
@@ -98,4 +98,4 @@ def products():
     cat=f'<section class="sg-sec pd" data-pd data-mode="product" data-loc="branch">{head("","The full range.","Browse by product, or pick a type of location to see what goes into it.")}{bar}{mdc}{grp}</section>'
     two=sec(head('','Works with the equipment you already run.'),'<div class="sx-two reveal"><div><h4>Existing locations</h4><p>We connect the meters, cameras, generators and controllers already on site, from any maker, and add our own devices where a reading is missing.</p></div><div><h4>New locations</h4><p>Plan our devices in from the start, alongside the brands you prefer.</p></div></div>')
     return hero+cat+two+cta('Tell us what is on your site.','We will tell you what we can connect as it is, and which devices you would need to add.')+\
-        nxt([('Platform','SCALE X, the edge gateway','scale-x.html'),('Industry','Data centres','data-centres.html'),('Service','The 24x7 command centre','command-centre.html')])
+        nxt([('Platform','SCALE X, the edge gateway','scale-x.html'),('Products','Micro data centres','micro-data-centres.html'),('Service','The 24x7 command centre','command-centre.html')])

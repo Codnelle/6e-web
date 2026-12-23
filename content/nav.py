@@ -4,9 +4,9 @@ import glob,os,re
 R=os.path.join(os.path.dirname(__file__),'..')
 CHEV='<svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
 
-PRODUCTS=[('Complete systems',[('Micro data centres','Racks and containers, on one screen','data-centres.html'),
-                               ('Smart racks','Power, cooling, fire and access in one rack','data-centres.html#rk'),
-                               ('Container data centres','The whole container on one screen','data-centres.html#ct')]),
+PRODUCTS=[('Complete systems',[('Micro data centres','Racks and containers, on one screen','micro-data-centres.html'),
+                               ('Smart racks','Power, cooling, fire and access in one rack','smart-racks.html'),
+                               ('Container data centres','The whole container on one screen','container-data-centres.html')]),
           ('Edge &amp; software',[('SCALE X','Edge gateway, 140+ protocols','scale-x.html'),
                                   ('ScaleData','Data platform and app builder','scaledata.html'),
                                   ('UNiLENZ apps','Web and mobile app','platform.html')]),
@@ -36,7 +36,7 @@ def _flat(cols,feat,pre,kind,all_link=None):
     return f'<div class="mega"><div class="mcols mflt mflt-{kind}">{body}{feat}{foot}</div></div>'
 
 def nav(pre=''):
-    mdc=(f'<a href="{pre}data-centres.html#rk" class="feat mf-mdc"><em>Featured</em>{RACK}<b>Micro data centres</b>'
+    mdc=(f'<a href="{pre}micro-data-centres.html" class="feat mf-mdc"><em>Featured</em>{RACK}<b>Micro data centres</b>'
          '<span>Smart racks and container data centres. Power, cooling, fire, access and cameras, on one screen.</span>'
          '<span class="mdc-f">16 points in a smart rack · 15 in a container</span><ins>See micro data centres →</ins></a>')
     case=(f'<a href="{pre}case-studies/retail-ahu-scheduling.html" class="feat mf-case"><em>Live deployment · Retail</em><b>AC that follows store hours</b>'

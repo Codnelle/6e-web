@@ -44,6 +44,19 @@ $$('[data-bq]').forEach(w=>{const bs=$$('.bq-l button',w),ps=$$('.bq-p',w);
   bs.forEach((b,i)=>{b.addEventListener('click',()=>set(b.dataset.q));
     b.addEventListener('keydown',e=>{const d=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;if(d){e.preventDefault();const n=bs[(i+d+bs.length)%bs.length];n.focus();set(n.dataset.q)}})})});
 
+// Smart rack: numbered points and list share one panel
+$$('[data-mdx]').forEach(w=>{const bs=$$('button[data-i]',w),ps=$$('[data-p]',w);
+  bs.forEach(b=>b.addEventListener('click',()=>{const i=b.dataset.i;bs.forEach(x=>x.setAttribute('aria-pressed',x.dataset.i===i));ps.forEach(p=>p.classList.toggle('on',p.dataset.p===i))}))});
+// Container: show one system at a time
+$$('[data-mdxg]').forEach(w=>{const bs=$$('.mdx-tog button',w);
+  bs.forEach(b=>b.addEventListener('click',()=>{const g=b.dataset.g;bs.forEach(x=>{const o=x===b;x.classList.toggle('on',o);x.setAttribute('aria-pressed',o)});$$('.mdx-draw [data-g],.mdx-cl [data-g]',w).forEach(e=>e.classList.toggle('dim',!!g&&e.dataset.g!==g))}))});
+// PUE worked example: 100 kW of IT, 12 kW of other load
+$$('[data-pue]').forEach(w=>{const r=$('input',w),o=k=>$('[data-o='+k+']',w);const f=()=>{const c=+r.value,t=112+c;o('pue').textContent=(t/100).toFixed(2);o('cool').textContent=c+' kW';o('tot').textContent=t+' kW';
+  $('.it',w).style.flexGrow=100;$('.co',w).style.flexGrow=c;$('.ot',w).style.flexGrow=12};r.addEventListener('input',f);f()});
+// Micro data centre: pick an event, the sample screen reacts
+$$('[data-mdsim]').forEach(w=>{const bs=$$('.mdx-ev button',w);bs.forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.e;bs.forEach(x=>{const o=x===b;x.classList.toggle('on',o);x.setAttribute('aria-pressed',o)});
+  $$('[data-t]',w).forEach(t=>{const o=t.dataset.t===k,v=$('b',t);t.classList.toggle('al',o);v.textContent=o?v.dataset.x:v.dataset.n});$$('[data-m]',w).forEach(m=>m.classList.toggle('on',m.dataset.m===k))}))});
+
 // Solutions: filter by type of site
 $$('[data-sln]').forEach(w=>{const bs=$$('.sln-f button',w),n=$('.sln-n',w);
   bs.forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.w;let c=0;bs.forEach(x=>{const o=x===b;x.classList.toggle('on',o);x.setAttribute('aria-pressed',o)});

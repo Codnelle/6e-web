@@ -56,7 +56,7 @@ G=[('energy','Energy, power and machines',[
  ('remote-access','rem','Remote device access','Lets your team open and set up a device at a site without travelling.','Connected devices at every site',[T,B,O],'scale-x.html',''),
  ('oem-service','mob','Digital service for equipment makers','Lets a maker see the units it has installed and plan their service.','The maker’s own equipment, over protocol',[],'','Equipment makers')])]
 SITES=[('Bank branches and ATMs','18 points per branch, 16 per ATM','banking.html'),('Telecom tower sites','Fuel, power, cooling and access','telecom.html'),('Multi-site retail','AC that follows store hours','retail.html'),
- ('Buildings, small to large','Every floor on one screen','enterprise-buildings.html'),('Data centres','Halls, power and cooling','data-centres.html'),('Smart racks','16 points in one rack','data-centres.html#rk'),('Container data centres','15 points in one container','data-centres.html#ct'),
+ ('Buildings, small to large','Every floor on one screen','enterprise-buildings.html'),('Data centres','Halls, power and cooling','data-centres.html'),('Smart racks','16 points in one rack','smart-racks.html'),('Container data centres','15 points in one container','container-data-centres.html'),
  ('Airports','Tenant metering and billing','airport-energy-billing.html'),('Highway tolls','Generators along the route','highway-generators.html'),('Textile mills and plants','Machines, energy and production','#textile')]
 BIZ=['Inventory across locations','Automated reporting','Bank management reports','Sales pipeline','Supply chain','Insurance claims','Pension funds','Management dashboards','Forms and approvals']
 N=sum(len(g[2]) for g in G)
