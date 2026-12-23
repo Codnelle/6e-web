@@ -2169,3 +2169,7 @@ i.apd-p{background:#52d56a}i.apd-n{background:#2f7bff}i.apd-o{background:#ffc35a
 .mega.mres .mcols{grid-template-columns:minmax(0,1fr) 320px;max-width:none}.mres-l{display:flex;flex-direction:column}
 @media(max-width:900px){.mega.mres .mcols{grid-template-columns:1fr}}
 .mcols .mf-vid>b{display:block;margin:10px 0 4px}
+
+/* chat */
+#msgs{position:relative}#sugg button.go{background:var(--accent);border-color:var(--accent);color:var(--ink);font-weight:600}#sugg button.go:hover{color:var(--ink)}#chat button:focus-visible,#chat a:focus-visible,#chat-fab:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+#chat #cin:focus-visible{outline:0}#cform:focus-within{border-top-color:var(--accent)}

@@ -25,7 +25,7 @@ Five steps. Sense: our sensors and your existing equipment. Collect: the SCALE X
 
 SCALE X is our intelligent edge gateway. It runs local decisions at the site, keeps working when the link drops, connects over Wi-Fi, cellular, LoRa and Ethernet, and speaks 140+ protocols including BACnet, Modbus, OPC UA, SNMP and MQTT.
 
-- Also asked as: edge gateway; what is the edge; scale x gateway
+- Also asked as: scale x; edge gateway; what is the edge; scale x gateway
 - Follow-ups: Do I need new hardware?; What is ScaleData?; Is our data secure?
 - Source: Deck v23.0
 
@@ -39,92 +39,172 @@ ScaleData is our data platform. It ingests readings from machines and business s
 
 ### Does it use AI?
 
-Yes. Rules and AI compare each site with its own history and with similar sites, flag anomalies early, predict failures and recommend the fix. Multimodal sensor fusion keeps alert accuracy at 99%, so teams act on real problems, not noise.
+Yes. Rules and AI compare each site with its own history and with similar sites. They flag a reading that starts to drift, predict likely failures and recommend a fix. Readings from different sensors are checked against each other, so your team gets fewer false alarms.
 
 - Also asked as: machine learning; predictive; predict failures; artificial intelligence
-- Follow-ups: Can your cameras detect intrusions or tampering?; What does the command centre do?; Book a discovery call
+- Follow-ups: Can your cameras detect intrusions or tampering?; What does the command centre do?; Book a free demo
 - Source: Deck v23.0
 
 ### Which applications are there?
 
-BMS, EMS and DCIM are the core, with applications for HVAC and cooling AI, battery health, power quality, fire and life safety, access control, CCTV analytics, solar and BESS, EV charging and ESG. You switch them on and configure them, all on one dashboard and one mobile app.
+The main ones are building management (BMS), energy management (EMS) and data centre management (DCIM). Around them: business systems, cooling, battery health, power quality, fire and safety, access control, camera analytics, solar and storage, EV charging and ESG. You switch on what you need. They share one dashboard and one mobile app.
 
-- Also asked as: modules; what applications; features; bms ems dcim
-- Follow-ups: How is it different from a BMS?; UPS and battery monitoring; Book a discovery call
+- Also asked as: modules; what applications; which applications; features; bms ems dcim
+- Follow-ups: What can you do with our business systems?; What products do you make?; Is there a mobile app?
 - Source: Deck v23.0; Portfolio
 
 ### How is it different from a BMS?
 
-A BMS controls one building, a DCIM runs a data centre, an EMS tracks energy. UNiLENZ runs all three on one data layer across every site, works with the systems you already have, and ties every alert to an owner and an action. Read the full comparison.
+A BMS runs one building, a DCIM runs a data centre and an EMS tracks energy. UNiLENZ covers all three across every site and works with the systems you already run, including your BMS. Read the full comparison.
 
 - Also asked as: bms vs dcim vs ems; we already have a bms; difference from dcim; why not just a bms
-- Follow-ups: Do I need new hardware?; Does it integrate with our systems?; Book a discovery call
+- Follow-ups: Do I need new hardware?; Does it integrate with our systems?; Book a free demo
 - Source: Blog: BMS vs DCIM vs EMS
 
 ### Do I need new hardware?
 
-No rip-and-replace. UNiLENZ is vendor neutral and hardware agnostic: it reads the equipment you already have and adds our own sensors (20+ types) only where there are gaps. It works for existing and new sites.
+No. UNiLENZ reads the equipment you already have, from any maker, and we add our own devices only where a reading is missing. New sites can be planned with our devices from the start.
 
 - Also asked as: rip and replace; existing equipment; legacy equipment; any oem; brownfield
-- Follow-ups: How long does deployment take?; What is SCALE X?; Book a discovery call
+- Follow-ups: How long does deployment take?; What is SCALE X?; Book a free demo
 - Source: Deck v23.0
 
-### What hardware do you make?
+### What products do you make?
 
-We build our own hardware in-house: 20+ sensor types (environmental, thermal and electrical), the SCALE X edge gateway, and the controllers that let the platform act on site. That is why the data layer and the hardware fit together.
+We design and build our own: 20+ sensor types, 8 camera types, energy and tenant meters, 7 gateway types, controllers and the SCALE X edge gateway. See every product, or browse by type of location.
 
-- Also asked as: your sensors; own hardware; devices
-- Follow-ups: Do I need new hardware?; What is SCALE X?; How long does deployment take?
+- Also asked as: your sensors; own hardware; devices; what products do you sell; which products; what do you sell; product list; temperature sensors
+- Follow-ups: What is a micro data centre?; Can your cameras detect intrusions or tampering?; Can I get a datasheet?
 - Source: Deck v23.0; Portfolio
 
 ### Does it integrate with our systems?
 
-Yes. ScaleData brings IT and OT together: machine data joins business systems such as ticketing, ERP and asset registers, so an alert can open a work order automatically. Our team maps your stack on a discovery call.
+Yes. ScaleData joins equipment data with business systems such as SAP and other ERPs, ticketing and asset registers, so an alert can open a work order by itself. Tell us what you run and we will map it with you.
 
 - Also asked as: erp integration; api; ticketing; sap; servicenow; connect to our tools
-- Follow-ups: Is our data secure?; How long does deployment take?; Book a discovery call
+- Follow-ups: What can you do with our business systems?; Which protocols do you support?; Book a free demo
 - Source: Deck v23.0
 
 ### Is our data secure?
 
 You own your data. Deploy on-premises, in a private cloud or a public cloud, with role-based access, audit trails and governance suited to regulated industries such as banking.
 
-- Also asked as: who owns the data; is my data safe; privacy; compliance; on premises; cloud
-- Follow-ups: Does it integrate with our systems?; How long does deployment take?; Book a discovery call
+- Also asked as: who owns the data; is my data safe; privacy; is my data private; compliance; on premises; cloud; where is my data stored
+- Follow-ups: Does it integrate with our systems?; How long does deployment take?; Book a free demo
 - Source: Deck v23.0
 
 ### Can your cameras detect intrusions or tampering?
 
-Yes. Edge AI on the camera compares each scene with its last clean frame, so a battery taken from a rack or an object left on a generator during armed hours is flagged on site. The alert reaches our command centre with the before and after pictures side by side, so the engineer sees exactly what changed. It is cross-checked with door, motion and vibration sensors to cut false alarms. 47,000+ cameras are connected to UNiLENZ today.
+Yes. AI cameras spot movement, tampering and objects taken or left behind, and send the picture with the alert. We also make thermal cameras that find hotspots, and an appliance that runs video analytics on cameras you already have. 47,000+ cameras are connected to UNiLENZ today. See the cameras.
 
-- Also asked as: cctv; video analytics; camera ai; surveillance; object detection; armed hours; theft
-- Follow-ups: What does the command centre do?; Diesel generator monitoring; Book a discovery call
+- Also asked as: cctv; video analytics; camera ai; surveillance; object detection; armed hours; theft; thermal cameras; do you make cameras; existing cctv
+- Follow-ups: What does the command centre do?; Fire and safety; Book a free demo
 - Source: Deck v24.0
+
+### What does unifying IT and OT mean?
+
+IT is your business systems: ERP, finance, sales, helpdesk. OT is your equipment: meters, cooling, generators, cameras. They usually sit apart. UNiLENZ joins them, so you can see, for example, what a store sells next to what it costs to run.
+
+- Also asked as: what is ot; what is it and ot; it ot; unify it and ot; operational technology
+- Follow-ups: What can you do with our business systems?; How does it work?; Does it integrate with our systems?
+- Source: Homepage
+
+### What can you do with our business systems?
+
+UNiLENZ reads the records in your ERP, sales and finance systems, finds exceptions and coming deadlines, and starts the next step. Teams use it for stock, automated reports, the sales pipeline, supply chain and approvals. See business systems.
+
+- Also asked as: business systems; erp automation; overdue invoices; purchase orders; approvals; automated reports; inventory; sales pipeline; management reports
+- Follow-ups: Does it integrate with our systems?; What does unifying IT and OT mean?; Book a free demo
+- Source: Business systems page
+
+### What is a micro data centre?
+
+A small data centre in a rack or a container. UNiLENZ watches the power, cooling, fire, access and cameras on one screen: 16 points in a smart rack, 15 in a container. See the smart rack or the container.
+
+- Also asked as: micro data centre; micro dc; smart rack; what is a smart rack; container data centre; edge data centre
+- Follow-ups: Data centres; Can I get a datasheet?; Book a free demo
+- Source: Data centres page
+
+### Which protocols do you support?
+
+140+ protocols, including BACnet, Modbus, OPC UA, SNMP and MQTT. The SCALE X gateway reads them on site. See SCALE X.
+
+- Also asked as: do you support modbus; which protocols; bacnet; modbus; snmp; mqtt; opc ua
+- Follow-ups: What is SCALE X?; Do I need new hardware?; Does it integrate with our systems?
+- Source: Deck v23.0
+
+### What happens if the internet goes down?
+
+The SCALE X gateway at the site keeps reading the equipment and applying your rules, and carries on when the connection returns. It can connect over Wi-Fi, mobile data or Ethernet.
+
+- Also asked as: does it work without internet; work offline; internet goes down; connection drops; no network; poor connectivity
+- Follow-ups: What is SCALE X?; Is our data secure?; Telecom tower sites
+- Source: SCALE X page
+
+### Can you control ACs with no data connection?
+
+Yes. Our infrared controller runs split ACs, cassette units and air handlers that have no data connection, so they can follow the same schedules as the rest of the site. See the controller.
+
+- Also asked as: split ac; old ac; ac with no smart features; infrared; cassette ac; control air conditioners
+- Follow-ups: How do you cut energy costs?; Retail chains; Book a free demo
+- Source: Products page
+
+### Is there a mobile app?
+
+Yes. Alerts, approvals and tasks come through one mobile app, alongside the web dashboard.
+
+- Also asked as: android app; iphone app; phone app; on my phone; mobile app; ios app
+- Follow-ups: Which applications are there?; What does the command centre do?; Book a free demo
+- Source: Deck v23.0
+
+### Do you do access control?
+
+Yes. Door access, keypads and attendance report into the same place as cameras and alarms, so an entry can be checked against the picture. See safety and security.
+
+- Also asked as: access control; door access; attendance; door lock
+- Follow-ups: Can your cameras detect intrusions or tampering?; What does the command centre do?; Book a free demo
+- Source: Safety & security page
+
+### Can you detect water leaks?
+
+Yes. Water sensors in basements, plant rooms and data halls raise an alert at the first sign of a leak. Read about basements.
+
+- Also asked as: water leak; water leak in basement; flooding; water ingress; basement flooding
+- Follow-ups: Commercial buildings; What does the command centre do?; Book a free demo
+- Source: Blog
+
+### Can you measure power quality?
+
+Yes. Our power-quality meters read sags, swells and harmonics as well as use, on mains, solar, generators and panels. See the meters.
+
+- Also asked as: power quality; voltage sags; harmonics; voltage fluctuation; power cuts
+- Follow-ups: How do you cut energy costs?; UPS and battery monitoring; Book a free demo
+- Source: Deck v23.0; Products page
 
 ## Results
 
 ### What results do customers see?
 
-Across deployments: up to 30% lower energy consumption, 40–60% fewer field visits, 35% fewer service calls through predictive maintenance, and alerts acknowledged in under a minute. The figure for your sites depends on where you start, which is exactly what a discovery call works out.
+Across deployments: up to 30% lower energy use, 40–60% fewer field visits, and 35% fewer service calls through predictive maintenance. In one live retail deployment, scheduling the air handlers cut store energy by up to 29.9%. See that case study. What you would save depends on where you start.
 
 - Also asked as: roi; savings; benefits; what can we save; impact
-- Follow-ups: Book a discovery call; How do you cut energy costs?; How do you reduce site visits?
+- Follow-ups: How do you cut energy costs?; Do you have case studies?; Book a free demo
 - Source: Deck v23.0; Impact section
 
 ### How do you cut energy costs?
 
 Most waste is hidden in closed hours: lights and AC left on, timers that drifted, over-cooling at peak. UNiLENZ ranks every site by waste in the first week, then pushes one corrected schedule everywhere and flags any site that drifts. Deployments see up to 30% lower consumption. See how.
 
-- Also asked as: reduce energy bill; energy savings; after hours waste; hvac schedules
-- Follow-ups: Book a discovery call; Can it help with ESG reporting?; Retail chains
+- Also asked as: reduce energy bill; energy savings; after hours waste; hvac schedules; cooling cost; hvac control; lights left on
+- Follow-ups: Book a free demo; Can it help with ESG reporting?; Retail chains
 - Source: Deck v23.0; blog
 
 ### How do you reduce site visits?
 
-Remote diagnostics answer most "is it really broken?" questions without a trip, and when someone does go, they know what to fix and bring the right part. Deployments see 40–60% fewer field visits.
+Most faults can be checked remotely before anyone travels. When someone does go, they know what to fix and bring the right part. Deployments see 40–60% fewer field visits.
 
 - Also asked as: fewer field visits; technician visits; truck rolls
-- Follow-ups: What does the command centre do?; Book a discovery call; What results do customers see?
+- Follow-ups: What does the command centre do?; Book a free demo; What results do customers see?
 - Source: Deck v23.0
 
 ### Can it help with ESG reporting?
@@ -132,25 +212,25 @@ Remote diagnostics answer most "is it really broken?" questions without a trip, 
 Yes. Energy from grid, solar, batteries and generators is measured per site on one platform, so ESG reporting comes from live data, not spreadsheets, and is audit-ready.
 
 - Also asked as: carbon reporting; sustainability; emissions; brsr
-- Follow-ups: How do you cut energy costs?; Solar and battery storage; Book a discovery call
+- Follow-ups: How do you cut energy costs?; Solar and battery storage; Book a free demo
 - Source: Deck v23.0
 
 ## Command centre
 
 ### What does the command centre do?
 
-Our command centre is a team on watch around the clock. They acknowledge alerts in under a minute on average, diagnose remotely, raise the work order and dispatch, so one fault at one site never becomes downtime across your network.
+It is our own team, on watch day and night. They watch alarms, check the readings and cameras, fix what they can remotely, and send a technician when someone has to go. See how it works.
 
-- Also asked as: who watches the alerts; 24x7 monitoring; noc; who responds at night
-- Follow-ups: How fast do you respond?; How do you reduce site visits?; Book a discovery call
+- Also asked as: who watches the alerts; 24x7 monitoring; noc; who responds at night; what happens when an alarm goes off; what happens after an alert
+- Follow-ups: How fast do you respond?; How do you reduce site visits?; Book a free demo
 - Source: Deck v23.0; Command centre
 
 ### How fast do you respond?
 
-Alerts are acknowledged in under a minute on average, 24x7. The runbook starts straight away: remote diagnosis first, then a work order and a technician if needed.
+Someone is on watch at all hours, so an alarm is seen when it happens. The team checks the readings and cameras, tries a remote fix first, and sends a technician if one is needed. We can go through response times for your sites on a call.
 
 - Also asked as: response time; sla; how quickly; acknowledge time
-- Follow-ups: What does the command centre do?; Book a discovery call; What results do customers see?
+- Follow-ups: What does the command centre do?; Book a free demo; What results do customers see?
 - Source: Deck v23.0
 
 ## Industries
@@ -168,7 +248,7 @@ Businesses that run on many locations: banks and ATMs, retail chains, telecom to
 For banks we cover the whole branch on one platform: energy and HVAC control, UPS and battery health, fire, intrusion and panic, and CCTV with video analytics, watched 24x7. UNiLENZ runs autonomous HVAC control in more than 3,000 bank branches. See the branch checklist.
 
 - Also asked as: bank branches; atm monitoring; branch monitoring
-- Follow-ups: Is our data secure?; Book a discovery call; What results do customers see?
+- Follow-ups: Is our data secure?; Book a free demo; What results do customers see?
 - Source: Deck v23.0; blog
 
 ### Retail chains
@@ -176,72 +256,112 @@ For banks we cover the whole branch on one platform: energy and HVAC control, UP
 For retail chains we meter every store against its real opening hours, rank stores by waste, control HVAC and lighting centrally, and flag failing AC units before they hit comfort or sales. In one retail chain, AHU scheduling alone cut store energy by up to 29.9%. See the numbers.
 
 - Also asked as: stores; multi site retail; shops; malls
-- Follow-ups: How do you cut energy costs?; Book a discovery call; How do you reduce site visits?
+- Follow-ups: How do you cut energy costs?; Book a free demo; How do you reduce site visits?
 - Source: Deck v23.0; blog
 
 ### Telecom tower sites
 
-For tower sites we join fuel sensors, generator and power data, gate sensors and cameras, so fuel theft is caught as it happens and refills follow real tank levels. The edge keeps working on poor connectivity. How it works.
+For tower sites we watch power, batteries, generator, fuel, cooling, access and cameras. The fuel sensor knows when the generator is running, so a drop while it is off is flagged as missing fuel. The site keeps working on a poor connection. See a tower site.
 
 - Also asked as: towers; diesel theft; fuel theft; bts
-- Follow-ups: UPS and battery monitoring; How do you reduce site visits?; Book a discovery call
+- Follow-ups: Diesel generator monitoring; UPS and battery monitoring; What happens if the internet goes down?
 - Source: Deck v23.0; blog
 
 ### Data centres
 
-For data centres, MSCs and exchanges we monitor power, cooling, environment, fire safety, intrusion and assets, from DG sets and UPS to racks, on one platform with DCIM built in.
+For data centres, exchanges and server rooms we watch power, cooling, environment, fire safety and access, from generators and UPS down to the rack. See the floor plans.
 
 - Also asked as: colocation; msc; exchange; server rooms; pue
-- Follow-ups: UPS and battery monitoring; Which applications are there?; Book a discovery call
+- Follow-ups: What is a micro data centre?; UPS and battery monitoring; Book a free demo
 - Source: Deck v23.0
 
 ### Commercial buildings
 
-For buildings and campuses we work alongside your BMS and cover what it misses: water ingress, pump failures, lifts, energy per tenant, and after-hours alerts that reach a person in under a minute. Read about water ingress.
+For buildings and campuses we work alongside your BMS and cover cooling, lighting, energy per tenant, water leaks, pumps, lifts, fire and access, on one screen for every building. See it floor by floor.
 
 - Also asked as: offices; tech parks; campus; facility management
-- Follow-ups: How is it different from a BMS?; What does the command centre do?; Book a discovery call
+- Follow-ups: Can you detect water leaks?; Chiller monitoring; Book a free demo
 - Source: Deck v23.0; blog
 
 ### Airports and tenant billing
 
-At airports we handle tenant-wise energy allocation, prepaid and postpaid billing, tariffs from the airport’s ERP, payment tracking and reconciliation. Supply is only cut remotely after an authorised person at the airport approves it.
+We meter each tenant, apply the tariffs from the airport’s ERP, and handle prepaid and postpaid billing, payments and reconciliation. Supply is only cut remotely after an authorised person approves it. See the steps.
 
-- Also asked as: airport; prepaid metering; tenant energy
-- Follow-ups: How do you cut energy costs?; Does it integrate with our systems?; Book a discovery call
+- Also asked as: airport; prepaid metering; tenant energy; tenant meters; cut power to tenants; tenant not paying
+- Follow-ups: How do you cut energy costs?; Does it integrate with our systems?; Book a free demo
 - Source: Deck v23.0
 
 ### UPS and battery monitoring
 
-Our battery health monitoring (BHMS) reads voltage, internal resistance and temperature per battery, for VRLA and lithium-ion, so a weak battery is replaced weeks before it fails under load. Learn more.
+We read the voltage, internal resistance and temperature of each battery, VRLA or lithium-ion, so a weak one is replaced before it fails under load. See the health score.
 
-- Also asked as: battery health; ups monitoring; bhms; lithium ion
-- Follow-ups: Data centres; Telecom tower sites; Book a discovery call
+- Also asked as: battery health; ups monitoring; ups failing; battery replacement; bhms; lithium ion
+- Follow-ups: Data centres; Telecom tower sites; Book a free demo
 - Source: Deck v23.0; blog
 
 ### Solar and battery storage
 
-Solar, battery storage, generators and EV chargers report into the same platform as the rest of the site, so you can see output against forecast and optimise the energy mix.
+Solar, batteries, grid and generators report into one place, so you can see output against forecast and use the cheapest source first. See how a day is planned.
 
-- Also asked as: bess; renewables; solar monitoring; ev charging
-- Follow-ups: Can it help with ESG reporting?; How do you cut energy costs?; Book a discovery call
+- Also asked as: bess; renewables; solar monitoring
+- Follow-ups: EV charger monitoring; Can it help with ESG reporting?; Book a free demo
 - Source: Deck v23.0
 
 ### Diesel generator monitoring
 
-Generators spread across many sites report into one platform: status, run hours, fuel level and consumption. UNiLENZ predicts refill dates from real usage, raises maintenance alerts from run hours, flags fuel pilferage as it happens and can identify generators that are not working, without anyone visiting the site.
+Generators at many sites report into one place: status, run hours, fuel level and consumption. UNiLENZ predicts the next refill from real use, raises service alerts from run hours, and flags missing fuel. See it at highway tolls.
 
-- Also asked as: dg monitoring; genset; diesel generator; fuel theft; fuel pilferage; toll plaza
-- Follow-ups: Telecom tower sites; Can your cameras detect intrusions or tampering?; Book a discovery call
+- Also asked as: dg monitoring; dg sets; reduce diesel; genset; diesel generator; fuel theft; fuel pilferage; stealing fuel; toll plaza
+- Follow-ups: Telecom tower sites; Can your cameras detect intrusions or tampering?; Book a free demo
 - Source: Deck v24.0
 
 ### Fire and safety
 
-Heat, smoke and camera signals are fused so only confirmed risks raise an alert, and the command centre responds at once. UNiLENZ has flagged 500+ potential fire incidents early.
+Smoke, heat and camera readings are checked against each other before an alert goes out, and the command centre responds. UNiLENZ has flagged 500+ potential fire incidents early. See safety and security.
 
-- Also asked as: fire detection; smoke; thermal cameras; early fire warning
-- Follow-ups: What does the command centre do?; Banks and ATMs; Book a discovery call
+- Also asked as: fire detection; smoke; fire alarm; early fire warning
+- Follow-ups: What does the command centre do?; Banks and ATMs; Book a free demo
 - Source: Deck v23.0
+
+### EV charger monitoring
+
+We can watch whether each charger is up, its key readings and the grid energy it uses, over OCPP, Modbus and MQTT. Our router keeps chargers online over mobile data, with site Wi-Fi as backup.
+
+- Also asked as: ev chargers; ev charging; charger offline; chargers keep going offline; charging station
+- Follow-ups: Solar and battery storage; What products do you make?; Book a free demo
+- Source: Website brief, 23 Dec 2026
+
+### Chiller monitoring
+
+We can read the water temperature in and out, filter pressure, compressor and energy use of each chiller, along with the cooling tower and condenser. That shows how hard each one is working and flags faults early.
+
+- Also asked as: chiller efficiency; chiller plant; cooling tower; chiller optimisation
+- Follow-ups: How do you cut energy costs?; Commercial buildings; Book a free demo
+- Source: Website brief, 23 Dec 2026
+
+### Industrial plants and textile mills
+
+For plants and mills we can watch machines, compressors, chillers, energy and idle time, and compare one mill with another. Tell us what runs on your floor and we will show you what we can read.
+
+- Also asked as: textile mill; factory; factories; manufacturing; machine downtime; industrial plant; spinning mill
+- Follow-ups: Chiller monitoring; How do you cut energy costs?; Book a free demo
+- Source: Website brief, 23 Dec 2026
+
+### Hospitals and healthcare
+
+In a hospital we can watch power and backup, cooling, temperature, fire and access, as we do in other buildings. Tell us about your site and we will go through what applies.
+
+- Also asked as: hospital; hospitals; clinic; healthcare
+- Follow-ups: Commercial buildings; UPS and battery monitoring; Book a free demo
+- Source: Deck v23.0; Industries
+
+### My type of location isn’t listed
+
+If it has power, cooling, generators, meters or cameras, we can most likely connect it. Tell us what is on site and we will say what we can read as it is and what we would add.
+
+- Also asked as: warehouse; hotel; hotels; cold storage; school; university; petrol pump; restaurant; railway; port
+- Follow-ups: What products do you make?; Do I need new hardware?; Book a free demo
+- Source: Products page
 
 ## Company
 
@@ -250,57 +370,73 @@ Heat, smoke and camera signals are fused so only confirmed risks raise an alert,
 UNiLENZ is built by 6th Energy, with 22+ years running mission-critical operations and deployments in 18 countries. We build the hardware, the data platform and the applications ourselves.
 
 - Also asked as: about 6th energy; who are you; company; how long have you been around
-- Follow-ups: How many sites do you run?; Where are you based?; Book a discovery call
+- Follow-ups: How many sites do you run?; Where are you based?; Book a free demo
 - Source: Deck v23.0
 
 ### How many sites do you run?
 
-45,000+ sites deployed, 500,000+ sensors and 47,000+ cameras connected, for 400+ customers in 18 countries. Every month the platform processes 50 billion+ data points and analyses 2 million+ events, and it has monitored 1,600+ GWh of energy. These figures come from our company deck and are being verified before launch; our team can share current references on a call.
+45,000+ sites, 500,000+ sensors and 47,000+ cameras connected, for 400+ customers in 18 countries. These are our own company figures, and the team can share references on a call.
 
 - Also asked as: how big are you; scale; how many customers; numbers; how much data do you process; data volume
-- Follow-ups: Do you have case studies?; Can your cameras detect intrusions or tampering?; Book a discovery call
+- Follow-ups: Do you have case studies?; Can your cameras detect intrusions or tampering?; Book a free demo
 - Source: Deck v24.0
 
 ### Where are you based?
 
-6th Energy is built in India and deployed in 18 countries across 4 continents. Tell us where your sites are on a discovery call and we will tell you how we would support them.
+We are built in India and deployed in 18 countries across 4 continents. Tell us where your sites are and we will tell you how we would support them.
 
 - Also asked as: location; office; which countries; do you work in my country; do you operate outside india
-- Follow-ups: Who is behind UNiLENZ?; How long does deployment take?; Book a discovery call
+- Follow-ups: Who is behind UNiLENZ?; How long does deployment take?; Book a free demo
 - Source: Deck v23.0
 
 ### Do you have case studies?
 
-Yes. In a live retail deployment, AHU scheduling cut store energy by 7.5% to 29.9% across four stores, about ₹13 lakh a year projected. Read the case study. More are being prepared, and our team can share references for your industry on a discovery call.
+Yes. In a live retail deployment, AHU scheduling cut store energy by 7.5% to 29.9% across four stores, about ₹13 lakh a year projected. Read the case study. More are being prepared, and our team can share references for your industry on a free demo call.
 
 - Also asked as: references; customer stories; proof; testimonials
-- Follow-ups: Book a discovery call; What results do customers see?; How many sites do you run?
+- Follow-ups: Book a free demo; What results do customers see?; How many sites do you run?
 - Source: AHU case study
+
+### How do I contact you?
+
+Write to sales@6thenergy.com, or book a free demo and pick a time.
+
+- Also asked as: email address; contact number; phone number; mobile number; contact details; email you
+- Follow-ups: Book a free demo; Where are you based?; What happens on the call?
+- Source: Site
+
+### Are you hiring?
+
+Open roles are on the careers page, and you can apply there with your CV.
+
+- Also asked as: jobs; job openings; careers; vacancies; internship; work with you; apply for a job
+- Follow-ups: Who is behind UNiLENZ?; Where are you based?; How do I contact you?
+- Source: Careers page
 
 ## Buying
 
 ### How much does it cost?
 
-Pricing depends on how many sites you run, which applications you switch on and what hardware is already there. On a 30-minute discovery call we size it with you and show the payback against your current costs. Book a discovery call.
+It depends on how many sites you run, which applications you switch on and what equipment is already there. We size it with you on a free 30-minute call. Book a free demo.
 
 - Also asked as: pricing; price; quote; cost; budget; licence
-- Follow-ups: Book a discovery call; How long does deployment take?; What results do customers see?
+- Follow-ups: Book a free demo; How long does deployment take?; What results do customers see?
 - Source: Sales
 
 ### How long does deployment take?
 
-Most programmes start with a pilot on a handful of your sites. Because UNiLENZ reads existing equipment, the first insights, such as after-hours energy waste, usually show up in the first week of data. We plan the rollout with you on a discovery call.
+Most programmes start with a pilot on a handful of your sites. Because UNiLENZ reads existing equipment, the first insights, such as after-hours energy waste, usually show up in the first week of data. We plan the rollout with you on a free demo call.
 
-- Also asked as: implementation time; rollout; how fast can we start; pilot; proof of concept; poc
-- Follow-ups: Book a discovery call; Do I need new hardware?; How much does it cost?
+- Also asked as: implementation time; rollout; how fast can we start; pilot; proof of concept; poc; free trial; how long to install
+- Follow-ups: Book a free demo; Do I need new hardware?; How much does it cost?
 - Source: Site; blog
 
-### Book a discovery call
+### Book a free demo
 
-A discovery call is 30 minutes, free and online. You tell us about the locations you run, we map what UNiLENZ would see and where the savings are, and you leave with next steps. Book a discovery call and pick a time.
+It is a free 30-minute online call. Tell us about the locations you run, and we will show you what UNiLENZ would connect and where to start. Book a free demo and pick a time.
 
-- Also asked as: talk to a human; speak to sales; contact you; demo; request a demo; get in touch; call me
-- Follow-ups: What happens on the call?; How much does it cost?; How long does deployment take?
+- Also asked as: talk to a human; speak to sales; contact you; demo; request a demo; get in touch; call me; talk to a person; talk to sales
+- Follow-ups: What happens on the call?; How much does it cost?; How do I contact you?
 - Source: Site
 
 ### What happens on the call?
@@ -308,13 +444,55 @@ A discovery call is 30 minutes, free and online. You tell us about the locations
 We ask about your sites, equipment and biggest costs, show what UNiLENZ would surface first, and agree whether a pilot makes sense. No preparation needed, though a rough site count and your energy bill help.
 
 - Also asked as: what happens next; after i book; what to expect
-- Follow-ups: Book a discovery call; How long does deployment take?; How much does it cost?
+- Follow-ups: Book a free demo; How long does deployment take?; How much does it cost?
 - Source: Site
 
 ### Do you have guides I can read?
 
-Yes. Our blog has practical guides on energy waste, fuel theft, water ingress, battery health and more: read the blog. Solution briefs are on the resources page.
+Yes. The blog has practical guides on energy, fuel, water leaks and battery health: read the blog.
 
 - Also asked as: blog; articles; resources; whitepaper; brochure; download
-- Follow-ups: Book a discovery call; How do you cut energy costs?; Telecom tower sites
+- Follow-ups: Book a free demo; How do you cut energy costs?; Telecom tower sites
 - Source: Site
+
+### Can I get a datasheet?
+
+Datasheets are not on the site yet. Write to sales@6thenergy.com with the product you are looking at.
+
+- Also asked as: spec sheet; datasheet; data sheet; specifications; technical specs
+- Follow-ups: What products do you make?; What is SCALE X?; Book a free demo
+- Source: Site
+
+### What support do we get after going live?
+
+Our 24x7 command centre can watch your sites after they go live, fix what it can remotely and send a technician when needed. What is covered is agreed with you as part of the proposal.
+
+- Also asked as: after sales support; customer support; maintenance support; technical support
+- Follow-ups: What does the command centre do?; How long does deployment take?; Book a free demo
+- Source: Command centre page
+
+### How do you compare with other companies?
+
+We don’t compare ourselves with other companies here. What we can tell you is that we build the devices, the data platform and the applications ourselves, run a 24x7 command centre, and work with the equipment and systems you already run.
+
+- Also asked as: competitors; alternatives; how are you different; why should we choose you; why 6th energy; better than
+- Follow-ups: Do I need new hardware?; What results do customers see?; Book a free demo
+- Source: Site
+
+## Chat
+
+### Hello
+
+Hello. What would you like to know? You can ask about our products, your type of location, or what it costs.
+
+- Also asked as: hi; hey; hello there; good morning; good afternoon; good evening; namaste
+- Follow-ups: What is UNiLENZ?; What products do you make?; Who is it for?
+- Source: Chat
+
+### Thank you
+
+You’re welcome. If you want to go further, book a free demo.
+
+- Also asked as: thanks; ok thanks; ok thank you; great thanks; bye
+- Follow-ups: Book a free demo; Do you have guides I can read?; How do I contact you?
+- Source: Chat
