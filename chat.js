@@ -38,6 +38,7 @@ const SECTIONS={
  resources:['the blog','Want a quick read?',['resources','energy','battery']],
  book:['Book a free demo','Want to know what the call covers?',['callwhat','price','contact']]};
 const PAGES={
+ 'solutions':['All solutions','Not sure which solution fits?',['solutions','who','products','bizsys']],
  'products':['Products','Looking for a device?',['products','microdc','spec','hardware']],
  'business-systems':['Business systems','Want to connect your ERP?',['bizsys','integrate','itot']],
  'platform':['How it works','Stuck on a step? Ask me.',['how','scalex','scaledata']],

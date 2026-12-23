@@ -6,12 +6,12 @@ _sp=iu.spec_from_file_location('kbm',os.path.join(R,'content','knowledge.py'));_
 KB={e['id']:e for e in _kb.KB}
 from content import POSTS,CASES
 from deckdata import D as DECK
-import signature as SG, signature2 as S2, signature3 as S3, products as PR
+import signature as SG, signature2 as S2, signature3 as S3, products as PR, solutions as SL
 POST={p['slug']:p for p in POSTS};CASE={c['slug']:c for c in CASES}
 esc=lambda s:html.escape(s,quote=True)
 
 # menu label -> page
-NAV={'How it works':'platform.html','Products':'products.html','Business systems':'business-systems.html','SCALE X':'scale-x.html','ScaleData':'scaledata.html',
+NAV={'How it works':'platform.html','Products':'products.html','All solutions →':'solutions.html','Business systems':'business-systems.html','SCALE X':'scale-x.html','ScaleData':'scaledata.html',
  'Energy &amp; sustainability':'energy-sustainability.html','Buildings &amp; data centres':'buildings-data-centres.html',
  'Safety &amp; security':'safety-security.html','Take the portfolio tour':'platform.html',
  'Banking &amp; ATMs':'banking.html','Data centres':'data-centres.html','Multi-site retail':'retail.html',
@@ -186,7 +186,7 @@ def build():
         p=re.search(r'<p>(.*?)</p>',a).group(1);tags=re.findall(r'<li>(.*?)</li>',a)
         return vid,p,tags
     def smore(n):
-        m=re.findall(r'<b>([^<]*)</b><span>([^<]*)</span></div>',section(src,'solutions'))
+        m=re.findall(r'<b>([^<]*)</b><span>([^<]*)</span></(?:div|a)>',section(src,'solutions'))
         return m[n]
     P={}
     STACK=[('05','Execute','Command centre, alerts &amp; work orders'),('04','Learn','Rules &amp; AI'),('03','Analyse','ScaleData platform'),('02','Collect','SCALE X intelligent edge'),('01','Sense','6E devices + your equipment')]
@@ -253,11 +253,12 @@ def build():
      'battery-ups.html':T('Battery & UPS monitoring | UNiLENZ','Battery-by-battery health scores for every UPS: voltage, impedance and temperature, so you replace only what needs it.',S2.battery()),
      'command-centre.html':T('24x7 command centre | UNiLENZ','People on watch around the clock with runbooks and remote diagnostics. Under one minute average alert acknowledgement.',S2.command()),
      'customers.html':T('Customers | UNiLENZ','What changes at sites after UNiLENZ is switched on: less energy, fewer site visits, faster fixes.',S2.customers(cases())),
+     'solutions.html':T('All solutions: energy, fuel, cooling, safety and business systems | UNiLENZ','Every UNiLENZ solution in one place: energy, solar, diesel, chillers, fire, security, EV chargers and business systems, by type of site.',SL.solutions()),
      'products.html':T('Products: sensors, cameras, meters and gateways | UNiLENZ','The sensors, cameras, meters, gateways and software behind UNiLENZ. Browse by product, or by type of location.',PR.products()),
      'business-systems.html':T('Business systems | UNiLENZ','Connect ERP, CRM, HR, finance and procurement to the equipment at every location, so questions about cost, stock or cash get one answer.',S3.business()),
      'about.html':T('About 6th Energy | UNiLENZ','6th Energy builds UNiLENZ: its own hardware, edge, data platform and applications, run by a 24x7 command centre.',S2.about())})
     P.update(SIG)
-    TAIL=TAIL.replace('</body>','<script src="sub.js?v=s7"></script>\n</body>',1)
+    TAIL=TAIL.replace('</body>','<script src="sub.js?v=s9"></script>\n</body>',1)
     out=[]
     for f,(title,desc,body) in P.items():
         h=re.sub(r'<title>.*?</title>',f'<title>{esc(title)}</title>',HEAD,count=1,flags=re.S)

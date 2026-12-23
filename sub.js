@@ -44,6 +44,11 @@ $$('[data-bq]').forEach(w=>{const bs=$$('.bq-l button',w),ps=$$('.bq-p',w);
   bs.forEach((b,i)=>{b.addEventListener('click',()=>set(b.dataset.q));
     b.addEventListener('keydown',e=>{const d=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;if(d){e.preventDefault();const n=bs[(i+d+bs.length)%bs.length];n.focus();set(n.dataset.q)}})})});
 
+// Solutions: filter by type of site
+$$('[data-sln]').forEach(w=>{const bs=$$('.sln-f button',w),n=$('.sln-n',w);
+  bs.forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.w;let c=0;bs.forEach(x=>{const o=x===b;x.classList.toggle('on',o);x.setAttribute('aria-pressed',o)});
+    $$('.sln-c',w).forEach(x=>{const o=!k||x.dataset.w.split(' ').includes(k);x.hidden=!o;if(o)c++});$$('.sln-g',w).forEach(g=>g.hidden=!$('.sln-c:not([hidden])',g));n.textContent=k?c+' solutions used at '+b.textContent.replace(/^(?!ATM)./,c=>c.toLowerCase())+'.':''}))});
+
 // Products: browse by product or by location type
 $$('[data-pd]').forEach(w=>{const ms=$$('.pd-sw button',w),ls=$$('.pd-loc button',w);
   const upd=()=>{const m=w.dataset.mode,l=w.dataset.loc;

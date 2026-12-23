@@ -325,7 +325,7 @@ Smoke, heat and camera readings are checked against each other before an alert g
 
 ### EV charger monitoring
 
-We can watch whether each charger is up, its key readings and the grid energy it uses, over OCPP, Modbus and MQTT. Our router keeps chargers online over mobile data, with site Wi-Fi as backup.
+We can watch whether each charger is up, its key readings and the grid energy it uses, over OCPP, Modbus and MQTT. Our router keeps chargers online over mobile data, with site Wi-Fi as backup. See EV chargers.
 
 - Also asked as: ev chargers; ev charging; charger offline; chargers keep going offline; charging station
 - Follow-ups: Solar and battery storage; What products do you make?; Book a free demo
@@ -333,7 +333,7 @@ We can watch whether each charger is up, its key readings and the grid energy it
 
 ### Chiller monitoring
 
-We can read the water temperature in and out, filter pressure, compressor and energy use of each chiller, along with the cooling tower and condenser. That shows how hard each one is working and flags faults early.
+We can read the water temperature in and out, filter pressure, compressor and energy use of each chiller, along with the cooling tower and condenser. That shows how hard each one is working and flags faults early. See chiller monitoring.
 
 - Also asked as: chiller efficiency; chiller plant; cooling tower; chiller optimisation
 - Follow-ups: How do you cut energy costs?; Commercial buildings; Book a free demo
@@ -341,7 +341,7 @@ We can read the water temperature in and out, filter pressure, compressor and en
 
 ### Industrial plants and textile mills
 
-For plants and mills we can watch machines, compressors, chillers, energy and idle time, and compare one mill with another. Tell us what runs on your floor and we will show you what we can read.
+For plants and mills we can watch machines, compressors, chillers, energy and idle time, and compare one mill with another. Tell us what runs on your floor and we will show you what we can read. See mill monitoring.
 
 - Also asked as: textile mill; factory; factories; manufacturing; machine downtime; industrial plant; spinning mill
 - Follow-ups: Chiller monitoring; How do you cut energy costs?; Book a free demo
@@ -359,9 +359,41 @@ In a hospital we can watch power and backup, cooling, temperature, fire and acce
 
 If it has power, cooling, generators, meters or cameras, we can most likely connect it. Tell us what is on site and we will say what we can read as it is and what we would add.
 
-- Also asked as: warehouse; hotel; hotels; cold storage; school; university; petrol pump; restaurant; railway; port
+- Also asked as: warehouse; hotel; hotels; school; university; petrol pump; restaurant; railway; port
 - Follow-ups: What products do you make?; Do I need new hardware?; Book a free demo
 - Source: Products page
+
+### What solutions do you have?
+
+Solutions for energy, solar, batteries, diesel and generators, cooling and chillers, fire, security, cabinets, EV chargers and business systems. See all of them, or filter by your type of site.
+
+- Also asked as: all solutions; list of solutions; which solutions; use cases; what can you monitor
+- Follow-ups: What products do you make?; Who is it for?; Book a free demo
+- Source: Deck v24.0, slides 6, 28 and 29
+
+### Can you monitor an ATS?
+
+Yes. We read the automatic transfer switch, so you can see whether a site is on mains or on generator, and when it changed over. See ATS monitoring.
+
+- Also asked as: ats; ats monitoring; automatic transfer switch; changeover
+- Follow-ups: Diesel generator monitoring; Can you measure power quality?; Book a free demo
+- Source: Deck v24.0, slide 28
+
+### What is the smart mini grid?
+
+It shares the load at a site between solar, battery, grid and generator, and accounts for what each one supplied. It is used at telecom towers. See the smart mini grid.
+
+- Also asked as: mini grid; microgrid; micro grid; energy control; hybrid power
+- Follow-ups: Solar and battery storage; Diesel generator monitoring; Book a free demo
+- Source: Deck v24.0, slides 28 and 41
+
+### Temperature and cold room monitoring
+
+We watch temperature and humidity in branches, data centres, labs and cold rooms, and alert when a room drifts out of its limits. See temperature monitoring.
+
+- Also asked as: temperature monitoring; cold room; cold storage; cold rooms; lab temperature
+- Follow-ups: Chiller monitoring; What products do you make?; Book a free demo
+- Source: Deck v24.0, slides 28 and 29
 
 ## Company
 
