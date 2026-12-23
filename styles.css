@@ -2019,3 +2019,6 @@ footer .f6{display:block;margin-top:6px}
 .pq-dr.res{display:none;color:var(--accent)}.pq.act .pq-dr.res{display:block}.pq.act .pq-dr.fz{display:none}
 @media(max-width:900px){.pq-hub{column-gap:8px;padding:0 8px}.pq-evt{white-space:normal;line-height:1.2}}
 @media(max-width:900px){.pq.ot .pq-w.it .pq-wb{opacity:0}.pq.ot .pq-w.it .pq-wt u,.pq.ot .pq-w.it .w-al{display:none}.pq-dev{padding:3px 4px;gap:1px}.pq-dev svg{max-height:62%}.pq-dr{display:none}.pq.act .pq-dr.res{display:block;font-size:.5rem}}
+
+/* hero: key phrases heavier */
+.hero h1 em{font-weight:500}
