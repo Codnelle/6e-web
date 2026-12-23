@@ -50,11 +50,15 @@ def nav(pre=''):
           '<span class="mfc-ft">4 stores · 41 AHUs · <ins>Read the case study →</ins></span></a>')
     li=lambda label,body:f'<li class="has"><button class="nb" aria-expanded="false">{label} {CHEV}</button>\n      {body}</li>'
     narrow=lambda items:'<div class="mega narrow"><div class="mcols one">'+''.join(f'<a href="{pre}{h}"><b>{a}</b><span>{b}</span></a>' for a,b,h in items)+'</div></div>'
+    # explainer film: the page's own lightbox script picks up .vph[data-explainer]
+    vid=(f'<div class="feat mf-vid"><div class="vph sm" data-label="UNiLENZ in two minutes" data-src="{pre}videos/explainers/unilenz-explainer.mp4" data-poster="{pre}videos/explainers/unilenz-poster.jpg" data-explainer="1" data-dur="2:12"></div>'
+         f'<b>UNiLENZ in two minutes</b><span>Banks, towers, stores, data centres, mills and solar.</span></div>')
+    res=(f'<div class="mega mres"><div class="mcols"><div class="mres-l"><a href="{pre}insights/index.html"><b>Blog</b><span>Every article, newest first</span></a><a href="{pre}case-studies/index.html"><b>Case studies</b><span>One story per vertical</span></a></div>{vid}</div></div>')
     return ('<nav id="nav"><ul class="mn">\n    '
             +li('Products',_rail(PRODUCTS,mdc,pre,('All products →','products.html')))+'\n    '
             +li('Solutions',_rail(SOLUTIONS,case,pre))+'\n    '
             +f'<li><a href="{pre}platform.html">How it works</a></li>\n    '
-            +li('Resources',narrow([('Blog','Every article, newest first','insights/index.html'),('Case studies','One story per vertical','case-studies/index.html')]))+'\n    '
+            +li('Resources',res)+'\n    '
             +li('Company',narrow([('About 6th Energy','22+ years, 18 countries','about.html'),('Careers','Join the team','careers.html'),('Contact','Talk to a human','contact.html')]))
             +'\n  </ul></nav>')
 

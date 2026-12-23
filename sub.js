@@ -44,6 +44,16 @@ $$('[data-bq]').forEach(w=>{const bs=$$('.bq-l button',w),ps=$$('.bq-p',w);
   bs.forEach((b,i)=>{b.addEventListener('click',()=>set(b.dataset.q));
     b.addEventListener('keydown',e=>{const d=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;if(d){e.preventDefault();const n=bs[(i+d+bs.length)%bs.length];n.focus();set(n.dataset.q)}})})});
 
+// Products: browse by product or by location type
+$$('[data-pd]').forEach(w=>{const ms=$$('.pd-sw button',w),ls=$$('.pd-loc button',w);
+  const upd=()=>{const m=w.dataset.mode,l=w.dataset.loc;
+    ms.forEach(b=>{const o=b.dataset.m===m;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});
+    ls.forEach(b=>{const o=b.dataset.l===l;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});
+    $$('.pd-sum p',w).forEach(p=>p.classList.toggle('on',p.dataset.l===l));
+    $$('.pd-c',w).forEach(c=>{let hit=false;$$('.pd-u',c).forEach(u=>{const o=u.dataset.l===l;u.classList.toggle('on',o);hit=hit||o});c.classList.toggle('off',m==='location'&&!hit)});
+    $$('.pd-g',w).forEach(g=>g.classList.toggle('none',m==='location'&&!$('.pd-c:not(.off)',g)))};
+  ms.forEach(b=>b.addEventListener('click',()=>{w.dataset.mode=b.dataset.m;upd()}));ls.forEach(b=>b.addEventListener('click',()=>{w.dataset.loc=b.dataset.l;upd()}));upd()});
+
 // Banking: floor plan <-> list
 $$('[data-bk]').forEach(w=>{
   const sec=w.closest('.bk'),tabs=sec?$$('.bk-tog button',sec):[];

@@ -9,9 +9,9 @@ src=open(os.path.join(R,'resources.html')).read()
 HEAD_END=src.index('<section class="sub-hero">');HEADER=src[src.index('<div id="bar">'):HEAD_END]
 FOOT=src[src.index('<footer>'):src.index('</footer>')+9]
 def up(s):  # pages live one folder down
-    return re.sub(r'(href|src)="(?!https?:|#|mailto:|/)([^"]*)"',lambda m:f'{m.group(1)}="../{m.group(2)}"',s)
+    return re.sub(r'(href|src|data-poster)="(?!https?:|#|mailto:|/)([^"]*)"',lambda m:f'{m.group(1)}="../{m.group(2)}"',s)
 def esc(s):return html.escape(s,quote=True)
-def page(path,title,desc,body,ld,noindex=False,ver='hw101'):
+def page(path,title,desc,body,ld,noindex=False,ver='hw104'):
     canon=BASE+path
     return f'''<!doctype html>
 <html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -83,7 +83,7 @@ for c in CASES:
 <span class="eyebrow">{esc(c["v"])} · Case study</span><h1>{esc(c["title"])}</h1><p class="meta">{esc(c["who"])}</p></section>
 <article class="post">{'' if c.get('real') else NOTE}<div class="cstats">{stats}</div>
 <h2>The challenge</h2><p>{esc(c["challenge"])}</p><h2>What we did</h2><p>{esc(c["solution"])}</p><h2>The result</h2><p>{esc(c["result"])}</p>{_ctable(c)}
-<div class="post-cta"><div><b>Running something similar?</b><span>Start with a proof of concept on a handful of your sites.</span></div><a href="../discovery-call.html" class="btn">Book a discovery call →</a></div></article>'''
+<div class="post-cta"><div><b>Running something similar?</b><span>Start with a proof of concept on a handful of your sites.</span></div><a href="../discovery-call.html" class="btn">Book a free demo →</a></div></article>'''
     open(os.path.join(R,path),'w').write(page(path,c['title']+' | UNiLENZ case study',c['who'],body,{"@context":"https://schema.org","@type":"Article","headline":c['title'],"author":ORG,"publisher":ORG},noindex=not c.get('real')))
 cards=''.join(f'<a class="pcard cs" href="{c["slug"]}.html"><i>{esc(c["v"])}{' · Live deployment' if c.get('real') else ' · Illustrative'}</i><b>{esc(c["title"])}</b><div class="cmini">{"".join(f"<span><em>{esc(a)}</em>{esc(b)}</span>" for a,b in c["stats"][:2])}</div><span>Read the case study →</span></a>' for c in CASES)
 body=f'''<section class="post-hero list"><span class="eyebrow">Case studies</span><h1>What changes when every site reports in.</h1><p class="meta">One story per vertical: the problem, what we installed and what it changed.</p></section>

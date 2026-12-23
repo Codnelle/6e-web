@@ -243,6 +243,7 @@ def datacentres():
         nxt([('Applications','Buildings &amp; data centres','buildings-data-centres.html'),('Use case','Battery &amp; UPS monitoring','battery-ups.html'),('Insight','UPS battery health monitoring','insights/ups-battery-health-monitoring.html')])
 
 # ================================================================ RETAIL
+STORE_WATCH=['Energy','HVAC control','Temperature and humidity','Door and shutter','Motion and occupancy','Smoke','Intrusion','Cameras and analytics','Signage control','UPS, battery and generator','3-in-1 vibration','Third-party devices']
 def retail(case):
     st=case['stats']
     big=(f'<a class="bigc" href="case-studies/{case["slug"]}.html"><b>{st[0][0]}</b><span>{st[0][1]}</span><div class="bigc-r"><div><b>{st[1][0]}</b><span>{st[1][1]}</span></div><div><b>{st[2][0]}</b><span>{st[2][1]}</span></div></div>'
@@ -261,7 +262,7 @@ def retail(case):
     p=sec(head('','How it decides.'),pipe([('What it reads',['HVAC and lighting','Energy meters','Occupancy','Store operations','Sales','Weather','Facility tickets']),
         ('What it works out',['Consumption by store, zone and equipment','Links to occupancy, sales, weather and hours','Inefficient patterns and setpoint drift','Demand forecast and the best schedule']),
         ('What it does',['Adjusts HVAC and lighting schedules and setpoints','Turns off non-critical equipment when the store is quiet','Raises a work order for abnormal consumption','Gives store managers clear recommendations'])]))
-    mon=sec(head('','What else we watch in a store.'),'<div class="sx-conn reveal" style="margin-top:0;border:0;padding:0"><div>'+''.join(f'<span>{x}</span>' for x in ['Energy','HVAC control','Temperature and humidity','Door and shutter','Motion and occupancy','Smoke','Intrusion','Cameras and analytics','Signage control','UPS, battery and generator','3-in-1 vibration','Third-party devices'])+'</div></div>')
+    mon=sec(head('','What else we watch in a store.'),'<div class="sx-conn reveal" style="margin-top:0;border:0;padding:0"><div>'+''.join(f'<span>{x}</span>' for x in STORE_WATCH)+'</div></div>')
     return hero+gant+p+mon+cta('Find the AC hours your stores are paying for.','Start with a handful of stores. We schedule them and report the difference.')+\
         nxt([('Insight','Cutting after-hours energy in retail stores','insights/cut-after-hours-energy-retail-stores.html'),('Applications','Energy &amp; sustainability','energy-sustainability.html'),('Industry','Banking &amp; ATMs','banking.html')])
 
