@@ -1,0 +1,69 @@
+# The site menu. Run: python3 content/nav.py  (rewrites <nav id="nav"> on every page, then run content/build.py)
+# Products = things a customer can buy on their own (horizontal). Solutions = a whole problem solved (vertical).
+import glob,os,re
+R=os.path.join(os.path.dirname(__file__),'..')
+CHEV='<svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
+
+PRODUCTS=[('Complete systems',[('Micro data centres','Racks and containers, on one screen','data-centres.html'),
+                               ('Smart racks','Power, cooling, fire and access in one rack','data-centres.html#rk'),
+                               ('Container data centres','The whole container on one screen','data-centres.html#ct')]),
+          ('Edge &amp; software',[('SCALE X','Edge gateway, 140+ protocols','scale-x.html'),
+                                  ('ScaleData','Data platform and app builder','scaledata.html'),
+                                  ('UNiLENZ apps','Web and mobile app','platform.html')]),
+          ('Devices',[('Sensors','20+ types','products.html#sensors'),('Cameras','AI and thermal cameras','products.html#cameras'),
+                      ('Meters','Energy, power quality and tenant meters','products.html#meters'),('Gateways and controllers','Connect and control equipment on site','products.html#gateways')]),
+          ('Managed service',[('Command centre','People on watch, 24x7','command-centre.html')])]
+SOLUTIONS=[('By application',[('Business systems','ERP, finance, sales and reporting','business-systems.html'),
+                              ('Energy &amp; sustainability','EMS, solar, BESS, ESG reporting','energy-sustainability.html'),
+                              ('Buildings &amp; data centres','BMS, DCIM, HVAC and cooling','buildings-data-centres.html'),
+                              ('Safety &amp; security','Fire, access control, CCTV analytics','safety-security.html'),
+                              ('Solar, BESS &amp; DG optimisation','Cheapest source first, diesel last','solar-bess-dg.html'),
+                              ('Battery &amp; UPS monitoring','A health score for every battery','battery-ups.html')]),
+           ('By industry',[('Banking &amp; ATMs','18 points per branch, 16 per ATM','banking.html'),
+                           ('Data centres','Halls, containers and smart racks','data-centres.html'),
+                           ('Multi-site retail','AC that follows store hours','retail.html'),
+                           ('Telecom tower sites','Fuel, power and access, remotely','telecom.html'),
+                           ('Enterprise buildings','Every floor on one view','enterprise-buildings.html'),
+                           ('Prepaid &amp; postpaid energy at airports','Tenant metering and billing','airport-energy-billing.html'),
+                           ('Generators across highway tolls','Fuel fills and service, predicted','highway-generators.html')])]
+
+RACK=('<svg class="mdc-art" viewBox="0 0 120 150" aria-hidden="true"><rect x="22" y="6" width="76" height="138" rx="4"/>'
+      +''.join(f'<rect x="30" y="{16+k*17}" width="60" height="11" rx="1.5" class="u"/><circle cx="84" cy="{21.5+k*17}" r="1.6" class="{"al" if k==4 else "ok"}"/>' for k in range(7))
+      +'<path d="M8 40h12M8 75h12M100 58h12M100 110h12" class="w"/><circle cx="8" cy="40" r="2.4" class="s"/><circle cx="8" cy="75" r="2.4" class="s"/><circle cx="112" cy="58" r="2.4" class="s"/><circle cx="112" cy="110" r="2.4" class="s"/></svg>')
+
+def _rail(groups,feat,pre,all_link=None):
+    side=''
+    for n,(g,items) in enumerate(groups):
+        links=''.join(f'<a href="{pre}{h}"><b>{a}</b><span>{b}</span></a>' for a,b,h in items)
+        side+=(f'<div class="mr-g{" on" if n==0 else ""}"><button type="button" class="mr-t" aria-expanded="{"true" if n==0 else "false"}">{g}</button>'
+               f'<div class="mr-p"><h5>{g}</h5>{links}</div></div>')
+    foot=f'<a class="mr-all" href="{pre}{all_link[1]}">{all_link[0]}</a>' if all_link else ''
+    return f'<div class="mega"><div class="mcols mrail"><div class="mr-side">{side}</div>{feat}{foot}</div></div>'
+
+def nav(pre=''):
+    mdc=(f'<a href="{pre}data-centres.html#rk" class="feat mf-mdc"><em>Featured</em>{RACK}<b>Micro data centres</b>'
+         '<span>Smart racks and container data centres. Power, cooling, fire, access and cameras, on one screen.</span>'
+         '<span class="mdc-f">16 points in a smart rack · 15 in a container</span><ins>See micro data centres →</ins></a>')
+    case=(f'<a href="{pre}case-studies/retail-ahu-scheduling.html" class="feat mf-case"><em>Live deployment · Retail</em><b>AC that follows store hours</b>'
+          '<span class="mfc-q">AHU hours per day outside store hours</span><div class="mfc-bars"><div><i>Before</i><span><s style="width:100%"></s></span><u>19 h</u></div>'
+          '<div class="on"><i>After</i><span><s style="width:6.6%"></s></span><u>1.25 h</u></div></div><div class="mfc-res"><strong>29.9%</strong><small>lower energy at the best store</small></div>'
+          '<span class="mfc-ft">4 stores · 41 AHUs · <ins>Read the case study →</ins></span></a>')
+    li=lambda label,body:f'<li class="has"><button class="nb" aria-expanded="false">{label} {CHEV}</button>\n      {body}</li>'
+    narrow=lambda items:'<div class="mega narrow"><div class="mcols one">'+''.join(f'<a href="{pre}{h}"><b>{a}</b><span>{b}</span></a>' for a,b,h in items)+'</div></div>'
+    return ('<nav id="nav"><ul class="mn">\n    '
+            +li('Products',_rail(PRODUCTS,mdc,pre,('All products →','products.html')))+'\n    '
+            +li('Solutions',_rail(SOLUTIONS,case,pre))+'\n    '
+            +f'<li><a href="{pre}platform.html">How it works</a></li>\n    '
+            +li('Resources',narrow([('Blog','Every article, newest first','insights/index.html'),('Case studies','One story per vertical','case-studies/index.html')]))+'\n    '
+            +li('Company',narrow([('About 6th Energy','22+ years, 18 countries','about.html'),('Careers','Join the team','careers.html'),('Contact','Talk to a human','contact.html')]))
+            +'\n  </ul></nav>')
+
+if __name__=='__main__':
+    n=0
+    for f in glob.glob(os.path.join(R,'*.html'))+glob.glob(os.path.join(R,'*','*.html')):
+        s=open(f).read()
+        if '<nav id="nav">' not in s: continue
+        pre='../' if os.path.dirname(os.path.abspath(f))!=os.path.abspath(R) else ''
+        s=re.sub(r'<nav id="nav">.*?</nav>',lambda m:nav(pre),s,count=1,flags=re.S)
+        open(f,'w').write(s);n+=1
+    print('menu written to',n,'pages')

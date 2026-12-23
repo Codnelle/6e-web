@@ -48,7 +48,10 @@ $$('[data-bq]').forEach(w=>{const bs=$$('.bq-l button',w),ps=$$('.bq-p',w);
 $$('[data-bk]').forEach(w=>{
   const sec=w.closest('.bk'),tabs=sec?$$('.bk-tog button',sec):[];
   const show=k=>{w.dataset.k=k;$$('[data-plan]',w).forEach(e=>e.classList.toggle('cur',e.dataset.plan===k));tabs.forEach(b=>{const o=b.dataset.k===k;b.classList.toggle('on',o);b.setAttribute('aria-selected',o)})};
-  tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.k)));show(w.dataset.k||'branch');
+  tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.k)));
+  const hk=location.hash.slice(1),ok=tabs.some(b=>b.dataset.k===hk);show(ok?hk:(w.dataset.k||'branch'));
+  if(ok)setTimeout(()=>sec.scrollIntoView({block:'start'}),300);
+  addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(tabs.some(b=>b.dataset.k===k)){show(k);sec.scrollIntoView({block:'start'})}});
   const hi=(plan,i,o)=>{$$(`[data-plan="${plan}"] [data-i="${i}"]`,w).forEach(e=>e.classList.toggle('hi',o))};
   $$('[data-plan] [data-i]',w).forEach(e=>{const plan=e.closest('[data-plan]').dataset.plan,i=e.dataset.i;
     ['mouseenter','focus'].forEach(v=>e.addEventListener(v,()=>hi(plan,i,true)));

@@ -84,3 +84,8 @@ window.submitLead = async (form, lead) => {
   }
   return ok;
 };
+
+// Menu side rail: the group you point at (or tab to) stays open
+(function(){document.querySelectorAll('.mr-side').forEach(function(s){var gs=[].slice.call(s.querySelectorAll('.mr-g'));
+  function on(g){gs.forEach(function(x){var o=x===g;x.classList.toggle('on',o);var b=x.querySelector('.mr-t');if(b)b.setAttribute('aria-expanded',o)})}
+  gs.forEach(function(g){var b=g.querySelector('.mr-t');b.addEventListener('mouseenter',function(){on(g)});b.addEventListener('focus',function(){on(g)});b.addEventListener('click',function(){on(g)})})})})();

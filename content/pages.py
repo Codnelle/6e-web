@@ -256,7 +256,7 @@ def build():
      'business-systems.html':T('Business systems | UNiLENZ','Connect ERP, CRM, HR, finance and procurement to the equipment at every location, so questions about cost, stock or cash get one answer.',S3.business()),
      'about.html':T('About 6th Energy | UNiLENZ','6th Energy builds UNiLENZ: its own hardware, edge, data platform and applications, run by a 24x7 command centre.',S2.about())})
     P.update(SIG)
-    TAIL=TAIL.replace('</body>','<script src="sub.js?v=s5"></script>\n</body>',1)
+    TAIL=TAIL.replace('</body>','<script src="sub.js?v=s6"></script>\n</body>',1)
     out=[]
     for f,(title,desc,body) in P.items():
         h=re.sub(r'<title>.*?</title>',f'<title>{esc(title)}</title>',HEAD,count=1,flags=re.S)
