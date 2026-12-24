@@ -2261,3 +2261,7 @@ i.apd-p{background:#52d56a}i.apd-n{background:#2f7bff}i.apd-o{background:#ffc35a
 @media(max-width:700px){.fw5 li,.fw5 li:first-child{grid-template-columns:1fr;gap:0}.fw5-s{padding:24px 0 0}.fw5-x{margin:20px 0 30px}.fw5-x svg{max-width:240px}}
 @media(prefers-reduced-motion:reduce){.fw5 ol::after{display:none}}
 @media(min-width:1181px){.fw5-x svg{height:82px}}@media(min-width:1400px){.fw5-s em{min-height:0}}
+
+/* product tour: one screen tall, no scroll hold; tabs and arrows switch */
+@media(min-width:961px){#portfolio.pin,#portfolio.pin.tour{height:auto}#portfolio .pin-in{position:relative;height:auto;min-height:min(100vh,960px)}
+#portfolio .rail.lab button span{color:#c9d2ec}#portfolio .rail.lab button:hover span,#portfolio .rail.lab button.on span{color:#fff}#portfolio .rail.lab button:focus-visible,#portfolio .pg-b:focus-visible{outline:2px solid var(--accent);outline-offset:4px}#portfolio .pg-b:disabled{opacity:.35;cursor:default}}
