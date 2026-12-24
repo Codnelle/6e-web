@@ -31,7 +31,7 @@ def _links(items,pre):
 # Everything in a menu is on screen at once: no second level to hover through.
 def _products(feat,pre):
     cols=''.join(f'<div><h5>{g}</h5>{_links(i,pre)}</div>' for g,i in PRODUCTS)
-    strip=_links([('Command centre','People on watch, 24x7','command-centre.html'),('How it works','From the equipment to your screen','platform.html'),('All products →','By product or by type of site','products.html')],pre)
+    strip=_links([('Command centre','24×7 expert-led operations','command-centre.html'),('How it works','From the equipment to your screen','platform.html'),('All products →','By product or by type of site','products.html')],pre)
     return f'<div class="mega mgx"><div class="mcols mgx-in"><div class="mgx-m"><div class="mgx-c">{cols}</div><div class="mgx-s">{strip}</div></div><div class="mgx-p">{feat}</div></div></div>'
 def _solutions(pre):
     return (f'<div class="mega mgx mgx-sol"><div class="mcols mgx-in"><div class="mgx-m"><h5>By industry</h5><div class="mgx-g">{_links(INDUSTRIES,pre)}</div>'

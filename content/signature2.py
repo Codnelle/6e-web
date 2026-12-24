@@ -64,7 +64,7 @@ def platform():
         f'<div class="sx-g sx-l"><h4>Enterprise IT</h4><ul>{col(IT,"l")}</ul></div>'
         '<div class="sx-core"><div class="sx-dev pf-core"><b>UNiLENZ</b><ul><li>ScaleData · unified data</li><li>Tryxi · AI engine, in development</li><li>SCALE X · intelligent edge</li><li>Devices · sensors, cameras, meters</li></ul></div></div>'
         f'<div class="sx-g sx-r"><h4>Physical infrastructure</h4><ul>{col(OT,"r")}</ul></div></div>')
-    rows=[('Siloed devices that each run on their own','IT and OT assets unified: sensors, meters, controllers'),
+    rows=[('Siloed devices that each run on their own','Enterprise and physical systems unified: sensors, meters, controllers'),
           ('Data that is not integrated or trusted','Unified intelligence: analytics, AI, rules and workflows together'),
           ('Too many applications: BMS, DCIM, EMS and unused features','Enterprise systems connected: ERP, CRM, finance, billing'),
           ('Reports first. Outcomes come last.','Outcomes and KPIs first. The business decides what matters.')]
@@ -72,11 +72,11 @@ def platform():
         '<div class="vs reveal"><div class="vs-h"><span>The old way · technology-led</span><span>The UNiLENZ way · outcome-led</span></div>'+
         ''.join(f'<div class="vs-r"><p>{a}</p><i>→</i><p>{b}</p></div>' for a,b in rows)+'</div>')
     i2i=sec(head('','Intent to intelligence, in four steps.','A working solution without a traditional software project.'),
-        steps([('Define','The business problem, or the outcome you want.'),('Connect','The IT, OT and enterprise data that matters.'),
+        steps([('Define','The business problem, or the outcome you want.'),('Connect','The enterprise and infrastructure data that matters.'),
                ('Configure','Applications, rules, intelligence and workflows.'),('Execute','Measurable outcomes, tracked on the same platform.')]))
     caps=sec(head('','Six things the platform does.'),tiles([('Data ingestion &amp; integration','Structured, unstructured and real-time data.'),('Contextualisation','Business, operational and asset context on every value.'),
         ('AI &amp; analytics','Predict, optimise and recommend.'),('Application development','Apps and workflows without traditional coding.'),
-        ('Workflow automation','Orchestrated across IT and OT systems.'),('Governance &amp; security','Trusted, compliant, role-based access.')]))
+        ('Workflow automation','Orchestrated across enterprise and physical systems.'),('Governance &amp; security','Trusted, compliant, role-based access.')]))
     hw=sec(head('','On our own hardware, edge to cloud.'),
         '<div class="hw reveal">'+''.join(f'<div><b>{a}</b><span>{b}</span></div>' for a,b in [('20+','sensor types'),('8','camera types, including thermal'),('7','gateway variants'),('1U','SCALE X intelligent edge'),('Meters','for power quality'),('Wi-Fi · 4G/5G · Ethernet · LoRa · Bluetooth','connectivity')])+'</div>')
     G=[('Buildings &amp; facilities',['BMS','IWMS','Lighting controls','Water &amp; utility','Asset management','Ticketing &amp; service'],'buildings-data-centres.html'),
@@ -96,7 +96,7 @@ def platform():
 
 # ================================================================ SCALEDATA
 def scaledata():
-    src=[('OT &amp; physical',['Meters','Sensors','BMS','EMS','HVAC','DG','Solar','BESS']),('Enterprise systems',['ERP','CRM','HR','Finance','Procurement','Facilities']),('Unstructured',['Utility bills','Contracts','Reports','Images','Documents'])]
+    src=[('Physical infrastructure',['Meters','Sensors','BMS','EMS','HVAC','DG','Solar','BESS']),('Enterprise systems',['ERP','CRM','HR','Finance','Procurement','Facilities']),('Unstructured',['Utility bills','Contracts','Reports','Images','Documents'])]
     vis=('<div class="cv">'+''.join(f'<div class="cv-s" style="--k:{n}"><h4>{t}</h4><div>'+''.join(f'<span>{x}</span>' for x in xs)+'</div></div>' for n,(t,xs) in enumerate(src))+
          '<div class="cv-core"><b>ScaleData</b><span>One trusted source</span></div></div>')
     hero=split_hero('','Every reading and every record, in one place you own.',
@@ -438,12 +438,12 @@ def customers(cases_html):
     return hero+cases_html+cta('Want to see these numbers on your sites?','A 30-minute call with an engineer. We will tell you honestly what to expect.')+\
         nxt([('Platform','How UNiLENZ works','platform.html'),('Company','The 24x7 command centre','command-centre.html'),('Company','About 6th Energy','about.html')])
 def about():
-    hero=plain_hero('We build the systems that keep physical infrastructure running.','6th Energy makes UNiLENZ: our own sensors, edge gateway, data platform and applications, run by a 24x7 command centre. Built in India, working in 18 countries.',
+    hero=plain_hero('We build the systems that keep physical infrastructure running.','6th Energy makes UNiLENZ: our own sensors, edge gateway, data platform and applications, run by a 24x7 command centre. Engineered in India, working in 18 countries.',
         [('22+','years of domain expertise'),('400+','end customers'),('18','countries, 4 continents'),('24x7','command centre')])
     own=sec(head('','We own the whole stack.','Hardware, firmware, edge intelligence, software and analytics. When something goes wrong, there is one team to call.'),
         '<div class="own reveal">'+''.join(f'<div><i>{a}</i><b>{b}</b><span>{c}</span></div>' for a,b,c in [('Hardware','Sensors, cameras, meters, gateways','20+ sensor types, 8 camera types, 7 gateway variants.'),
-        ('Edge','SCALE X','Local intelligence and 140+ protocols.'),('Data','ScaleData','Unified data platform for IT and OT.'),('AI','Tryxi','AI engine, in development.'),('Operations','24x7 command centre','Governed actions and continuous optimisation.')])+'</div>')
+        ('Edge','SCALE X','Local intelligence and 140+ protocols.'),('Data','ScaleData','Unified data platform for enterprise IT and physical infrastructure.'),('AI','Tryxi','AI engine, in development.'),('Operations','24x7 command centre','Governed actions and continuous optimisation.')])+'</div>')
     pr=sec(head('','How we work.'),tiles([('Vendor-neutral','Hardware-agnostic. We integrate with any OEM.'),('15+ years in mission-critical operations','Banks, towers, data centres and government.'),
-        ('Built in India','Proven in mission-critical environments, ready for the world.')],cols=3,num=False))
+        ('Engineered in India','Proven in mission-critical environments, ready for the world.')],cols=3,num=False))
     return hero+own+pr+cta('Talk to the team.','Whether you run ten sites or ten thousand.','Get in touch')+\
         nxt([('Company','Careers','careers.html'),('Company','Customers','customers.html'),('Platform','How UNiLENZ works','platform.html')])

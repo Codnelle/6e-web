@@ -101,9 +101,9 @@ Yes. AI cameras spot movement, tampering and objects taken or left behind, and s
 - Follow-ups: What does the command centre do?; Fire and safety; Book a free demo
 - Source: Deck v24.0
 
-### What does unifying IT and OT mean?
+### What does unifying enterprise IT and physical infrastructure mean?
 
-IT is your business systems: ERP, finance, sales, helpdesk. OT is your equipment: meters, cooling, generators, cameras. They usually sit apart. UNiLENZ joins them, so you can see, for example, what a store sells next to what it costs to run.
+Enterprise IT is your business systems: ERP, finance, sales, helpdesk. Physical infrastructure is your equipment: meters, cooling, generators, cameras. They usually sit apart. UNiLENZ joins them, so you can see, for example, what a store sells next to what it costs to run.
 
 - Also asked as: what is ot; what is it and ot; it ot; unify it and ot; operational technology
 - Follow-ups: What can you do with our business systems?; How does it work?; Does it integrate with our systems?
@@ -114,7 +114,7 @@ IT is your business systems: ERP, finance, sales, helpdesk. OT is your equipment
 UNiLENZ reads the records in your ERP, sales and finance systems, finds exceptions and coming deadlines, and starts the next step. Teams use it for stock, automated reports, the sales pipeline, supply chain and approvals. See business systems.
 
 - Also asked as: business systems; erp automation; overdue invoices; purchase orders; approvals; automated reports; inventory; sales pipeline; management reports
-- Follow-ups: Does it integrate with our systems?; What does unifying IT and OT mean?; Book a free demo
+- Follow-ups: Does it integrate with our systems?; What does unifying enterprise IT and physical infrastructure mean?; Book a free demo
 - Source: Business systems page
 
 ### What is a micro data centre?

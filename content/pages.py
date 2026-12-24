@@ -222,7 +222,7 @@ def build():
     for f,n,im,h1,ids,rel in USE:
         name,line=smore(n);t=html.unescape(name)
         P[f]=(f'{t} | UNiLENZ',html.unescape(line),hero('Use case · '+name,h1,line)+media(img(im,t))+qa(ids)+related(rel))
-    P['command-centre.html']=('24x7 command centre | UNiLENZ','People on watch around the clock with runbooks and remote diagnostics: faster triage, fewer site visits.',
+    P['command-centre.html']=('24x7 command centre | UNiLENZ','24×7 expert-led operations with runbooks and remote diagnostics: faster triage, fewer site visits.',
         hero('Command centre','A 24x7 command centre watching your sites.',KB['commandcentre']['a'])+media(img('videos/portfolio/05-command.jpg','The 6th Energy 24x7 command centre'),['Always on','Proactive and predictive','Rapid response','SLA tracking','Customer first'])+qa(['response','visits','deploy'])+related([po('ups-battery-health-monitoring'),cs('tech-park-buildings'),pg('How UNiLENZ works','platform.html')]))
     P['customers.html']=('Customers | UNiLENZ','What changes at sites after UNiLENZ is switched on: less energy, fewer site visits, faster fixes.',
         hero('Customers','What changes after UNiLENZ is switched on.',KB['results']['a'])+cases()+qa(['cases','scale','who']))
@@ -240,7 +240,7 @@ def build():
     T=lambda t,d,b:(t,d,b)
     SIG.update({
      'platform.html':T('How UNiLENZ works | UNiLENZ','How UNiLENZ connects enterprise IT and physical infrastructure: devices, SCALE X edge, ScaleData and applications, on one platform.',S2.platform()),
-     'scaledata.html':T('ScaleData platform | UNiLENZ','ScaleData brings OT, enterprise and unstructured data together, tags it with context and runs on private cloud, public cloud or on-premises.',S2.scaledata()),
+     'scaledata.html':T('ScaleData platform | UNiLENZ','ScaleData brings infrastructure, enterprise and unstructured data together, tags it with context and runs on private cloud, public cloud or on-premises.',S2.scaledata()),
      'energy-sustainability.html':T('Energy & sustainability | UNiLENZ','24x7 energy monitoring, optimisation and audit-ready ESG reporting for Scope 1, 2 and 3.',S2.energy()),
      'buildings-data-centres.html':T('Buildings & data centres | UNiLENZ','BMS, DCIM, EMS, cooling AI and battery health on one data layer and one screen.',S2.bdc()),
      'safety-security.html':T('Safety & security | UNiLENZ','AI on your existing CCTV, linked to fire, access and intrusion signals. Field-tested on armed-hours battery removal.',S2.safety()),
@@ -251,7 +251,7 @@ def build():
      'airport-energy-billing.html':T('Airport tenant energy billing | UNiLENZ','Prepaid and postpaid tenant metering for airports: ERP tariffs, invoices, payment tracking, and remote cut-off only after a person approves it.',S2.airport()),
      'highway-generators.html':T('Highway generator monitoring | UNiLENZ','Every DG across highway toll plazas on one platform: predictive fuel fills, maintenance and pilferage alerts.',S2.highway()),
      'battery-ups.html':T('Battery & UPS monitoring | UNiLENZ','Battery-by-battery health scores for every UPS: voltage, impedance and temperature, so you replace only what needs it.',S2.battery()),
-     'command-centre.html':T('24x7 command centre | UNiLENZ','People on watch around the clock with runbooks and remote diagnostics. Under one minute average alert acknowledgement.',S2.command()),
+     'command-centre.html':T('24x7 command centre | UNiLENZ','24×7 expert-led operations with runbooks and remote diagnostics. Under one minute average alert acknowledgement.',S2.command()),
      'customers.html':T('Customers | UNiLENZ','What changes at sites after UNiLENZ is switched on: less energy, fewer site visits, faster fixes.',S2.customers(cases())),
      'micro-data-centres.html':T('Micro data centres: racks and containers on one screen | UNiLENZ','A small data centre in one rack or one container, with power, cooling, fire, access and cameras watched day and night.',MD.micro()),
      'smart-racks.html':T('Smart racks: power, cooling, fire and access in one rack | UNiLENZ','Sixteen points in one rack on one screen: power, UPS, batteries, cooling, smoke, a Bluetooth lock and a camera.',MD.smart_racks()),
