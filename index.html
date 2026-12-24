@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@200;300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=hw119">
+<link rel="stylesheet" href="styles.css?v=hw121">
 </head>
 <body>
 
@@ -33,7 +33,7 @@
 </header>
 
 <section class="hero" id="home">
-  <video id="heroVid" muted loop playsinline autoplay preload="auto" poster="videos/hero-poster.jpg?v=4"><source src="videos/hero.mp4?v=5" type="video/mp4" onerror="this.parentNode.remove()"></video>
+  <video id="heroVid" muted loop playsinline autoplay preload="auto" poster="videos/hero-poster.jpg?v=5"><source src="videos/hero.mp4?v=6" type="video/mp4" onerror="this.parentNode.remove()"></video>
   <div class="hero-shade"></div>
   <canvas id="net"></canvas>
   <div class="hero-in">
@@ -93,32 +93,10 @@
 </section>
 
 <!-- ============ HOW IT WORKS: scroll-pinned walkthrough ============ -->
-<section class="pin" id="platform" data-pin="5" style="--n:5">
-  <div class="pin-in">
-    <div class="pcopy">
-      <span class="eyebrow">How UNiLENZ works</span>
-      <h2 class="ptitle">From a machine on site to an action, in five steps.</h2>
-      <div class="txts">
-        <div class="txt" data-s="1"><b>01 · Sense</b><h3>Capture what every machine and system is doing.</h3><p>Sensors, meters, cameras, generators, UPS, HVAC and business systems all feed in. More than 500,000 sensors are connected today. Any site, any system, any OEM.</p></div>
-        <div class="txt" data-s="2"><b>02 · Collect</b><h3>Bring it together at the edge.</h3><p>SCALE X speaks 140+ protocols, so legacy and new equipment join without rip-and-replace. It decides locally, so a lost connection doesn't stop control.</p></div>
-        <div class="txt" data-s="3"><b>03 · Analyse</b><h3>Turn raw signals into one trusted picture.</h3><p>ScaleData cleans, reconciles and adds context: which asset, which site, which cost. You see what each location costs and which equipment needs attention.</p></div>
-        <div class="txt" data-s="4"><b>04 · Learn</b><h3>Spot patterns before they become faults.</h3><p>Rules and AI learn from history and live data to predict problems and recommend what to do.</p></div>
-        <div class="txt" data-s="5"><b>05 · Execute</b><h3>Act on it, 24x7.</h3><p>Alerts, work orders and remote control run through governed workflows. Our command centre acknowledges alerts in under a minute, before a fault stops business.</p></div>
-      </div>
-      <div class="rail lab"><button type="button" data-go="1"><i style="--k:1"></i><span>Sense</span></button><button type="button" data-go="2"><i style="--k:2"></i><span>Collect</span></button><button type="button" data-go="3"><i style="--k:3"></i><span>Analyse</span></button><button type="button" data-go="4"><i style="--k:4"></i><span>Learn</span></button><button type="button" data-go="5"><i style="--k:5"></i><span>Execute</span></button></div>
-    </div>
-    <div class="pstage"><p class="ex-head"><i></i>Follow one alert through the five steps: an AC unit at a store in Pune.</p>
-      <div class="tier" data-s="1"><h4><i class="tn">01</i>Sense <em>Machines &amp; systems</em></h4><div class="chips2"><span>HVAC</span><span>Generators</span><span>UPS &amp; batteries</span><span>Meters</span><span>Cameras</span><span>Sensors</span></div><p class="exl2"><span>Example</span>Compressor current on AC unit 2: 18.4 A and rising</p></div>
-      <div class="link"></div>
-      <div class="tier" data-s="2"><h4><i class="tn">02</i>Collect <em>SCALE X intelligent edge</em></h4><div class="chips2"><span>140+ protocols</span><span>Local control</span><span>Secure</span></div><p class="exl2"><span>Example</span>Read by SCALE X over Modbus every 30 s, even if the link drops</p></div>
-      <div class="link"></div>
-      <div class="tier" data-s="3"><h4><i class="tn">03</i>Analyse <em>ScaleData platform</em></h4><div class="chips2"><span>Clean</span><span>Reconcile</span><span>Contextualise</span><span>Govern</span></div><p class="exl2"><span>Example</span>Pune · Store 112 · AC unit 2 · running 22% above similar units</p></div>
-      <div class="link"></div>
-      <div class="tier" data-s="4"><h4><i class="tn">04</i>Learn <em>Rules &amp; AI</em></h4><div class="chips2"><span>Predict</span><span>Prescribe</span><span>Recommend</span></div><p class="exl2"><span>Example</span>Matches the pattern before a trip: likely to fail in about 6 hours</p></div>
-      <div class="link"></div>
-      <div class="tier" data-s="5"><h4><i class="tn">05</i>Execute <em>Command centre &amp; workflows</em></h4><div class="chips2"><span>Alert &lt;1 min</span><span>Work order</span><span>Remote control</span></div><p class="exl2"><span>Example</span>Alert acknowledged in 38 s · work order raised · technician booked</p></div>
-    </div>
-  </div>
+<section class="fw5" id="platform">
+  <h2>From a machine on site to an action, in five steps.</h2>
+  <p class="fw5-n"><i></i>One alert, start to finish: an AC unit at a store in Pune. Illustrative.</p>
+  <ol><li><div class="fw5-s"><i>01</i><h3>Sense</h3><em>Machines and systems</em><p>Sensors, meters, cameras, generators, UPS, HVAC and business systems all feed in. Any site, any system, any OEM.</p></div><div class="fw5-x"><svg viewBox="0 0 200 84" aria-hidden="true"><path class="g" d="M0 70H200M0 42H200M0 14H200"/><path class="w" d="M2 62 22 58 40 61 62 54 84 56 106 46 128 44 150 30 172 26 192 14"/><circle class="d" cx="192" cy="14" r="4"/></svg><b>18.4 A</b><span>Compressor current on AC unit 2, and rising</span></div></li><li><div class="fw5-s"><i>02</i><h3>Collect</h3><em>SCALE X intelligent edge</em><p>SCALE X speaks 140+ protocols, so old and new equipment join without rip-and-replace. It keeps control locally if the connection drops.</p></div><div class="fw5-x"><svg viewBox="0 0 200 84" aria-hidden="true"><path class="g" d="M8 16H78Q92 16 92 30V42M8 42H92M8 68H78Q92 68 92 54V42"/><rect class="b" x="92" y="26" width="52" height="32" rx="4"/><circle class="d" cx="104" cy="42" r="2.5"/><circle class="d" cx="113" cy="42" r="2.5"/><path class="w" d="M144 42H194"/><circle class="k" cx="8" cy="16" r="3"/><circle class="k" cx="8" cy="42" r="3"/><circle class="k" cx="8" cy="68" r="3"/><path class="w" d="m187 36 7 6-7 6"/></svg><b>Every 30 s</b><span>Read by SCALE X over Modbus</span></div></li><li><div class="fw5-s"><i>03</i><h3>Analyse</h3><em>ScaleData platform</em><p>ScaleData cleans each reading and adds context: which asset, which site, which cost.</p></div><div class="fw5-x"><svg viewBox="0 0 200 84" aria-hidden="true"><path class="g" d="M0 78H200M0 36H200" stroke-dasharray="3 4"/><rect class="b" x="10" y="38" width="24" height="40"/><rect class="b" x="50" y="34" width="24" height="44"/><rect class="b" x="90" y="37" width="24" height="41"/><rect class="hi" x="130" y="12" width="24" height="66"/><rect class="b" x="170" y="35" width="24" height="43"/></svg><b>22% above</b><span>Compared with similar AC units</span></div></li><li><div class="fw5-s"><i>04</i><h3>Learn</h3><em>Rules and AI</em><p>Rules and AI learn from history and live data to predict problems and recommend what to do.</p></div><div class="fw5-x"><svg viewBox="0 0 200 84" aria-hidden="true"><path class="g" d="M0 78H200"/><path class="k2" d="M4 66C50 64 78 60 104 44S150 14 196 10" stroke-dasharray="4 5"/><path class="w" d="M4 70C50 67 78 62 104 47 116 40 126 32 134 26"/><circle class="d" cx="134" cy="26" r="4"/></svg><b>Pattern match</b><span>Same curve as before an earlier trip</span></div></li><li><div class="fw5-s"><i>05</i><h3>Execute</h3><em>Command centre and workflows</em><p>Alerts, work orders and remote control run through governed workflows, watched 24×7 by our command centre.</p></div><div class="fw5-x"><svg viewBox="0 0 200 84" aria-hidden="true"><path class="g" d="M14 14V70"/><circle class="d" cx="14" cy="14" r="5"/><circle class="d" cx="14" cy="42" r="5"/><circle class="d" cx="14" cy="70" r="5"/><text x="32" y="19">Acknowledged</text><text x="32" y="47">Work order raised</text><text x="32" y="75">Technician booked</text></svg><b>Action taken</b><span>Before the unit stops</span></div></li></ol>
 </section>
 
 <!-- ============ PORTFOLIO TOUR: scroll-pinned, one chapter per product ============ -->
