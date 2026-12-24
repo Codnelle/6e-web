@@ -30,7 +30,7 @@ const SECTIONS={
  home:['the homepage','Want a 30-second overview of UNiLENZ?',['what','products','who','book']],
  numbers:['our numbers','Want to know more about these numbers?',['scale','results','cases']],
  platform:['How it works','Stuck on a step? Ask me.',['how','scalex','hardware']],
- portfolio:['the product tour','Ask me about any product in the tour.',['products','scalex','scaledata']],
+ portfolio:['the product tour','Ask me about any product.',['products','scalex','scaledata']],
  solutions:['Solutions','Not sure which solution fits you?',['who','banking','retail']],
  'business-systems':['Business systems','Want to connect your ERP?',['bizsys','integrate','itot']],
  'command-centre':['the command centre','Questions about our 24x7 team?',['commandcentre','response','visits']],

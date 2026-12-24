@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@200;300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=hw122">
+<link rel="stylesheet" href="styles.css?v=hw125">
 </head>
 <body class="subpage">
 
@@ -94,7 +94,7 @@ function step(){timer=null;if(!vis)return;
  else{tiles.forEach(t=>t.classList.remove('on'));rows.innerHTML='';notes.innerHTML='';k=0;cnt.textContent='0 apps live';timer=setTimeout(step,700)}}
 })();
 </script>
-<script src="knowledge.js?v=dd13afbe"></script><script src="chat.js?v=c6" defer></script><script src="globe.js?v=g2"></script><script src="booking.js"></script>
+<script src="knowledge.js?v=dd13afbe"></script><script src="chat.js?v=c7" defer></script><script src="globe.js?v=g2"></script><script src="booking.js"></script>
 <script src="popup.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lenis/1.1.13/lenis.min.js"></script>
 <script>
@@ -151,10 +151,6 @@ document.querySelectorAll('.marq').forEach(m=>{const t=m.querySelector('.marq-t'
 // numbers: cursor spotlight
 (()=>{const g=document.getElementById('numgrid');if(!g||!matchMedia('(hover:hover)').matches)return;
   g.addEventListener('pointermove',e=>{const r=g.getBoundingClientRect();g.style.setProperty('--mx',(e.clientX-r.left)+'px');g.style.setProperty('--my',(e.clientY-r.top)+'px')});})();
-// product tour: tabs, arrows and left/right keys choose the screen; scrolling never does
-document.querySelectorAll('.tv-pg .pg-b').forEach(b=>b.addEventListener('click',()=>goPin(b.closest('[data-pin]'),(b.closest('[data-pin]')._i||0)+ +b.dataset.d)));
-document.querySelectorAll('.rail.lab button').forEach(b=>{b.addEventListener('click',()=>goPin(b.closest('[data-pin]'),+b.dataset.go-1));
-  b.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();const sec=b.closest('[data-pin]');goPin(sec,(sec._i||0)+d);sec.querySelectorAll('.rail.lab button')[sec._i].focus()})});
 // explainer lightbox
 function openEx(src,label){let d=document.getElementById('exbox');
   if(!d){d=document.createElement('dialog');d.id='exbox';d.innerHTML='<button class="exx" aria-label="Close">&times;</button><video controls playsinline></video>';document.body.appendChild(d);
@@ -173,19 +169,13 @@ document.querySelectorAll('.vph').forEach(v=>{
     const go=()=>{v.classList.remove('hov');v.querySelector('.pv')?.pause();openEx(v.dataset.src,v.dataset.label)};v.addEventListener('click',go);v.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});return}
   if(v.dataset.src){const m=document.createElement('video');m.src=v.dataset.src;if(v.dataset.poster)m.poster=v.dataset.poster;m.playsInline=true;m.controls=!v.dataset.ambient;if(v.dataset.explainer){m.preload='metadata'}else{m.muted=true;m.loop=true;m.autoplay=true}v.textContent='';v.setAttribute('aria-label',v.dataset.label);v.appendChild(m);return}
   v.innerHTML='<div><div class="play"></div><small>Product video</small><span class="t">'+v.dataset.label+'</span></div>'});
-// product tour state
-const pins=[...document.querySelectorAll('[data-pin]')];
-pins.forEach(sec=>sec.querySelectorAll('.txt b').forEach(b=>{const m=b.textContent.match(/^([\d\s\/·]+)(.*)$/);if(m)b.innerHTML='<span class="bn">'+m[1]+'</span>'+m[2]}));
-function goPin(sec,i){sec._i=Math.max(0,Math.min(+sec.dataset.pin-1,i));updPins()}
-function updPins(){const wide=innerWidth>960;
-  pins.forEach(sec=>{const n=+sec.dataset.pin,idx=sec._i||0,tr=sec.querySelector('.vtrack');
-    sec.querySelectorAll('[data-s]').forEach(e=>{const k=+e.dataset.s-1;if(wide){e.classList.toggle('active',k===idx);e.classList.toggle('done',k<idx)}if(e.classList.contains('vwrap'))e.inert=wide&&k!==idx});
-    if(tr){const w=[...tr.children];tr.style.transform=wide?'translate3d('+(-(w[idx].offsetLeft-w[0].offsetLeft))+'px,0,0)':''}
-    const pn=sec.querySelector('.pg-n b');if(pn)pn.textContent='0'+(idx+1);sec.style.setProperty('--pgf',(idx+1)/n);
-    sec.querySelectorAll('.rail.lab button').forEach((b,k)=>{b.classList.toggle('on',k===idx);b.setAttribute('aria-pressed',k===idx)});
-    sec.querySelectorAll('.rail i').forEach((i,k)=>i.style.setProperty('--f',k===idx?1:0));
-    sec.querySelectorAll('.pg-b').forEach(b=>b.disabled=(+b.dataset.d<0&&idx===0)||(+b.dataset.d>0&&idx===n-1))})}
-addEventListener('resize',updPins);updPins();
+// portfolio panels: click a slice to open it, nothing follows the scroll
+(()=>{const row=document.querySelector('.xp-row');if(!row)return;const ps=[...row.querySelectorAll('.vwrap')];
+  const open=(i,f)=>{ps.forEach((p,k)=>{const on=k===i;p.classList.toggle('active',on);p._b.setAttribute('aria-expanded',on);p.querySelectorAll('.txt,.vph,.chips2').forEach(e=>e.inert=!on)});if(f)ps[i]._b.focus({preventScroll:true})};
+  ps.forEach((p,i)=>{const [n,t]=p.querySelector('.txt b').textContent.split('·').map(x=>x.trim()),b=document.createElement('button');b.type='button';b.className='xp-b';b.innerHTML='<i>'+n.slice(0,2)+'</i><span>'+t+'</span><em aria-hidden="true"></em>';p._b=b;p.prepend(b);
+    b.addEventListener('click',()=>{const y=b.getBoundingClientRect().top;open(i);if(innerWidth<=960)scrollBy({top:b.getBoundingClientRect().top-y,behavior:'instant'})});
+    b.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();open((i+d+ps.length)%ps.length,1)})});
+  open(0);row.classList.add('rdy')})();
 
 // form
 // network canvas: locations connected into one live system
