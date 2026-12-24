@@ -175,11 +175,8 @@ def build():
     TAIL=src[src.index('<footer>'):]
     BOOK=section(src,'book')
     tour=section(src,'portfolio')
-    def chap(k):
-        v=block(tour,f'<div class="vwrap" data-s="{k}"','div')
-        v=re.sub(r'<div class="txt"[^>]*>.*?</div>','',v,count=1,flags=re.S)
-        inner=re.sub(r'^<div class="vwrap"[^>]*>','',v)[:-6]
-        return inner
+    def chap(k):  # the old tour visuals; no published page uses them now
+        return ''
     def scard(sid):
         a=block(src,f'<article class="scard reveal" id="{sid}"','article')
         vid=re.search(r'<div class="vph sm"[^>]*></div>',a).group(0).replace('class="vph sm"','class="vph pg-vis"')

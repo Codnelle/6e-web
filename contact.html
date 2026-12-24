@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@200;300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=hw125">
+<link rel="stylesheet" href="styles.css?v=hw127">
 </head>
 <body class="subpage">
 
@@ -169,13 +169,23 @@ document.querySelectorAll('.vph').forEach(v=>{
     const go=()=>{v.classList.remove('hov');v.querySelector('.pv')?.pause();openEx(v.dataset.src,v.dataset.label)};v.addEventListener('click',go);v.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});return}
   if(v.dataset.src){const m=document.createElement('video');m.src=v.dataset.src;if(v.dataset.poster)m.poster=v.dataset.poster;m.playsInline=true;m.controls=!v.dataset.ambient;if(v.dataset.explainer){m.preload='metadata'}else{m.muted=true;m.loop=true;m.autoplay=true}v.textContent='';v.setAttribute('aria-label',v.dataset.label);v.appendChild(m);return}
   v.innerHTML='<div><div class="play"></div><small>Product video</small><span class="t">'+v.dataset.label+'</span></div>'});
-// portfolio panels: click a slice to open it, nothing follows the scroll
-(()=>{const row=document.querySelector('.xp-row');if(!row)return;const ps=[...row.querySelectorAll('.vwrap')];
-  const open=(i,f)=>{ps.forEach((p,k)=>{const on=k===i;p.classList.toggle('active',on);p._b.setAttribute('aria-expanded',on);p.querySelectorAll('.txt,.vph,.chips2').forEach(e=>e.inert=!on)});if(f)ps[i]._b.focus({preventScroll:true})};
-  ps.forEach((p,i)=>{const [n,t]=p.querySelector('.txt b').textContent.split('·').map(x=>x.trim()),b=document.createElement('button');b.type='button';b.className='xp-b';b.innerHTML='<i>'+n.slice(0,2)+'</i><span>'+t+'</span><em aria-hidden="true"></em>';p._b=b;p.prepend(b);
-    b.addEventListener('click',()=>{const y=b.getBoundingClientRect().top;open(i);if(innerWidth<=960)scrollBy({top:b.getBoundingClientRect().top-y,behavior:'instant'})});
-    b.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();open((i+d+ps.length)%ps.length,1)})});
-  open(0);row.classList.add('rdy')})();
+// portfolio photo strip: loops sideways; drag, swipe, arrows or keys. Nothing follows the page scroll
+(()=>{const r=document.querySelector('.fst-r');if(!r)return;const own=[...r.children],n=own.length,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const copy=()=>own.map(l=>{const c=l.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelector('a').tabIndex=-1;return c});
+  r.prepend(...copy());r.append(...copy());const all=[...r.children];
+  const step=()=>all[1].offsetLeft-all[0].offsetLeft,at=i=>all[i].offsetLeft+all[i].offsetWidth/2-r.clientWidth/2,cur=()=>Math.round((r.scrollLeft-at(0))/step());
+  const mark=()=>{const c=cur();all.forEach((l,i)=>l.classList.toggle('mid',i===c))};
+  const jump=x=>{r.style.scrollBehavior='auto';r.style.scrollSnapType='none';r.scrollLeft=x;void r.offsetWidth;r.style.scrollBehavior='';r.style.scrollSnapType=''};
+  const wrap=()=>{const c=cur();if(c<n)jump(r.scrollLeft+n*step());else if(c>=2*n)jump(r.scrollLeft-n*step())};
+  const go=d=>{wrap();r.scrollTo({left:at(cur()+d),behavior:rm?'auto':'smooth'})};
+  jump(at(n+1));mark();let t,w=innerWidth;r.addEventListener('scroll',()=>{mark();clearTimeout(t);t=setTimeout(()=>{if(!r.classList.contains('drag'))wrap();mark()},140)},{passive:true});
+  addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;jump(at(n+1));mark()}});
+  document.querySelectorAll('.fst-n button').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.d)));
+  r.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();go(d)}});
+  let x0=null,s0,mv=0;r.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;wrap();x0=e.clientX;s0=r.scrollLeft;mv=0});
+  addEventListener('pointermove',e=>{if(x0===null)return;mv=e.clientX-x0;if(Math.abs(mv)>4)r.classList.add('drag');r.scrollLeft=s0-mv});
+  addEventListener('pointerup',()=>{if(x0===null)return;x0=null;if(r.classList.contains('drag')){const c=Math.round((s0-at(0))/step())+(Math.abs(mv)>60?(mv<0?1:-1)*Math.max(1,Math.round(Math.abs(mv)/step())):0);r.scrollTo({left:at(c),behavior:rm?'auto':'smooth'});setTimeout(()=>r.classList.remove('drag'),450)}});
+  r.addEventListener('click',e=>{if(Math.abs(mv)>4){e.preventDefault();mv=0}},true)})();
 
 // form
 // network canvas: locations connected into one live system
