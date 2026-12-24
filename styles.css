@@ -2304,3 +2304,5 @@ header.scrolled{background:rgba(8,20,63,.94)}
 .pq-frame{background:#0a1747;border-color:rgba(82,213,106,.4);box-shadow:0 30px 60px -34px rgba(8,20,63,.6)}
 .pg-sec .cs-card span,.pg-sec .cs-card small{color:var(--muted)}.sg-sec .det8 i{color:#c0392b}
 @media(max-width:960px){#portfolio .vwrap+.vwrap{margin-top:48px}}
+/* hero headline: regular weight */
+.hero h1,.hero h1 span,.hero h1 em{font-weight:400}.h-by b{font-weight:600}
