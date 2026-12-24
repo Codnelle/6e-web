@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@200;300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=hw131">
+<link rel="stylesheet" href="styles.css?v=hw133">
 </head>
 <body class="subpage">
 
@@ -152,19 +152,19 @@ document.querySelectorAll('.vph').forEach(v=>{
     const go=()=>{v.classList.remove('hov');v.querySelector('.pv')?.pause();openEx(v.dataset.src,v.dataset.label)};v.addEventListener('click',go);v.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});return}
   if(v.dataset.src){const m=document.createElement('video');m.src=v.dataset.src;if(v.dataset.poster)m.poster=v.dataset.poster;m.playsInline=true;m.controls=!v.dataset.ambient;if(v.dataset.explainer){m.preload='metadata'}else{m.muted=true;m.loop=true;m.autoplay=true}v.textContent='';v.setAttribute('aria-label',v.dataset.label);v.appendChild(m);return}
   v.innerHTML='<div><div class="play"></div><small>Product video</small><span class="t">'+v.dataset.label+'</span></div>'});
-// portfolio photo strip: when it comes into view the middle photo opens wide, once, by itself. The page scroll is never held
-(()=>{const r=document.querySelector('.fst-r');if(!r)return;const L=[...r.children],n=L.length,h=n>>1;let c=0;
-  const set=()=>L.forEach((l,i)=>{let d=((i-c)%n+n)%n;if(d>h)d-=n;const was=+l.dataset.d;l.classList.toggle('hop',l.dataset.d!==undefined&&Math.abs(d-was)>h);l.dataset.d=d;l.style.setProperty('--d',d);
-    const on=d===0&&r.classList.contains('open');l.querySelector('.fst-t').inert=!on;if(l.classList.contains('hop')){void l.offsetWidth;requestAnimationFrame(()=>requestAnimationFrame(()=>l.classList.remove('hop')))}});
-  const open=()=>{if(!r.classList.contains('open')){r.classList.add('open');set()}},go=d=>{c=((c+d)%n+n)%n;r.classList.add('open');set()};
-  c=1;set();
-  new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();setTimeout(open,650)}},{threshold:.55}).observe(r);
-  document.querySelectorAll('.fst-n button').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.d)));
-  document.querySelector('.fst').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();go(d)}});
-  let x0=null,mv=0;r.addEventListener('pointerdown',e=>{if(e.button)return;x0=e.clientX;mv=0});
+// portfolio photo strip: the middle photo opens once in view, then the photos change by themselves. The page scroll is never held
+(()=>{const w=document.querySelector('.fst-w');if(!w)return;const r=w.querySelector('.fst-r'),L=[...r.children],T=[...w.querySelectorAll('ol li')],n=L.length,h=n>>1,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;let c=0,seen=false,t;
+  const set=()=>{L.forEach((l,i)=>{let d=((i-c)%n+n)%n;if(d>h)d-=n;const far=l.dataset.d!==undefined&&Math.abs(d-l.dataset.d)>h;l.classList.toggle('hop',far);l.dataset.d=d;l.style.setProperty('--d',d);
+    if(far){void l.offsetWidth;requestAnimationFrame(()=>requestAnimationFrame(()=>l.classList.remove('hop')))}});T.forEach((x,i)=>x.classList.toggle('on',i===c))};
+  const busy=()=>w.matches(':hover')&&matchMedia('(hover:hover)').matches||w.contains(document.activeElement);
+  const wait=()=>{clearTimeout(t);if(!rm)t=setTimeout(()=>{if(seen&&!busy()&&!document.hidden)to(c+1);else wait()},5000)};
+  const to=i=>{i=(i%n+n)%n;w.classList.add('open');if(i!==c){c=i;set()}wait()};
+  set();new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen&&!w.classList.contains('open'))setTimeout(()=>to(c),650)},{threshold:.5}).observe(r);
+  T.forEach((x,i)=>{let k;x.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')k=setTimeout(()=>to(i),140)});x.addEventListener('pointerleave',()=>clearTimeout(k));x.addEventListener('focusin',()=>{if(x.querySelector(':focus-visible'))to(i)})});
+  let x0=null,mv=0;w.addEventListener('pointerdown',e=>{if(e.button)return;x0=e.clientX;mv=0});
   addEventListener('pointermove',e=>{if(x0!==null)mv=e.clientX-x0});addEventListener('pointercancel',()=>x0=null);
-  addEventListener('pointerup',()=>{if(x0===null)return;x0=null;if(Math.abs(mv)>45)go(mv<0?1:-1)});
-  r.addEventListener('click',e=>{if(Math.abs(mv)>8){e.preventDefault();mv=0;return}const l=e.target.closest('li');if(l&&+l.dataset.d)go(+l.dataset.d);else open()},true)})();
+  addEventListener('pointerup',()=>{if(x0===null)return;x0=null;if(Math.abs(mv)>45)to(c+(mv<0?1:-1))});
+  w.addEventListener('click',e=>{if(Math.abs(mv)>8){e.preventDefault();mv=0;return}const l=e.target.closest('.fst-r li');if(l&&+l.dataset.d)to(c+ +l.dataset.d)},true)})();
 
 // form
 // network canvas: locations connected into one live system
