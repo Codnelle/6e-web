@@ -2227,13 +2227,10 @@ i.apd-p{background:#52d56a}i.apd-n{background:#2f7bff}i.apd-o{background:#ffc35a
 
 /* no fade-ins anywhere: content is there when you arrive */
 .reveal,[data-blur],.reveal h2,h2.reveal{opacity:1!important;transform:none;filter:none!important;transition:none}
-/* problem section: one static screen */
-.pq,.pq-stick{height:auto}.pq{margin-top:0}.pq-stick{position:relative;padding:clamp(64px,6vw,104px) var(--pad)}
-.pq-txt{height:auto;min-height:0;justify-content:flex-start}.pq-w,.pq-w *{transition:none!important;will-change:auto}
-.pq .pq-txt h2{margin:0 0 22px;max-width:18ch;font-weight:300;font-size:clamp(1.8rem,3vw,2.9rem);line-height:1.14}
-.pq-txt p{margin:0 0 16px;font-size:1.08rem;line-height:1.6;color:#dbe3fa;max-width:46ch}.pq-txt .pq-call{margin:6px 0 0;color:#fff;font-size:1.2rem}.pq-call a{color:var(--accent);white-space:nowrap}
-@media(max-width:900px){.pq-stage{height:520px}.pq-stick{gap:32px}}
-.pq-txt .pq-biz{margin:14px 0 0}.pq-biz a{color:var(--accent)}
+/* problem section: scroll scene */
+.pq-more.pq-biz{display:block;margin-top:14px}
+@media(max-width:900px){.pq-stick{padding-top:108px}}
+@media(prefers-reduced-motion:reduce){.pq{height:auto}.pq-stick{position:relative;height:100svh}}
 #solutions+#impact{padding-top:0}
 
 /* ===== Inner pages: white middle sections. Hero, call to action and footer stay dark.

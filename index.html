@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@200;300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=hw141">
+<link rel="stylesheet" href="styles.css?v=hw142">
 </head>
 <body>
 
@@ -50,14 +50,28 @@
   <div id="heroFade"></div>
 </section>
 
-<section class="pq ot uni act" id="problem" data-pq>
+<section class="pq" id="problem" data-pq>
   <div class="pq-stick">
     <div class="pq-txt">
-      <h2>Most enterprises have multiple systems. Multiple applications. And enormous amounts of data.</h2>
-      <p>Yet, very few have a unified view of their entire business. That&rsquo;s the problem we solve at 6th Energy.</p>
-      <p>We bring together enterprise IT and physical infrastructure, and unify their data. Then we apply intelligence and enable action across the organisation.</p>
-      <p class="pq-call">We call this Unified Intelligence. <a href="insights/what-is-unified-intelligence.html">What it means →</a></p>
-      <p class="pq-biz"><a href="business-systems.html">How we connect your business systems →</a></p>
+      <div class="pq-ph on" data-ph="0">
+        <h2 class="pq-lines"><span class="on">Most enterprises have multiple systems.</span><span>Multiple applications.</span><span>And enormous amounts of data.</span></h2>
+      </div>
+      <div class="pq-ph" data-ph="1">
+        <h2 class="pq-big">Yet, very few have a unified view of their <em>entire business.</em></h2>
+      </div>
+      <div class="pq-ph" data-ph="2">
+        <p class="pq-us">That&rsquo;s the problem we solve at 6th Energy.</p>
+        <h2>We bring together enterprise IT and physical infrastructure, and unify their data.</h2>
+      </div>
+      <div class="pq-ph" data-ph="3">
+        <p class="pq-us">Then we apply intelligence and enable action across the organisation.</p>
+        <h2>We call this <b>Unified Intelligence</b>.</h2>
+        <a class="pq-more" href="insights/what-is-unified-intelligence.html">What it means →</a>
+        <a class="pq-more pq-biz" href="business-systems.html">How we connect your business systems →</a>
+      </div>
+      <ol class="pq-steps">
+        <li><i>01</i>Bring together</li><li><i>02</i>Unify</li><li><i>03</i>Apply intelligence</li><li><i>04</i>Enable action</li>
+      </ol>
     </div>
     <div class="pq-stage" aria-hidden="true">
       <div class="pq-frame"><div class="pq-fh"><img src="brand/unilenz-white.svg" alt=""><span>Unified Intelligence</span><em class="pq-one">1 alert queue · 1 login</em></div></div><svg class="pq-wires" aria-hidden="true"></svg><span class="pq-lane l-it">Enterprise IT</span><span class="pq-lane l-ot">Physical infrastructure</span><div class="pq-hub"><img src="brand/unilenz-white.svg" alt=""><span class="pq-hs">One data model · one alert queue</span><span class="pq-evt"><i></i>Fire panel Zone 3 fault → P1 ticket raised in IT</span></div>
@@ -471,6 +485,6 @@ document.querySelectorAll('.vph').forEach(v=>{
   if(innerWidth<=960){new IntersectionObserver(e=>e[0].isIntersecting?start():stop()).observe(box)}
 })();
 </script>
-<script src="pq.js?v=6"></script>
+<script src="pq.js?v=7"></script>
 </body>
 </html>

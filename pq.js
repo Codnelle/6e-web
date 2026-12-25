@@ -1,9 +1,12 @@
-// Homepage problem section: every system in one UNiLENZ view, drawn once. Nothing moves with the scroll.
+// Homepage problem section: scattered app windows converge into one UNiLENZ view as you scroll.
 // In the unified view, enterprise IT systems sit in a top lane as software, physical (OT) systems
 // become the machines themselves in a bottom lane, and both wire into the UNiLENZ hub between them.
 (()=>{const sec=document.querySelector('[data-pq]');if(!sec)return;
 const stage=sec.querySelector('.pq-stage'),frame=sec.querySelector('.pq-frame'),ws=[...sec.querySelectorAll('.pq-w')],
+  phs=[...sec.querySelectorAll('.pq-ph')],lines=[...sec.querySelectorAll('.pq-lines span')],steps=[...sec.querySelectorAll('.pq-steps li')],
   hub=sec.querySelector('.pq-hub'),wires=sec.querySelector('.pq-wires'),lIT=sec.querySelector('.l-it'),lOT=sec.querySelector('.l-ot');
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const NS='http://www.w3.org/2000/svg';
 let G=null,W0=0,H0=0;
 function geo(){
@@ -36,6 +39,19 @@ function geo(){
     else path(`M${x1} ${y1}C${x1} ${my} ${x2} ${my} ${x2} ${y2}`,fire?'fire':'')});
   G=ws.map((w,i)=>{const k=mob?1:1.22,x=((+w.dataset.x/100)*k-(k-1)/2)*(W-W0),y=((+w.dataset.y/100)*k-(k-1)/2)*(H-H0);
     return{x,y,r:+w.dataset.r,t:T.get(w)}})}
-function draw(){geo();ws.forEach((w,i)=>{const t=G[i].t;Object.assign(w.style,{width:t.w+'px',height:t.h+'px',transform:`translate(${t.x}px,${t.y}px)`,opacity:1,zIndex:3})});
-  [frame,hub,lIT,lOT,wires].forEach(e=>e.style.opacity=1);frame.style.transform='none'}
-let q=0;addEventListener('resize',()=>{cancelAnimationFrame(q);q=requestAnimationFrame(draw)});draw();addEventListener('load',draw)})();
+function draw(){if(!G)geo();const r=sec.getBoundingClientRect(),tot=sec.offsetHeight-innerHeight;
+  const p=rm?1:cl(-r.top/Math.max(1,tot));
+  const m=ease(cl((p-.46)/.26));             // 0 scattered → 1 unified
+  const jit=1-cl(p/.46);
+  ws.forEach((w,i)=>{const g=G[i],t=g.t,dx=Math.sin(i*1.7)*14*jit,dy=Math.cos(i*1.3)*10*jit;
+    const x=g.x+dx+(t.x-g.x-dx)*m,y=g.y+dy+(t.y-g.y-dy)*m,rot=g.r*(1-m);
+    const ap=rm?1:ease(cl((p-i*.022)/.06)),pop=m>0?1:.85+.15*ap;
+    w.style.width=(W0+(t.w-W0)*m)+'px';w.style.height=(H0+(t.h-H0)*m)+'px';
+    w.style.opacity=ap;w.style.transform=`translate(${x}px,${y+(1-ap)*30}px) rotate(${rot}deg) scale(${pop})`;w.style.zIndex=m>.5?3:(i%5)+3});
+  const f=cl((p-.5)/.16);frame.style.opacity=f;frame.style.transform=`scale(${.94+.06*f})`;
+  const lane=cl((m-.55)/.35);[hub,lIT,lOT].forEach(e=>e.style.opacity=lane);wires.style.opacity=lane;
+  sec.classList.toggle('ot',m>.55);sec.classList.toggle('uni',m>.85);sec.classList.toggle('act',p>.8);
+  const ph=p<.3?0:p<.46?1:p<.74?2:3;lines.forEach((e,k)=>{e.classList.toggle('on',p>=k*.1);e.classList.toggle('dim',p>=(k+1)*.1)});phs.forEach((e,k)=>{e.classList.toggle('on',k===ph);e.classList.toggle('past',k<ph)});
+  const st=p<.46?0:p<.6?1:p<.74?2:p<.86?3:4;steps.forEach((e,k)=>e.classList.toggle('on',k<st))}
+let q=0;const tick=()=>{q=0;draw()};addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(tick)},{passive:true});
+addEventListener('resize',()=>{G=null;draw()});draw()})();
