@@ -105,9 +105,17 @@ def business():
 
 # ---- home page block (index.html, between BIZHOME markers)
 def biz_home():
-    C=[('Inventory','Stock across many locations, joined with SAP.','business-systems.html','<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>'),
-       ('Automated reporting','Data pulled, reports built and sent without manual work.','business-systems.html','<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 17v-4M12 17v-7M15 17v-2"/>'),
-       ('Airport tenant billing','From each tenant’s meter to the invoice, the payment and the power supply.','airport-energy-billing.html','<path d="M2 16l20-6-2-3-7 3-5-6-2 1 3 6-5 2-2-1-1 1z"/><path d="M3 21h18"/>')]
-    it=''.join(f'<a class="bsh-c reveal" href="{h}"><svg viewBox="0 0 24 24" aria-hidden="true">{ic}</svg><b>{a}</b><span>{b}</span><em>Read more →</em></a>' for a,b,h,ic in C)
-    return (f'<div class="bsh-h"><h2 class="reveal">Your business systems, on the same system as your equipment.</h2>'
-            f'<a class="bsh-a reveal" href="business-systems.html">See business systems →</a></div><div class="bsh-g">{it}</div>')
+    """One screen: a row per location, a column per system. Values are illustrative and labelled so."""
+    cols=['Energy','Cooling','Backup power','Fire and access','Stock','Service','Finance']
+    rows=[('Store 112','Pune',['!22% above usual','!AC unit 2 needs service','Battery 96%','Normal','Filter in stock','!Technician booked','Bill matched']),
+     ('Branch 0412','Mumbai',['Normal','24 °C','Battery 98%','Normal','Up to date','No open tickets','Bill matched']),
+     ('Hospital C','Chennai',['Normal','Chiller normal','Generator ready','!Door 3 left open','Up to date','1 open ticket','Bill matched']),
+     ('Tower 1460','Jaipur',['Normal','27 °C','!Battery 41%','Normal','Battery on order','!Technician booked','Fuel bill matched'])]
+    def cell(i,v):
+        w=v[0]=='!'
+        return f'<td data-l="{cols[i]}"{' class="w"' if w else ''}><span>{v.lstrip("!")}</span></td>'
+    body=''.join(f'<tr{' class="hi"' if k==0 else ''}><th scope="row">{n}<small>{c}</small></th>{"".join(cell(i,v) for i,v in enumerate(vs))}</tr>' for k,(n,c,vs) in enumerate(rows))
+    return f'''<div class="cvw"><div class="bsh-h"><div><h2>A consolidated view of all your systems.</h2><p>Energy, cooling, security, stock, service and finance for every location, on one screen.</p></div><a class="bsh-a" href="business-systems.html">See business systems →</a></div>
+  <div class="cvw-s"><div class="cvw-t"><b>All locations</b><span>Sample screen. Illustrative data.</span></div>
+  <table><thead><tr><td></td><th colspan="4" scope="colgroup">Equipment</th><th colspan="3" scope="colgroup">Business systems</th></tr><tr><th scope="col">Location</th>{"".join(f'<th scope="col">{c}</th>' for c in cols)}</tr></thead><tbody>{body}</tbody></table>
+  <p class="cvw-n"><b>Store 112 is using more power than usual.</b> The same row shows the cause and what is being done: an AC unit needs service, the filter is in stock and a technician is booked.</p></div></div>'''
