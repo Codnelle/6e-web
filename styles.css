@@ -33,7 +33,7 @@ footer .logo .wm{height:30px}
 
 /* nav */
 header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:22px var(--pad);transition:background .3s,padding .3s,backdrop-filter .3s}
-header.scrolled{background:rgba(8,20,63,.78);backdrop-filter:blur(14px);padding-block:14px;border-bottom:1px solid var(--line)}
+header.scrolled{background:rgba(8,20,63,.96);backdrop-filter:blur(14px);padding-block:14px;border-bottom:1px solid var(--line)}
 nav ul{display:flex;gap:34px;list-style:none;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase}
 nav a{position:relative;padding:4px 0;opacity:.85;white-space:nowrap}
 header .logo{white-space:nowrap}
@@ -2251,3 +2251,4 @@ i.apd-p{background:#52d56a}i.apd-n{background:#2f7bff}i.apd-o{background:#ffc35a
 .sg-sec .c-outt{fill:#b83426}
 .sg-hero+.pg-sec,.pg-hero+.pg-sec{border-top:0}
 .role-wrap .role-apply{background:#0d1d5a}
+.role-wrap{padding-top:clamp(56px,5vw,88px)}

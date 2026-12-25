@@ -9,7 +9,7 @@ Each answer lists its source. Nothing here is a price or a customer name.
 
 UNiLENZ brings every machine and system at every location you run into one live view, joined with your business data. You see what each site costs and which equipment needs attention, and our 24x7 command centre acts before a fault stops business.
 
-- Also asked as: what do you do; tell me about unilenz; overview; what is this; what does 6th energy do
+- Also asked as: what you guys do; what do you guys actually do; what does your company do; what do you do; tell me about unilenz; overview; what is this; what does 6th energy do
 - Follow-ups: How does it work?; Who is it for?; What results do customers see?
 - Source: Deck v23.0; homepage
 
@@ -25,7 +25,7 @@ Five steps. Sense: our sensors and your existing equipment. Collect: the SCALE X
 
 SCALE X is our intelligent edge gateway. It runs local decisions at the site, keeps working when the link drops, connects over Wi-Fi, cellular, LoRa and Ethernet, and speaks 140+ protocols including BACnet, Modbus, OPC UA, SNMP and MQTT.
 
-- Also asked as: scale x; edge gateway; what is the edge; scale x gateway
+- Also asked as: is it wireless; wireless; scale x; edge gateway; what is the edge; scale x gateway
 - Follow-ups: Do I need new hardware?; What is ScaleData?; Is our data secure?
 - Source: Deck v23.0
 
@@ -41,7 +41,7 @@ ScaleData is our data platform. It ingests readings from machines and business s
 
 Yes. Rules and AI compare each site with its own history and with similar sites. They flag a reading that starts to drift, predict likely failures and recommend a fix. Readings from different sensors are checked against each other, so your team gets fewer false alarms.
 
-- Also asked as: machine learning; predictive; predict failures; artificial intelligence
+- Also asked as: chatgpt; which ai model; machine learning; predictive; predict failures; artificial intelligence
 - Follow-ups: Can your cameras detect intrusions or tampering?; What does the command centre do?; Book a free demo
 - Source: Deck v23.0
 
@@ -57,7 +57,7 @@ The main ones are building management (BMS), energy management (EMS) and data ce
 
 A BMS runs one building, a DCIM runs a data centre and an EMS tracks energy. UNiLENZ covers all three across every site and works with the systems you already run, including your BMS. Read the full comparison.
 
-- Also asked as: bms vs dcim vs ems; we already have a bms; difference from dcim; why not just a bms
+- Also asked as: existing bms; work with my bms; bms vs dcim vs ems; we already have a bms; difference from dcim; why not just a bms
 - Follow-ups: Do I need new hardware?; Does it integrate with our systems?; Book a free demo
 - Source: Blog: BMS vs DCIM vs EMS
 
@@ -113,7 +113,7 @@ Enterprise IT is your business systems: ERP, finance, sales, helpdesk. Physical 
 
 UNiLENZ reads the records in your ERP, sales and finance systems, finds exceptions and coming deadlines, and starts the next step. Teams use it for stock, automated reports, the sales pipeline, supply chain and approvals. See business systems.
 
-- Also asked as: business systems; erp automation; overdue invoices; purchase orders; approvals; automated reports; inventory; sales pipeline; management reports
+- Also asked as: combine erp and machine data; business systems; erp automation; overdue invoices; purchase orders; approvals; automated reports; inventory; sales pipeline; management reports
 - Follow-ups: Does it integrate with our systems?; What does unifying enterprise IT and physical infrastructure mean?; Book a free demo
 - Source: Business systems page
 
@@ -181,6 +181,22 @@ Yes. Our power-quality meters read sags, swells and harmonics as well as use, on
 - Follow-ups: How do you cut energy costs?; UPS and battery monitoring; Book a free demo
 - Source: Deck v23.0; Products page
 
+### What is Tryxi?
+
+Tryxi is our AI engine. It is still in development, so it is not something you can use today. The rules and AI that UNiLENZ runs now are described under How it works.
+
+- Also asked as: tryxi
+- Follow-ups: Does it use AI?; How does it work?
+- Source: Brief 23 Dec: in development
+
+### Which certifications do you hold?
+
+I don’t have a list of certificates here. Tell us which ones you need and our team will answer directly: sales@6thenergy.com.
+
+- Also asked as: iso 27001; iso certified; soc 2; certification; gdpr; compliance certificate
+- Follow-ups: Is our data secure?; How do I contact you?
+- Source: Not in the decks
+
 ## Results
 
 ### What results do customers see?
@@ -247,7 +263,7 @@ Businesses that run on many locations: banks and ATMs, retail chains, telecom to
 
 For banks we cover the whole branch on one platform: energy and HVAC control, UPS and battery health, fire, intrusion and panic, and CCTV with video analytics, watched 24x7. UNiLENZ runs autonomous HVAC control in more than 3,000 bank branches. See the branch checklist.
 
-- Also asked as: bank branches; atm monitoring; branch monitoring
+- Also asked as: we run atms; atm monitoring; bank branches; atm monitoring; branch monitoring
 - Follow-ups: Is our data secure?; Book a free demo; What results do customers see?
 - Source: Deck v23.0; blog
 
@@ -303,7 +319,7 @@ We read the voltage, internal resistance and temperature of each battery, VRLA o
 
 Solar, batteries, grid and generators report into one place, so you can see output against forecast and use the cheapest source first. See how a day is planned.
 
-- Also asked as: bess; renewables; solar monitoring
+- Also asked as: solar panels; solar performance; bess; renewables; solar monitoring
 - Follow-ups: EV charger monitoring; Can it help with ESG reporting?; Book a free demo
 - Source: Deck v23.0
 
@@ -391,7 +407,7 @@ It shares the load at a site between solar, battery, grid and generator, and acc
 
 We watch temperature and humidity in branches, data centres, labs and cold rooms, and alert when a room drifts out of its limits. See temperature monitoring.
 
-- Also asked as: temperature monitoring; cold room; cold storage; cold rooms; lab temperature
+- Also asked as: vaccine fridge; fridge monitoring; air quality; freezer; temperature monitoring; cold room; cold storage; cold rooms; lab temperature
 - Follow-ups: Chiller monitoring; What products do you make?; Book a free demo
 - Source: Deck v24.0, slides 28 and 29
 
@@ -401,7 +417,7 @@ We watch temperature and humidity in branches, data centres, labs and cold rooms
 
 UNiLENZ is built by 6th Energy, with 22+ years running mission-critical operations and deployments in 18 countries. We build the hardware, the data platform and the applications ourselves.
 
-- Also asked as: about 6th energy; who are you; company; how long have you been around
+- Also asked as: who is the ceo; founders; who owns; leadership; management team; how many employees; your team; about 6th energy; who are you; company; how long have you been around
 - Follow-ups: How many sites do you run?; Where are you based?; Book a free demo
 - Source: Deck v23.0
 
@@ -433,7 +449,7 @@ Yes. In a live retail deployment, AHU scheduling cut store energy by 7.5% to 29.
 
 Write to sales@6thenergy.com, or book a free demo and pick a time.
 
-- Also asked as: email address; contact number; phone number; mobile number; contact details; email you
+- Also asked as: speak to human; speak to a human; talk to a person; real person; call me back; email address; contact number; phone number; mobile number; contact details; email you
 - Follow-ups: Book a free demo; Where are you based?; What happens on the call?
 - Source: Site
 
@@ -441,7 +457,7 @@ Write to sales@6thenergy.com, or book a free demo and pick a time.
 
 Open roles are on the careers page, and you can apply there with your CV.
 
-- Also asked as: jobs; job openings; careers; vacancies; internship; work with you; apply for a job
+- Also asked as: i sent my cv; i sent my cv what happens next; after i apply; status of my application; jobs; job openings; careers; vacancies; internship; work with you; apply for a job
 - Follow-ups: Who is behind UNiLENZ?; Where are you based?; How do I contact you?
 - Source: Careers page
 
@@ -451,7 +467,7 @@ Open roles are on the careers page, and you can apply there with your CV.
 
 It depends on how many sites you run, which applications you switch on and what equipment is already there. We size it with you on a free 30-minute call. Book a free demo.
 
-- Also asked as: pricing; price; quote; cost; budget; licence
+- Also asked as: how much; how much for; rental; opex model; subscription; contract length; cancel anytime; minimum contract; pricing; price; quote; cost; budget; licence
 - Follow-ups: Book a free demo; How long does deployment take?; What results do customers see?
 - Source: Sales
 
@@ -459,7 +475,7 @@ It depends on how many sites you run, which applications you switch on and what 
 
 Most programmes start with a pilot on a handful of your sites. Because UNiLENZ reads existing equipment, the first insights, such as after-hours energy waste, usually show up in the first week of data. We plan the rollout with you on a free demo call.
 
-- Also asked as: implementation time; rollout; how fast can we start; pilot; proof of concept; poc; free trial; how long to install
+- Also asked as: implementation time; rollout; how fast can we start; how long to install
 - Follow-ups: Book a free demo; Do I need new hardware?; How much does it cost?
 - Source: Site; blog
 
@@ -467,7 +483,7 @@ Most programmes start with a pilot on a handful of your sites. Because UNiLENZ r
 
 It is a free 30-minute online call. Tell us about the locations you run, and we will show you what UNiLENZ would connect and where to start. Book a free demo and pick a time.
 
-- Also asked as: talk to a human; speak to sales; contact you; demo; request a demo; get in touch; call me; talk to a person; talk to sales
+- Also asked as: speak to sales; contact you; demo; request a demo; get in touch; call me; talk to sales
 - Follow-ups: What happens on the call?; How much does it cost?; How do I contact you?
 - Source: Site
 
@@ -499,7 +515,7 @@ Datasheets are not on the site yet. Write to sales@6thenergy.com with the produc
 
 Our 24x7 command centre can watch your sites after they go live, fix what it can remotely and send a technician when needed. What is covered is agreed with you as part of the proposal.
 
-- Also asked as: after sales support; customer support; maintenance support; technical support
+- Also asked as: training; warranty; do you train our team; after sales support; customer support; maintenance support; technical support
 - Follow-ups: What does the command centre do?; How long does deployment take?; Book a free demo
 - Source: Command centre page
 
@@ -510,6 +526,26 @@ We don’t compare ourselves with other companies here. What we can tell you is 
 - Also asked as: competitors; alternatives; how are you different; why should we choose you; why 6th energy; better than
 - Follow-ups: Do I need new hardware?; What results do customers see?; Book a free demo
 - Source: Site
+
+## Commercial
+
+### Can we try it first?
+
+Most programmes start with a pilot on a handful of your sites, using the equipment you already have. We agree the sites and what to measure on a free 30-minute call. Book a free demo.
+
+- Also asked as: free trial; trial; pilot; proof of concept; poc; test it first
+- Follow-ups: How long does deployment take?; How much does it cost?; What happens on the call?
+- Source: Same facts as the deploy answer
+
+## General
+
+### Am I talking to a person?
+
+No, I am an automated assistant that answers common questions. For anything else, write to sales@6thenergy.com and a person will reply.
+
+- Also asked as: are you a bot; are you human; are you real; who are you; is this a bot; are you ai
+- Follow-ups: How do I contact you?; What is UNiLENZ?
+- Source: Fact about this chat
 
 ## Chat
 

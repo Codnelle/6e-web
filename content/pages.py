@@ -81,6 +81,32 @@ ROLES=[dict(slug='careers-embedded-systems-engineer',title='Embedded Systems Eng
     'Renesas RZ-series devices.'])])]
 
 APPLY_TO='kashish.sharma@6thenergy.com'
+# Address of our own mailer (mailer/worker.js) once it is deployed, e.g. 'https://<name>.workers.dev/apply'.
+# While this is empty the form still posts to FormSubmit.
+APPLY_API=''
+def own_form(plain):
+    form=(f'<form class="apf" id="apf" action="{APPLY_API}" method="POST" enctype="multipart/form-data">'
+      f'<input type="hidden" name="role" value="{esc(plain)}">'
+      '<input type="text" name="website" class="aphp" tabindex="-1" autocomplete="off" aria-hidden="true">'
+      '<label>Full name<input name="name" required maxlength="100" autocomplete="name"></label>'
+      '<label>Email<input name="email" type="email" required maxlength="200" autocomplete="email"></label>'
+      '<label>Phone<input name="phone" type="tel" required maxlength="40" autocomplete="tel"></label>'
+      '<label><span>LinkedIn or GitHub <small>optional</small></span><input name="profile" type="url" maxlength="300" placeholder="https://"></label>'
+      '<label>Notice period<select name="notice" required><option value="">Select</option><option>Immediate</option><option>Up to 30 days</option><option>31–60 days</option><option>61–90 days</option><option>More than 90 days</option></select></label>'
+      '<label><span>Why this role <small>optional</small></span><textarea name="note" rows="3" maxlength="1500"></textarea></label>'
+      '<label class="apfile"><span class="apl">CV / resume</span><input type="file" name="cv" id="apcv" accept=".pdf,.doc,.docx" required>'
+      '<span class="apdrop"><b id="apfn">Drop your CV here or click to upload</b><small>PDF or Word, up to 5 MB</small></span></label>'
+      '<label class="chk"><input type="checkbox" name="consent" value="yes" required> I agree that 6th Energy may store my details and contact me about this and future roles.</label>'
+      '<p class="aperr" id="aperr" role="alert"></p>'
+      '<button class="btn" id="apbtn">Submit application</button></form>'
+      '<div class="apdone" id="apdone" tabindex="-1" hidden><h3>Thanks, your application is in.</h3><p>Our hiring team will read it and get back to you by email.</p><a class="btn ghost" href="careers.html">See other roles</a></div>')
+    js=("<script>(()=>{const f=document.getElementById('apf');if(!f)return;const $=i=>document.getElementById(i),cv=$('apcv'),fn=$('apfn'),er=$('aperr'),b=$('apbtn'),done=$('apdone'),hint=fn.textContent;"
+      "cv.addEventListener('change',()=>{const x=cv.files[0];er.textContent='';if(x&&x.size>5*1024*1024){er.textContent='That file is over 5 MB. Please upload a smaller one.';cv.value=''}"
+      "fn.textContent=cv.files[0]?cv.files[0].name:hint});"
+      "f.addEventListener('submit',async e=>{e.preventDefault();if(b.disabled)return;er.textContent='';b.disabled=true;b.textContent='Sending…';let m='We could not reach our server. Please check your connection and try again.';"
+      "try{const r=await fetch(f.action,{method:'POST',body:new FormData(f)}),d=await r.json();if(d.ok){f.hidden=true;done.hidden=false;done.focus();return}m=d.error||m}catch(_){}"
+      "er.textContent=m;b.disabled=false;b.textContent='Submit application'})})()</script>")
+    return form,js
 def role_page(r):
     sec=''.join(f'<div class="job-s"><h4>{h}</h4><ul>'+''.join(f'<li>{x}</li>' for x in items)+'</ul></div>' for h,items in r['sections'])
     plain=html.unescape(r['title'])
@@ -92,9 +118,9 @@ def role_page(r):
       '<label>Full name<input name="Name" required autocomplete="name"></label>'
       '<label>Email<input name="email" type="email" required autocomplete="email"></label>'
       '<label>Phone<input name="Phone" type="tel" required autocomplete="tel"></label>'
-      '<label>LinkedIn or GitHub <small>optional</small><input name="Profile" type="url" placeholder="https://"></label>'
+      '<label><span>LinkedIn or GitHub <small>optional</small></span><input name="Profile" type="url" placeholder="https://"></label>'
       '<label>Notice period<select name="Notice period" required><option value="">Select</option><option>Immediate</option><option>Up to 30 days</option><option>31–60 days</option><option>61–90 days</option><option>More than 90 days</option></select></label>'
-      '<label>Why this role <small>optional</small><textarea name="Note" rows="3" maxlength="1500"></textarea></label>'
+      '<label><span>Why this role <small>optional</small></span><textarea name="Note" rows="3" maxlength="1500"></textarea></label>'
       '<label class="apfile"><span class="apl">CV / resume</span><input type="file" name="attachment" id="apcv" accept=".pdf,.doc,.docx" required>'
       '<span class="apdrop"><b id="apfn">Drop your CV here or click to upload</b><small>PDF or Word, up to 5 MB</small></span></label>'
       '<label class="chk"><input type="checkbox" required> I agree that 6th Energy may store my details and contact me about this and future roles.</label>'
@@ -110,6 +136,7 @@ def role_page(r):
       "f.addEventListener('submit',e=>{if(f._honey&&f._honey.value){e.preventDefault();return}"
       "document.getElementById('apnext').value=location.origin+location.pathname+'?sent=1#apply';"
       "const b=document.getElementById('apbtn');b.disabled=true;b.textContent='Sending…'})})()</script>")
+    if APPLY_API: form,js=own_form(plain)
     hero_=(f'<section class="sub-hero pg-hero role-hero"><a class="role-back" href="careers.html">← All open roles</a>'
       f'<h1>{r["title"]}</h1><div class="role-meta"><span>{r["team"]}</span><span>{r["exp"]}</span><span>Full-time</span>{f'<span>{r["loc"]}</span>' if r.get('loc') else ''}</div>'
       f'<p>{r["summary"]}</p><a href="#apply" class="btn">Apply now</a></section>')

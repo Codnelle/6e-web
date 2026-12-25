@@ -6,10 +6,10 @@ const KB=window.KNOWLEDGE||[],byId=id=>KB.find(e=>e.id===id);
 
 // ---- matching: rare words count for more, small typos are forgiven, unknown words lower the confidence
 const STOP=new Set('a an the is are was am do does did done i we you us our your my me it this that these those of to for in on at and or with can could will would should how what whats which who when why be have has had there any about please tell give show if ok okay so just get need want like some from by as not no dont keep keeps too using use used up them they their s t re ll ve im'.split(' '));
-const SYN={stored:'datahome',installation:'install',center:'centre',centers:'centre',centres:'centre',datacenter:'datacentre',datacenters:'datacentre',aircon:'ac',acs:'ac',conditioner:'ac',conditioners:'ac',genset:'generator',gensets:'generator',cost:'price',costs:'price',pricing:'price',cctv:'camera',electric:'electricity',colour:'color',shops:'store',shop:'store',factories:'factory',batteries:'battery',facilities:'facility',industries:'industry',companies:'company',countries:'country',vacancies:'vacancy',deliveries:'delivery'};
+const SYN={stored:'datahome',installation:'install',center:'centre',centers:'centre',centres:'centre',datacenter:'datacentre',datacenters:'datacentre',aircon:'ac',acs:'ac',conditioner:'ac',conditioners:'ac',genset:'generator',gensets:'generator',cost:'price',costs:'price',pricing:'price',cctv:'camera',electric:'electricity',colour:'color',shops:'store',supermarket:'store',supermarkets:'store',outlet:'store',outlets:'store',shop:'store',factories:'factory',batteries:'battery',facilities:'facility',industries:'industry',companies:'company',countries:'country',vacancies:'vacancy',deliveries:'delivery'};
 const stem=w=>{w=SYN[w]||w;const r=w.length>4?w.replace(/(ings?|ed|es|s)$/,''):w.length>3?w.replace(/s$/,''):w;return r.length>2?r.replace(/e$/,''):w};
 const words=t=>t.toLowerCase().replace(/[’']/g,'').replace(/\bscale x\b/g,'scalex').replace(/\bdata cent(?:re|er)s?\b/g,'datacentre').replace(/[^\p{L}\p{N} ]+/gu,' ').split(/\s+/).filter(Boolean);
-const toks=t=>[...new Set(words(t).filter(w=>!STOP.has(w)).map(stem))];
+const toks=t=>[...new Set(words(t).filter(w=>!STOP.has(w)&&!/^\d+$/.test(w)).map(stem))];
 const IDX=KB.map(e=>({e,kw:new Set(e.kw.flatMap(toks)),ph:[e.q,...e.alt].map(x=>({raw:words(x).join(' '),t:toks(x)}))}));
 const df={};IDX.forEach(d=>new Set([...d.kw,...d.ph.flatMap(p=>p.t)]).forEach(t=>df[t]=(df[t]||0)+1));
 const VOC=Object.keys(df),idf=t=>df[t]?Math.log(1+KB.length/df[t]):2.6;
@@ -22,7 +22,7 @@ function rank(q){const raw=' '+words(q).join(' ')+' ',qt=toks(q).map(fix);
     let bonus=0;d.ph.forEach(p=>{if(raw.trim()===p.raw)bonus=Math.max(bonus,50);else if(raw.includes(' '+p.raw+' ')&&p.t.length)bonus=Math.max(bonus,2+p.t.length*2);
       else if(p.t.length>1&&p.t.every(t=>qt.includes(t)))bonus=Math.max(bonus,1+p.t.length*1.5)});
     return {e:d.e,s:sc+bonus,cover:bonus>=50?1:total?hit/total:0,bonus}}).filter(r=>r.s>0).sort((a,b)=>b.s-a.s)}
-function findKB(q){const r=rank(q)[0];return r&&(r.bonus>0||r.cover>=.42)?r.e:null}
+function findKB(q){const r=rank(q)[0];return r&&(r.bonus>0||r.cover>=.36)?r.e:null}
 window.findKB=findKB;window.rankKB=rank;
 
 // ---- which page the visitor is on: [name, nudge, questions to offer (ids in knowledge.py)]
