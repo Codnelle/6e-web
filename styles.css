@@ -2013,10 +2013,6 @@ footer .f6{display:block;margin-top:6px}
 .bq{grid-template-columns:1fr}.bq-l{border-right:0;border-bottom:1px solid var(--line)}.bq-l button{grid-template-columns:1fr;gap:4px;padding:14px 18px}
 .bstp .stp-ps{min-height:240px}.bs-band{grid-template-columns:1fr}.bs-bs{grid-template-columns:1fr;gap:16px}}
 /* ---- Home: business systems block */
-.bsh{padding:clamp(60px,8vw,110px) var(--pad);border-top:1px solid var(--line)}
-.bsh-h{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
-.bsh-h h2{font-size:clamp(1.7rem,3.2vw,2.8rem);font-weight:300;line-height:1.1;margin:0;max-width:22ch}
-.bsh-a{color:var(--accent);white-space:nowrap}
 
 /* ---- Airport: sample billing dashboard */
 .apd{border:1px solid var(--line);border-radius:10px;background:linear-gradient(170deg,#0f2268,#0a1544);padding:22px 24px 26px}
@@ -2229,23 +2225,6 @@ i.apd-p{background:#52d56a}i.apd-n{background:#2f7bff}i.apd-o{background:#ffc35a
 @media(max-width:700px){.kfn li{grid-template-columns:26px 1fr auto;gap:14px;padding-block:22px}.kfn svg{width:26px;height:26px}.kfn span{font-size:1rem;line-height:1.35}.kfn b{font-size:clamp(2.4rem,12vw,3.2rem)}}
 @media(min-width:701px){.kfn{padding:clamp(50px,5vw,84px) 0 clamp(16px,1.6vw,28px)}.kfn h2{padding-bottom:clamp(26px,2.6vw,42px)}.kfn li{padding-block:clamp(16px,1.6vw,28px)}.kfn b{font-size:clamp(3rem,6.6vw,7.2rem)}}
 
-/* home: consolidated view, one row per location and one column per system */
-.cvw .bsh-h p{margin:16px 0 0;font-size:1.12rem;line-height:1.5;color:#dbe3fa;max-width:56ch}
-.cvw-s{background:#fff;color:var(--ink);border-radius:8px;overflow:hidden}
-.cvw-t{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:20px 26px;border-bottom:1px solid rgba(8,20,63,.14)}.cvw-t b{font-size:1.15rem;font-weight:500}.cvw-t span{color:#4a5680;font-size:.95rem}
-.cvw table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;font-size:1rem;line-height:1.35}
-.cvw thead th{font-weight:500;color:#33406b;padding:10px 12px 12px;vertical-align:bottom}.cvw thead tr:first-child th{color:var(--ink);padding:16px 12px 4px;font-size:1.05rem}
-.cvw th:first-child,.cvw thead td{padding-left:26px}
-.cvw tr>:nth-child(6){border-left:1px solid rgba(8,20,63,.14)}.cvw thead tr:first-child th:nth-child(3){border-left:1px solid rgba(8,20,63,.14)}
-.cvw tbody th,.cvw tbody td{padding:15px 12px;border-top:1px solid rgba(8,20,63,.1);font-weight:400;vertical-align:top;color:#33406b}.cvw tbody th{color:var(--ink);font-weight:500}.cvw small{display:block;font-size:.95rem;font-weight:400;color:#4a5680}
-.cvw .w{color:#8a4b00!important;font-weight:500!important}.cvw .w span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#e08a00;margin-right:7px;vertical-align:.08em}
-.cvw .hi>*{background:#eaf7ed}
-.cvw-n{margin:0;padding:20px 26px 22px;border-top:1px solid rgba(8,20,63,.14);font-size:1.05rem;line-height:1.5;color:#33406b}.cvw-n b{font-weight:500;color:var(--ink)}
-@media(max-width:1180px){.cvw table{font-size:.94rem}.cvw tbody th,.cvw tbody td,.cvw thead th{padding-inline:8px}.cvw th:first-child,.cvw thead td{padding-left:18px}}
-@media(max-width:900px){.cvw-t{flex-direction:column;gap:2px;padding:18px 20px}.cvw table,.cvw tbody{display:block;font-size:1rem}.cvw thead,.cvw tbody tr:not(.hi){display:none}.cvw .hi{display:block}.cvw .hi>*{display:flex;justify-content:space-between;gap:18px;padding:12px 20px!important;border-left:0!important;background:none}.cvw .hi th{background:#eaf7ed;border-top:0}.cvw .hi small{align-self:center}.cvw .hi td::before{content:attr(data-l);color:var(--ink);font-weight:400}.cvw .hi td span{text-align:right}.cvw-n{padding:18px 20px 20px}}
-.bsh:has(.cvw){padding-block:clamp(48px,4.4vw,80px)}.cvw .bsh-h{margin-bottom:clamp(22px,2.2vw,36px)}.cvw .bsh-h h2{max-width:none}.cvw .bsh-h p{margin-top:12px;max-width:none}
-@media(min-width:901px){.cvw-t{padding-block:14px}.cvw thead tr:first-child th{padding-top:12px}.cvw tbody th,.cvw tbody td{padding-block:12px}.cvw-n{padding-block:16px}}
-
 /* no fade-ins anywhere: content is there when you arrive */
 .reveal,[data-blur],.reveal h2,h2.reveal{opacity:1!important;transform:none;filter:none!important;transition:none}
 /* problem section: one static screen */
@@ -2254,3 +2233,5 @@ i.apd-p{background:#52d56a}i.apd-n{background:#2f7bff}i.apd-o{background:#ffc35a
 .pq .pq-txt h2{margin:0 0 22px;max-width:18ch;font-weight:300;font-size:clamp(1.8rem,3vw,2.9rem);line-height:1.14}
 .pq-txt p{margin:0 0 16px;font-size:1.08rem;line-height:1.6;color:#dbe3fa;max-width:46ch}.pq-txt .pq-call{margin:6px 0 0;color:#fff;font-size:1.2rem}.pq-call a{color:var(--accent);white-space:nowrap}
 @media(max-width:900px){.pq-stage{height:520px}.pq-stick{gap:32px}}
+.pq-txt .pq-biz{margin:14px 0 0}.pq-biz a{color:var(--accent)}
+#solutions+#impact{padding-top:0}

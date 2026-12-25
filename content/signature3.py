@@ -103,19 +103,3 @@ def business():
     return hero+q+u+s+b+w+cta('Bring us one report your team still builds by hand.','We will show you which systems it draws on and how UNiLENZ would build it.')+\
         nxt([('Use case','Prepaid &amp; postpaid energy at airports','airport-energy-billing.html'),('Platform','ScaleData, the data platform','scaledata.html'),('Platform','How UNiLENZ works','platform.html')])
 
-# ---- home page block (index.html, between BIZHOME markers)
-def biz_home():
-    """One screen: a row per location, a column per system. Values are illustrative and labelled so."""
-    cols=['Energy','Cooling','Backup power','Fire and access','Stock','Service','Finance']
-    rows=[('Store 112','Pune',['!22% above usual','!AC unit 2 needs service','Battery 96%','Normal','Filter in stock','!Technician booked','Bill matched']),
-     ('Branch 0412','Mumbai',['Normal','24 °C','Battery 98%','Normal','Up to date','No open tickets','Bill matched']),
-     ('Hospital C','Chennai',['Normal','Chiller normal','Generator ready','!Door 3 left open','Up to date','1 open ticket','Bill matched']),
-     ('Tower 1460','Jaipur',['Normal','27 °C','!Battery 41%','Normal','Battery on order','!Technician booked','Fuel bill matched'])]
-    def cell(i,v):
-        w=v[0]=='!'
-        return f'<td data-l="{cols[i]}"{' class="w"' if w else ''}><span>{v.lstrip("!")}</span></td>'
-    body=''.join(f'<tr{' class="hi"' if k==0 else ''}><th scope="row">{n}<small>{c}</small></th>{"".join(cell(i,v) for i,v in enumerate(vs))}</tr>' for k,(n,c,vs) in enumerate(rows))
-    return f'''<div class="cvw"><div class="bsh-h"><div><h2>A consolidated view of all your systems.</h2><p>Energy, cooling, security, stock, service and finance for every location, on one screen.</p></div><a class="bsh-a" href="business-systems.html">See business systems →</a></div>
-  <div class="cvw-s"><div class="cvw-t"><b>All locations</b><span>Sample screen. Illustrative data.</span></div>
-  <table><thead><tr><td></td><th colspan="4" scope="colgroup">Equipment</th><th colspan="3" scope="colgroup">Business systems</th></tr><tr><th scope="col">Location</th>{"".join(f'<th scope="col">{c}</th>' for c in cols)}</tr></thead><tbody>{body}</tbody></table>
-  <p class="cvw-n"><b>Store 112 is using more power than usual.</b> The same row shows the cause and what is being done: an AC unit needs service, the filter is in stock and a technician is booked.</p></div></div>'''
