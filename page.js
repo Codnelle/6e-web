@@ -14,6 +14,5 @@ document.querySelectorAll('.vph').forEach(v=>{
       v.addEventListener('mouseleave',()=>{v.classList.remove('hov');if(pv)pv.pause()})}
     const go=e=>{e&&e.preventDefault();v.classList.remove('hov');v.querySelector('.pv')?.pause();openEx(v.dataset.src,v.dataset.label)};v.addEventListener('click',go);v.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')go(e)});return}
   v.innerHTML='<div><div class="play"></div><small>Product video</small><span class="t">'+v.dataset.label+'</span></div>'});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
 const bar=document.getElementById('bar');addEventListener('scroll',()=>{bar.style.transform='scaleX('+(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+')'},{passive:true});

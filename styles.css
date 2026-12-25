@@ -1823,7 +1823,6 @@ footer .f6{display:block;margin-top:6px}
 .pq.uni .pq-w{--c:#52d56a!important}.pq.uni .pq-wt{background:#13235c}.pq.uni .pq-wt u,.pq.uni .w-al{opacity:0}
 .pq.uni .pq-wb{background:#0e1b4d;color:#c9d3f0}.pq.uni .w-big{color:#fff}.pq.uni .w-list li,.pq.uni .w-tbl i,.pq.uni .w-zones i,.pq.uni .w-gauge{background:rgba(255,255,255,.08)}.pq.uni .w-zones i.hot{background:rgba(82,213,106,.35)}
 @media(max-width:900px){
-  .pq{height:300vh}
   .pq-stick{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:stretch;padding:84px var(--pad) 24px;gap:18px}
   .pq-txt{height:auto;min-height:230px}
   .pq-ph{top:0;transform:translateY(18px)}.pq-ph.on{transform:none}
@@ -2246,3 +2245,12 @@ i.apd-p{background:#52d56a}i.apd-n{background:#2f7bff}i.apd-o{background:#ffc35a
 @media(max-width:900px){.cvw-t{flex-direction:column;gap:2px;padding:18px 20px}.cvw table,.cvw tbody{display:block;font-size:1rem}.cvw thead,.cvw tbody tr:not(.hi){display:none}.cvw .hi{display:block}.cvw .hi>*{display:flex;justify-content:space-between;gap:18px;padding:12px 20px!important;border-left:0!important;background:none}.cvw .hi th{background:#eaf7ed;border-top:0}.cvw .hi small{align-self:center}.cvw .hi td::before{content:attr(data-l);color:var(--ink);font-weight:400}.cvw .hi td span{text-align:right}.cvw-n{padding:18px 20px 20px}}
 .bsh:has(.cvw){padding-block:clamp(48px,4.4vw,80px)}.cvw .bsh-h{margin-bottom:clamp(22px,2.2vw,36px)}.cvw .bsh-h h2{max-width:none}.cvw .bsh-h p{margin-top:12px;max-width:none}
 @media(min-width:901px){.cvw-t{padding-block:14px}.cvw thead tr:first-child th{padding-top:12px}.cvw tbody th,.cvw tbody td{padding-block:12px}.cvw-n{padding-block:16px}}
+
+/* no fade-ins anywhere: content is there when you arrive */
+.reveal,[data-blur],.reveal h2,h2.reveal{opacity:1!important;transform:none;filter:none!important;transition:none}
+/* problem section: one static screen */
+.pq,.pq-stick{height:auto}.pq{margin-top:0}.pq-stick{position:relative;padding:clamp(64px,6vw,104px) var(--pad)}
+.pq-txt{height:auto;min-height:0;justify-content:flex-start}.pq-w,.pq-w *{transition:none!important;will-change:auto}
+.pq .pq-txt h2{margin:0 0 22px;max-width:18ch;font-weight:300;font-size:clamp(1.8rem,3vw,2.9rem);line-height:1.14}
+.pq-txt p{margin:0 0 16px;font-size:1.08rem;line-height:1.6;color:#dbe3fa;max-width:46ch}.pq-txt .pq-call{margin:6px 0 0;color:#fff;font-size:1.2rem}.pq-call a{color:var(--accent);white-space:nowrap}
+@media(max-width:900px){.pq-stage{height:520px}.pq-stick{gap:32px}}

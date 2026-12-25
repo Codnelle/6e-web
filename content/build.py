@@ -11,7 +11,7 @@ FOOT=src[src.index('<footer>'):src.index('</footer>')+9]
 def up(s):  # pages live one folder down
     return re.sub(r'(href|src|data-poster)="(?!https?:|#|mailto:|/)([^"]*)"',lambda m:f'{m.group(1)}="../{m.group(2)}"',s)
 def esc(s):return html.escape(s,quote=True)
-def page(path,title,desc,body,ld,noindex=False,ver='hw137'):
+def page(path,title,desc,body,ld,noindex=False,ver='hw138'):
     canon=BASE+path
     return f'''<!doctype html>
 <html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,7 +23,7 @@ def page(path,title,desc,body,ld,noindex=False,ver='hw137'):
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script></head><body>
 {up(HEADER)}{body}
 {up(FOOT)}
-<script src="../leads.js"></script><script src="../page.js?v=p2"></script>
+<script src="../leads.js"></script><script src="../page.js?v=p3"></script>
 </body></html>'''
 ORG={"@type":"Organization","name":"6th Energy","url":BASE,"logo":BASE+"brand/unilenz.svg"}
 def fmt(d):
