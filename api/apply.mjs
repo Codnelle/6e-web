@@ -35,6 +35,7 @@ export const POST = req => handle(req, async form => {
     to: 'CAREERS_TO', from: '6th Energy Careers', subject: `Job application: ${a.role}, ${a.name}`, name: a.name, email: a.email, file: a.cv,
     rows: [['Role', a.role], ['Name', a.name], ['Email', a.email], ['Phone', a.phone], ['LinkedIn or GitHub', a.profile || 'Not given'],
       ['Notice period', a.notice], ['Why this role', a.note || 'Not given'], ['CV attached', a.cv.filename]],
-    note: 'Reply to this email to write to the applicant.',
+    reply: `Your application to 6th Energy: ${a.role}`,
+    note: 'Use the link above. The Reply button would write to our own mailbox, not the applicant.',
   });
 }, 'We could not send your application just now. Please try again in a few minutes.');

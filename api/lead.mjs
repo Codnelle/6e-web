@@ -14,6 +14,7 @@ export const POST = req => handle(req, async form => {
     ['Notes', notes], ['Sent from page', line(form, 'page', 200)]].filter(([, v]) => v);
   return buildMail({
     to: 'DEMOS_TO', from: 'UNiLENZ website', subject: `${type}: ${company}`, name, email, rows,
-    note: type === 'Download' ? 'Reply to this email to write to them.' : 'The visitor was told we will email them to agree a time. Reply to this email to write to them.',
+    reply: 'Your UNiLENZ demo request',
+    note: `${type === 'Download' ? '' : 'The visitor was told we will email them to agree a time. '}Use the link above. The Reply button would write to our own mailbox, not the visitor.`,
   });
 }, 'We could not send your request just now.');

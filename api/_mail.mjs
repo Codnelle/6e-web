@@ -40,18 +40,21 @@ const head = s => /^[\x20-\x7e]{0,60}$/.test(s) && !/["=?]/.test(s) ? s : [...s]
 }, ['']).map(w => `=?UTF-8?B?${b64(w)}?=`).join('\r\n ');
 
 // to: the setting that lists who receives it. rows: [label, value] pairs. file: optional { filename, type, bytes }. note: the line under the table.
-export function buildMail({ to, from, subject, name, email, rows, note, file }) {
+// The mail goes out without a Reply-To: Turbify refuses (550) any message whose Reply-To is outside our own domain, so the
+// email carries a link that writes to the person instead.
+export function buildMail({ to, from, subject, name, email, rows, note, reply, file }) {
   const list = people(to);
-  const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n') + `\n\n${note}`;
+  const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n') + `\n\nWrite to ${name}: ${email}\n${note}`;
   const html = '<table cellpadding="8" style="border-collapse:collapse;font:15px/1.5 Arial,sans-serif;color:#08143f">'
     + rows.map(([k, v]) => `<tr><td style="border-bottom:1px solid #dde3f2;color:#4a5680;vertical-align:top">${k}</td><td style="border-bottom:1px solid #dde3f2">${esc(v).replace(/\n/g, '<br>')}</td></tr>`).join('')
-    + `</table><p style="font:14px Arial,sans-serif;color:#4a5680">${note}</p>`;
+    + `</table><p style="font:16px Arial,sans-serif;margin:22px 8px 10px"><a href="mailto:${esc(encodeURIComponent(email).replace('%40', '@'))}?subject=${encodeURIComponent(reply)}" style="color:#1d6f2c;font-weight:bold">Write to ${esc(name)}</a></p>`
+    + `<p style="font:14px Arial,sans-serif;color:#4a5680;margin:0 8px">${note}</p>`;
   const id = crypto.randomUUID(), m = `mix_${id}`, t = `alt_${id}`;
   const part = (type, body) => `Content-Type: ${type}; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\n${wrap(b64(body))}\r\n`;
   const attached = file ? [`--${m}`, `Content-Type: ${file.type}`,
     `Content-Disposition: attachment; filename="${file.filename.replace(/[^\x20-\x7e]/g, '_')}"; filename*=UTF-8''${encodeURIComponent(file.filename)}`,
     'Content-Transfer-Encoding: base64', '', wrap(b64(file.bytes))] : [];
-  const message = [`From: ${head(from)} <${env.SMTP_USER}>`, `To: ${list.map(a => `<${a}>`).join(',\r\n ')}`, `Reply-To: ${head(name.replace(/[<>(),;:@\\[\].]/g, ' '))} <${email}>`,
+  const message = [`From: ${head(from)} <${env.SMTP_USER}>`, `To: ${list.map(a => `<${a}>`).join(',\r\n ')}`,
     `Subject: ${head(subject)}`, `Date: ${new Date().toUTCString().replace('GMT', '+0000')}`,
     `Message-ID: <${id}@${env.SMTP_USER.split('@')[1]}>`, 'MIME-Version: 1.0', `Content-Type: multipart/mixed; boundary="${m}"`, '',
     `--${m}`, `Content-Type: multipart/alternative; boundary="${t}"`, '',
