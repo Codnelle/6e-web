@@ -6,7 +6,7 @@ import net from 'node:net';
 
 const env = {
   MAIL_TO: 'kashish.sharma@6thenergy.com',
-  SMTP_USER: 'careers@6thenergy.com', // the mailbox that sends; it must exist in Turbify
+  SMTP_USER: 'kashish.sharma@6thenergy.com', // the mailbox that sends; SMTP_PASS is its app password
   SMTP_HOST: 'smtp.bizmail.yahoo.com',
   SMTP_PORT: '465',
   ALLOWED_ORIGINS: 'https://codnelle.github.io', // comma separated; the site's own Vercel address is always allowed
