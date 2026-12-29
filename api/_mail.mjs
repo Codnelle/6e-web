@@ -1,11 +1,14 @@
 // Shared by apply.mjs (job applications) and lead.mjs (bookings and downloads): checks the sender, builds the email, and
 // sends it from our own company mailbox (Turbify). Nothing is stored here. The underscore keeps this file from being a page.
+// Who receives what: CAREERS_TO and DEMOS_TO, comma separated. Change them in Vercel (Settings, Environment Variables), then
+// redeploy; only the sending mailbox needs a password. Keep other people's addresses out of this repo, it is public.
 // The mailbox password is the Vercel environment variable SMTP_PASS and never goes in this repo.
 import tls from 'node:tls';
 import net from 'node:net';
 
 export const env = {
-  MAIL_TO: 'kashish.sharma@6thenergy.com',
+  CAREERS_TO: 'kashish.sharma@6thenergy.com', // job applications
+  DEMOS_TO: 'kashish.sharma@6thenergy.com', // demo requests
   SMTP_USER: 'kashish.sharma@6thenergy.com', // the mailbox that sends; SMTP_PASS is its app password
   SMTP_HOST: 'smtp.bizmail.yahoo.com',
   SMTP_PORT: '465',
@@ -16,6 +19,13 @@ export const esc = s => s.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 export const line = (f, k, max) => String(typeof f.get(k) === 'string' ? f.get(k) : '').replace(/[\x00-\x1f\x7f]+/g, ' ').trim().slice(0, max);
 
 export class Bad extends Error {}
+
+function people(key) {
+  const all = env[key].split(/[,;\s]+/).filter(Boolean), ok = all.filter(a => /^[^\s@<>",;]+@[^\s@<>",;]+\.[^\s@<>",;]{2,}$/.test(a));
+  if (ok.length < all.length) console.error(`${key}: skipped ${all.length - ok.length} address(es) that are not valid`);
+  if (!ok.length) throw new Error(`${key} has no valid address`);
+  return [...new Set(ok)];
+}
 
 const b64 = data => { // UTF-8 text or bytes to base64
   const u = typeof data === 'string' ? new TextEncoder().encode(data) : data;
@@ -29,8 +39,9 @@ const head = s => /^[\x20-\x7e]{0,60}$/.test(s) && !/["=?]/.test(s) ? s : [...s]
   if (new TextEncoder().encode(w[w.length - 1] + c).length > 42) w.push(''); w[w.length - 1] += c; return w;
 }, ['']).map(w => `=?UTF-8?B?${b64(w)}?=`).join('\r\n ');
 
-// rows: [label, value] pairs. file: optional { filename, type, bytes }. note: the line under the table.
-export function buildMail({ from, subject, name, email, rows, note, file }) {
+// to: the setting that lists who receives it. rows: [label, value] pairs. file: optional { filename, type, bytes }. note: the line under the table.
+export function buildMail({ to, from, subject, name, email, rows, note, file }) {
+  const list = people(to);
   const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n') + `\n\n${note}`;
   const html = '<table cellpadding="8" style="border-collapse:collapse;font:15px/1.5 Arial,sans-serif;color:#08143f">'
     + rows.map(([k, v]) => `<tr><td style="border-bottom:1px solid #dde3f2;color:#4a5680;vertical-align:top">${k}</td><td style="border-bottom:1px solid #dde3f2">${esc(v).replace(/\n/g, '<br>')}</td></tr>`).join('')
@@ -40,14 +51,15 @@ export function buildMail({ from, subject, name, email, rows, note, file }) {
   const attached = file ? [`--${m}`, `Content-Type: ${file.type}`,
     `Content-Disposition: attachment; filename="${file.filename.replace(/[^\x20-\x7e]/g, '_')}"; filename*=UTF-8''${encodeURIComponent(file.filename)}`,
     'Content-Transfer-Encoding: base64', '', wrap(b64(file.bytes))] : [];
-  return [`From: ${head(from)} <${env.SMTP_USER}>`, `To: <${env.MAIL_TO}>`, `Reply-To: ${head(name.replace(/[<>(),;:@\\[\].]/g, ' '))} <${email}>`,
+  const message = [`From: ${head(from)} <${env.SMTP_USER}>`, `To: ${list.map(a => `<${a}>`).join(',\r\n ')}`, `Reply-To: ${head(name.replace(/[<>(),;:@\\[\].]/g, ' '))} <${email}>`,
     `Subject: ${head(subject)}`, `Date: ${new Date().toUTCString().replace('GMT', '+0000')}`,
     `Message-ID: <${id}@${env.SMTP_USER.split('@')[1]}>`, 'MIME-Version: 1.0', `Content-Type: multipart/mixed; boundary="${m}"`, '',
     `--${m}`, `Content-Type: multipart/alternative; boundary="${t}"`, '',
     `--${t}`, part('text/plain', text) + `--${t}`, part('text/html', html) + `--${t}--`, ...attached, `--${m}--`, ''].join('\r\n');
+  return { list, message };
 }
 
-async function smtpSend(message) {
+async function smtpSend({ list, message }) {
   const at = { host: env.SMTP_HOST, port: +env.SMTP_PORT };
   const sock = env.SMTP_TLS === 'off' ? net.connect(at) : tls.connect({ ...at, servername: at.host });
   sock.setEncoding('utf8');
@@ -60,7 +72,7 @@ async function smtpSend(message) {
     if (cmd !== null) sock.write(cmd + '\r\n');
     for (;;) {
       const end = /^(\d{3})(?: .*)?\r\n/m.exec(buf);
-      if (end) { buf = buf.slice(end.index + end[0].length); if (+end[1] !== want) throw new Error(`mail server said ${end[1]} at ${label}`); return; }
+      if (end) { buf = buf.slice(end.index + end[0].length); if (+end[1] !== want) throw Object.assign(new Error(`mail server said ${end[1]} at ${label}`), { code: +end[1] }); return; }
       if (dead) throw new Error(`mail server ${dead} at ${label}`);
       await new Promise(r => { wake = r; });
     }
@@ -70,7 +82,12 @@ async function smtpSend(message) {
     await step(`EHLO ${env.SMTP_USER.split('@')[1]}`, 250, 'hello');
     await step(`AUTH PLAIN ${b64(`\0${env.SMTP_USER}\0${env.SMTP_PASS}`)}`, 235, 'sign-in');
     await step(`MAIL FROM:<${env.SMTP_USER}>`, 250, 'sender');
-    await step(`RCPT TO:<${env.MAIL_TO}>`, 250, 'recipient');
+    let refused = null, accepted = 0; // one wrong address must not stop the others
+    for (const [i, a] of list.entries()) {
+      try { await step(`RCPT TO:<${a}>`, 250, `recipient ${i + 1}`); accepted++; }
+      catch (e) { if (!e.code) throw e; refused = e; console.error(e.message); }
+    }
+    if (!accepted) throw refused;
     await step('DATA', 354, 'data');
     await step(message.replace(/^\./gm, '..') + '\r\n.', 250, 'message');
     sock.end('QUIT\r\n');

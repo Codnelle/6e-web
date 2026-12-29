@@ -32,7 +32,7 @@ async function readApplication(form) {
 export const POST = req => handle(req, async form => {
   const a = await readApplication(form);
   return buildMail({
-    from: '6th Energy Careers', subject: `Job application: ${a.role}, ${a.name}`, name: a.name, email: a.email, file: a.cv,
+    to: 'CAREERS_TO', from: '6th Energy Careers', subject: `Job application: ${a.role}, ${a.name}`, name: a.name, email: a.email, file: a.cv,
     rows: [['Role', a.role], ['Name', a.name], ['Email', a.email], ['Phone', a.phone], ['LinkedIn or GitHub', a.profile || 'Not given'],
       ['Notice period', a.notice], ['Why this role', a.note || 'Not given'], ['CV attached', a.cv.filename]],
     note: 'Reply to this email to write to the applicant.',

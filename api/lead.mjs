@@ -13,7 +13,7 @@ export const POST = req => handle(req, async form => {
     ['Locations run', line(form, 'size', 40)], ['What matters most', line(form, 'focus', 200)], ['Resource', line(form, 'resource', 150)],
     ['Notes', notes], ['Sent from page', line(form, 'page', 200)]].filter(([, v]) => v);
   return buildMail({
-    from: 'UNiLENZ website', subject: `${type}: ${company}`, name, email, rows,
+    to: 'DEMOS_TO', from: 'UNiLENZ website', subject: `${type}: ${company}`, name, email, rows,
     note: type === 'Download' ? 'Reply to this email to write to them.' : 'The visitor was told we will email them to agree a time. Reply to this email to write to them.',
   });
 }, 'We could not send your request just now.');
