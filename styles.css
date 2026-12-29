@@ -351,7 +351,6 @@ header{align-items:center}
 .agenda h3{font-size:1.15rem;font-weight:600;margin-bottom:6px}.agenda p{color:var(--t-b7c3ea,#b7c3ea);font-weight:300;font-size:.95rem}
 .bring{margin-top:36px}.bring h4{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
 .bring li{color:var(--t-c9d2ec,#c9d2ec);font-weight:300;margin:0 0 8px 18px}
-.booker{background:var(--ink-2);border:1px solid var(--line);border-radius:12px;padding:28px;align-self:start;position:sticky;top:100px}
 .note{font-size:.75rem;color:#6d7aa0;margin-top:14px}
 /* resources */
 .rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:60px var(--pad) clamp(80px,10vw,140px);background:var(--paper);color:var(--ink)}
@@ -687,7 +686,6 @@ a.link:hover{text-decoration:underline;text-underline-offset:4px}
 .db-get li{display:grid;grid-template-columns:28px 1fr;column-gap:12px}
 .db-get li::before{content:"✓";grid-row:span 2;width:24px;height:24px;border-radius:50%;background:rgba(82,213,106,.16);color:var(--accent);display:grid;place-items:center;font-size:.8rem;font-weight:700;margin-top:2px}
 .db-get b{font-weight:500;color:#fff}.db-get span{color:#aab6dd;font-weight:300;font-size:.95rem}
-.db-card{position:relative;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:clamp(22px,2.6vw,34px);backdrop-filter:blur(8px);box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
 @media(max-width:960px){.dband{grid-template-columns:1fr}}
 .hs-cal{margin-top:18px;background:#fff;border-radius:8px;overflow:hidden;min-height:640px}.hs-cal iframe{width:100%!important;min-height:640px}
 /* loader: wordmark + by-line, then flies into the navbar logo */
@@ -936,7 +934,6 @@ header .logo span{display:block!important;margin:0!important;font-size:.62rem!im
 @media(max-width:480px){.indc{min-height:120px}}
 
 /* booking card: white */
-.db-card{background:#fff;border-color:#fff;backdrop-filter:none;color:var(--ink)}
 .indg{margin:0 var(--pad)}
 .trust[hidden]{display:none!important}
 .ind::before,.ind::after{content:none}
@@ -2238,16 +2235,26 @@ i.apd-p{background:#52d56a}i.apd-n{background:#2f7bff}i.apd-o{background:#ffc35a
 /* the heading margin was pushing the section down and showing the dark page behind it */
 .impact>h2{margin-top:0}
 
-/* the demo form: plain, the same on every page */
-.booker{background:#fff;border:1px solid rgba(8,20,63,.14);border-radius:8px;padding:clamp(22px,2.6vw,34px)}
-.dform{display:grid;gap:16px;color:#08143f;text-align:left}
-.dform h3,.dform-ok h3{font-size:1.6rem;font-weight:300;margin:0 0 4px;color:#08143f}
-.dform label{display:grid;gap:6px;font-size:.95rem;letter-spacing:0;text-transform:none;color:#33406b}
-.dform label input,.dform textarea{width:100%;background:#fff;color:#08143f;border:1px solid #8a94b3;border-radius:6px;padding:11px 12px;font-size:1rem}
-.dform textarea{resize:vertical}
-.dform label input:focus,.dform textarea:focus{border-color:#2c8f3c;box-shadow:0 0 0 2px rgba(44,143,60,.25)}
-.dform .btn{justify-content:center;width:100%;margin-top:4px}
-.dform .btn[disabled]{opacity:.6;cursor:wait}
-.dform .df-n{margin:0;font-size:.85rem;color:#5a6588}
-.dform .lead-err{margin:0!important;color:#a63a00!important}
-.dform-ok{outline:0;color:#33406b}.dform-ok p{margin:0;font-size:1.05rem;font-weight:300}
+/* the demo form: fine lines on the brand blue, the same on every page */
+.dform{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,2.6vw,38px) clamp(24px,3vw,44px);color:#fff}
+.df-w{grid-column:1/-1}
+.df-f{position:relative;padding-top:20px}
+.df-f input,.df-f textarea{display:block;width:100%;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.42);border-radius:0;color:#fff;font:inherit;font-size:1.2rem;font-weight:300;line-height:1.5;padding:4px 0 12px;transition:border-color .25s,box-shadow .25s}
+.df-f textarea{resize:none;field-sizing:content;max-height:190px;overflow:auto}
+.df-f label{position:absolute;left:0;top:24px;font-size:1.2rem;font-weight:300;letter-spacing:0;text-transform:none;color:#c3cdea;pointer-events:none;transform-origin:0 0;transition:transform .22s ease,color .22s}
+.df-f :focus+label,.df-f :not(:placeholder-shown)+label{transform:translateY(-24px) scale(.74);color:#a9b6dc}
+.df-f input:hover,.df-f textarea:hover{border-color:rgba(255,255,255,.75)}
+.df-f input:focus,.df-f textarea:focus{border-color:var(--accent);box-shadow:0 1px 0 var(--accent)}
+.df-f :focus+label{color:var(--accent)}
+.df-f input:-webkit-autofill{-webkit-text-fill-color:#fff;transition:background-color 99999s}
+.df-e{display:flex;align-items:center;gap:18px 28px;flex-wrap:wrap;margin-top:6px}
+.df-e .btn{flex:none;padding:18px 34px}
+.df-e .btn[disabled]{opacity:.6;cursor:wait}
+.df-e p{margin:0;flex:1 1 220px;font-size:.95rem;font-weight:300;line-height:1.5;color:#c3cdea}
+.dform .lead-err{grid-column:1/-1;margin:0!important;font-size:1rem!important}
+.dform-ok{outline:0;color:#fff}.dform-ok h3{font-size:clamp(2rem,3vw,2.8rem);font-weight:200;margin:0 0 12px}.dform-ok p{margin:0;font-size:1.2rem;font-weight:300;color:#c3cdea}
+.db-form{align-self:center}
+.booker{background:linear-gradient(135deg,#14298a,#08143f 75%);border-radius:10px;padding:clamp(28px,3.6vw,56px);align-self:start}
+@media(max-width:600px){.dform{grid-template-columns:1fr;gap:22px}.df-e .btn{width:100%;justify-content:center}}
+@media(min-width:961px){.dband{grid-template-columns:1fr 1.08fr}}
+@supports not (field-sizing:content){.df-f textarea{height:112px}}
