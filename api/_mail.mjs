@@ -134,6 +134,8 @@ export async function handle(req, make, failed) {
   } catch (e) {
     if (e instanceof Bad) return say(400, e.message);
     console.error('send failed:', e.message); // no applicant details in the logs
-    return say(502, failed);
+    // a short code for whoever is fixing it: no-password, 535-sign-in, or the connection error
+    const why = !env.SMTP_PASS ? 'no-password' : e.message.replace(/^mail server (said )?/, '').replace(/ at /, '-').replace(/[^\w-]+/g, '-').slice(0, 60);
+    return Response.json({ ok: false, error: failed, why }, { status: 502, headers });
   }
 }
