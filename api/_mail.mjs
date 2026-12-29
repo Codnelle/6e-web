@@ -71,8 +71,8 @@ async function smtpSend({ list, message }) {
   const step = async (cmd, want, label) => {
     if (cmd !== null) sock.write(cmd + '\r\n');
     for (;;) {
-      const end = /^(\d{3})(?: .*)?\r\n/m.exec(buf);
-      if (end) { buf = buf.slice(end.index + end[0].length); if (+end[1] !== want) throw Object.assign(new Error(`mail server said ${end[1]} at ${label}`), { code: +end[1] }); return; }
+      const end = /^(\d{3})(?: (.*))?\r\n/m.exec(buf);
+      if (end) { buf = buf.slice(end.index + end[0].length); if (+end[1] !== want) throw Object.assign(new Error(`mail server said ${end[1]} at ${label}`), { code: +end[1], said: (end[2] || '').replace(/\S+@\S+/g, '(address)').slice(0, 200) }); return; }
       if (dead) throw new Error(`mail server ${dead} at ${label}`);
       await new Promise(r => { wake = r; });
     }
@@ -133,9 +133,9 @@ export async function handle(req, make, failed) {
     return say(200);
   } catch (e) {
     if (e instanceof Bad) return say(400, e.message);
-    console.error('send failed:', e.message); // no applicant details in the logs
+    console.error('send failed:', e.message, e.said || ''); // no applicant details in the logs
     // a short code for whoever is fixing it: no-password, 535-sign-in, or the connection error
     const why = !env.SMTP_PASS ? 'no-password' : e.message.replace(/^mail server (said )?/, '').replace(/ at /, '-').replace(/[^\w-]+/g, '-').slice(0, 60);
-    return Response.json({ ok: false, error: failed, why }, { status: 502, headers });
+    return Response.json({ ok: false, error: failed, why, said: e.said }, { status: 502, headers });
   }
 }
