@@ -80,10 +80,8 @@ ROLES=[dict(slug='careers-embedded-systems-engineer',title='Embedded Systems Eng
     'Containers at the edge: Docker, Balena or Podman.',
     'Renesas RZ-series devices.'])])]
 
-APPLY_TO='kashish.sharma@6thenergy.com'
-# Address of our own mailer (api/apply.mjs) once it is deployed, e.g. 'https://<project>.vercel.app/api/apply'.
-# While this is empty the form still posts to FormSubmit.
-APPLY_API=''
+# Our own mailer (api/apply.mjs) on Vercel. Who receives applications is set there: CAREERS_TO.
+APPLY_API='https://6e-web.vercel.app/api/apply'
 def own_form(plain):
     form=(f'<form class="apf" id="apf" action="{APPLY_API}" method="POST" enctype="multipart/form-data">'
       f'<input type="hidden" name="role" value="{esc(plain)}">'
@@ -110,33 +108,7 @@ def own_form(plain):
 def role_page(r):
     sec=''.join(f'<div class="job-s"><h4>{h}</h4><ul>'+''.join(f'<li>{x}</li>' for x in items)+'</ul></div>' for h,items in r['sections'])
     plain=html.unescape(r['title'])
-    form=(f'<form class="apf" id="apf" action="https://formsubmit.co/{APPLY_TO}" method="POST" enctype="multipart/form-data">'
-      f'<input type="hidden" name="_subject" value="Job application: {esc(plain)}">'
-      f'<input type="hidden" name="Role" value="{esc(plain)}">'
-      '<input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" id="apnext" value="">'
-      '<input type="text" name="_honey" class="aphp" tabindex="-1" autocomplete="off" aria-hidden="true">'
-      '<label>Full name<input name="Name" required autocomplete="name"></label>'
-      '<label>Email<input name="email" type="email" required autocomplete="email"></label>'
-      '<label>Phone<input name="Phone" type="tel" required autocomplete="tel"></label>'
-      '<label><span>LinkedIn or GitHub <small>optional</small></span><input name="Profile" type="url" placeholder="https://"></label>'
-      '<label>Notice period<select name="Notice period" required><option value="">Select</option><option>Immediate</option><option>Up to 30 days</option><option>31–60 days</option><option>61–90 days</option><option>More than 90 days</option></select></label>'
-      '<label><span>Why this role <small>optional</small></span><textarea name="Note" rows="3" maxlength="1500"></textarea></label>'
-      '<label class="apfile"><span class="apl">CV / resume</span><input type="file" name="attachment" id="apcv" accept=".pdf,.doc,.docx" required>'
-      '<span class="apdrop"><b id="apfn">Drop your CV here or click to upload</b><small>PDF or Word, up to 5 MB</small></span></label>'
-      '<label class="chk"><input type="checkbox" required> I agree that 6th Energy may store my details and contact me about this and future roles.</label>'
-      '<p class="aperr" id="aperr" role="alert"></p>'
-      '<button class="btn" id="apbtn">Submit application</button></form>'
-      '<div class="apdone" id="apdone" hidden><h3>Thanks, your application is in.</h3><p>Our hiring team will read it and get back to you by email.</p><a class="btn ghost" href="careers.html">See other roles</a></div>')
-    js=("<script>(()=>{const f=document.getElementById('apf');if(!f)return;"
-      "if(new URLSearchParams(location.search).has('sent')){f.hidden=true;document.getElementById('apdone').hidden=false}"
-      "const cv=document.getElementById('apcv'),fn=document.getElementById('apfn'),er=document.getElementById('aperr');"
-      "cv.addEventListener('change',()=>{const x=cv.files[0];er.textContent='';if(!x){fn.textContent='Drop your CV here or click to upload';return}"
-      "if(x.size>5*1024*1024){er.textContent='That file is over 5 MB. Please upload a smaller PDF.';cv.value='';fn.textContent='Drop your CV here or click to upload';return}"
-      "fn.textContent=x.name});"
-      "f.addEventListener('submit',e=>{if(f._honey&&f._honey.value){e.preventDefault();return}"
-      "document.getElementById('apnext').value=location.origin+location.pathname+'?sent=1#apply';"
-      "const b=document.getElementById('apbtn');b.disabled=true;b.textContent='Sending…'})})()</script>")
-    if APPLY_API: form,js=own_form(plain)
+    form,js=own_form(plain)
     hero_=(f'<section class="sub-hero pg-hero role-hero"><a class="role-back" href="careers.html">← All open roles</a>'
       f'<h1>{r["title"]}</h1><div class="role-meta"><span>{r["team"]}</span><span>{r["exp"]}</span><span>Full-time</span>{f'<span>{r["loc"]}</span>' if r.get('loc') else ''}</div>'
       f'<p>{r["summary"]}</p><a href="#apply" class="btn">Apply now</a></section>')
