@@ -23,7 +23,7 @@ def page(path,title,desc,body,ld,noindex=False,ver='hw145'):
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script></head><body>
 {up(HEADER)}{body}
 {up(FOOT)}
-<script src="../leads.js"></script><script src="../page.js?v=p3"></script>
+<script src="../leads.js?v=l1"></script><script src="../page.js?v=p3"></script>
 </body></html>'''
 ORG={"@type":"Organization","name":"6th Energy","url":BASE,"logo":BASE+"brand/unilenz.svg"}
 def fmt(d):

@@ -1,5 +1,5 @@
-// Sends every website lead (demo requests, discovery-call bookings, downloads) to HubSpot.
-// Set HUBSPOT.portalId and HUBSPOT.formId below; see HUBSPOT-SETUP.md for how to find them.
+// Sends every website lead (demo requests, discovery-call bookings, downloads) by email through api/lead.mjs on Vercel.
+// To use HubSpot instead, set HUBSPOT.portalId and HUBSPOT.formId below; see HUBSPOT-SETUP.md for how to find them.
 const HUBSPOT = {
   portalId: '',      // your HubSpot account ID, e.g. '12345678'
   formId: '',        // the HubSpot form's ID (a GUID), used for all leads unless overridden below
@@ -11,7 +11,8 @@ const HUBSPOT = {
   detailsField: 'message', // HubSpot property that receives the lead's other details as text. '' to skip
   tracking: false          // true loads the HubSpot tracking code (sets cookies: add a cookie notice first)
 };
-const CONTACT_EMAIL = 'hello@6thenergy.com';
+const LEADS_API = 'https://6e-web.vercel.app/api/lead'; // emails the lead to the team (see api/_mail.mjs)
+const CONTACT_EMAIL = 'sales@6thenergy.com';
 
 (() => {
   if (HUBSPOT.tracking && HUBSPOT.portalId && !document.getElementById('hs-script-loader')) {
@@ -48,12 +49,19 @@ function hubspotFields(lead) {
   return f.filter(([, v]) => v).map(([name, value]) => ({ name, value: String(value) }));
 }
 
-// Returns true when the lead reached HubSpot (or HubSpot isn't set up yet), false when sending failed.
+// Returns true when the lead was sent, false when it was not.
 window.sendLead = async lead => {
   lead.page = location.pathname; lead.at = new Date().toISOString();
   try { const all = JSON.parse(localStorage.getItem('leads') || '[]'); all.push(lead); localStorage.setItem('leads', JSON.stringify(all)); } catch (e) {}
   const formId = (HUBSPOT.forms && HUBSPOT.forms[lead.type]) || HUBSPOT.formId;
-  if (!HUBSPOT.portalId || !formId) { console.warn('HubSpot is not set up in leads.js: lead saved in this browser only.', lead); return true; }
+  if (!HUBSPOT.portalId || !formId) {
+    try {
+      const body = new FormData();
+      for (const [k, v] of Object.entries(lead)) body.append(k, Array.isArray(v) ? v.join(', ') : v);
+      const r = await fetch(LEADS_API, { method: 'POST', body });
+      return r.ok && (await r.json()).ok === true;
+    } catch (e) { console.error('Could not send the request', e); return false; }
+  }
   const hutk = (document.cookie.match(/(?:^|;\s*)hubspotutk=([^;]+)/) || [])[1];
   const context = { pageUri: location.href, pageName: document.title };
   if (hutk) context.hutk = hutk;

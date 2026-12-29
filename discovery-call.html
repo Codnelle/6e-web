@@ -37,7 +37,7 @@
       <div class="bstep">1 · Day</div><div class="days" id="days"></div>
       <div class="bstep">2 · Time</div><div class="slots" id="slots"></div>
       <div class="bstep">3 · Your details</div>
-      <form id="bform">
+      <form id="bform"><input type="text" name="website" class="aphp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="row"><label>Name<input name="name" required autocomplete="name"></label><label>Work email<input name="email" type="email" required autocomplete="email"></label></div>
         <div class="row"><label>Company<input name="company" required autocomplete="organization"></label><label>Your role<select name="role"><option>CEO / Founder</option><option>CFO / Finance</option><option>COO / Operations</option><option>CIO / IT</option><option>Admin / Facilities / ESG</option><option>Other</option></select></label></div>
         <label>Locations you run<select name="size"><option>Under 100</option><option>100 – 1,000</option><option>1,000 – 10,000</option><option>10,000+</option></select></label>
@@ -60,7 +60,7 @@
   <div class="legal"><span>© 2026 Sixth Energy Technologies Pvt Ltd. All rights reserved.</span><span>Legal · Privacy</span></div>
 </footer>
 <script src="booking.js"></script>
-<script src="leads.js"></script>
+<script src="leads.js?v=l1"></script>
 <script src="page.js?v=p3"></script>
 <script>
 (()=>{const days=document.getElementById('days'),slots=document.getElementById('slots'),btn=document.getElementById('bsubmit');let day=null,time=null;
@@ -70,16 +70,16 @@ while(n<10){d.setDate(d.getDate()+1);if(d.getDay()===0||d.getDay()===6)continue;
 T.forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t+' IST';b.dataset.t=t;b.onclick=()=>{[...slots.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');time=t;upd()};slots.appendChild(b)});
 {const q=new URLSearchParams(location.search),qd=days.querySelector('[data-d="'+q.get('d')+'"]'),qt=slots.querySelector('[data-t="'+q.get('t')+'"]');if(qd)qd.click();if(qt)qt.click();}
 document.querySelectorAll('#focus button').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
-function upd(){btn.disabled=!(day&&time);btn.textContent=day&&time?'Confirm '+fmt(day)+' at '+time+' IST':'Pick a day and time'}
+function upd(){btn.disabled=!(day&&time);btn.textContent=day&&time?'Request '+fmt(day)+' at '+time+' IST':'Pick a day and time'}
 document.getElementById('bform').addEventListener('submit',async e=>{e.preventDefault();if(!(day&&time))return;
   const f=Object.fromEntries(new FormData(e.target)),focus=[...document.querySelectorAll('#focus .on')].map(b=>b.textContent);
   const [h,mi]=time.split(':').map(Number),utc=Date.UTC(day.getFullYear(),day.getMonth(),day.getDate(),h-5,mi-30);
   const lead={type:'discovery_call',slot:fmt(day)+' '+time+' IST',focus,...f};
   if(!await window.submitLead(e.target,lead)){upd();return}
   const z=t=>new Date(t).toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
-  const ics=['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','DTSTART:'+z(utc),'DTEND:'+z(utc+30*60000),'SUMMARY:UNiLENZ discovery call','DESCRIPTION:30-minute discovery call with 6th Energy','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','STATUS:TENTATIVE','DTSTART:'+z(utc),'DTEND:'+z(utc+30*60000),'SUMMARY:UNiLENZ discovery call','DESCRIPTION:30-minute discovery call with 6th Energy','END:VEVENT','END:VCALENDAR'].join('\r\n');
   const dn=document.getElementById('done');dn.hidden=false;document.getElementById('bk').hidden=true;
-  dn.innerHTML='<div class="tick">✓</div><h2>You\'re booked, '+f.name.split(' ')[0]+'.</h2><p>'+fmt(day)+' at '+time+' IST · 30 minutes<br>We\'ll email a calendar invite and video link to '+f.email+'.</p><a class="btn" download="unilenz-discovery-call.ics" href="data:text/calendar;charset=utf-8,'+encodeURIComponent(ics.replace(/\\n/g,'\r\n'))+'">Add to calendar</a><a class="btn ghost" href="resources.html">Browse resources while you wait</a>'})})();
+  dn.innerHTML='<div class="tick">✓</div><h2>Request received, '+f.name.split(' ')[0].replace(/[<&]/g,'')+'.</h2><p>'+fmt(day)+' at '+time+' IST · 30 minutes<br>We\'ll confirm this time by email at '+f.email.replace(/[<&]/g,'')+'.</p><a class="btn" download="unilenz-discovery-call.ics" href="data:text/calendar;charset=utf-8,'+encodeURIComponent(ics.replace(/\\n/g,'\r\n'))+'">Add to calendar</a><a class="btn ghost" href="resources.html">Browse resources while you wait</a>'})})();
 
 /* HubSpot Meetings: when a link is set in booking.js, show the live calendar instead of the request form */
 (function(){const u=(window.HUBSPOT_MEETING_URL||'').trim();if(!u)return;
