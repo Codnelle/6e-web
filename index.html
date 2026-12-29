@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@200;300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=hw146">
+<link rel="stylesheet" href="styles.css?v=hw147">
 </head>
 <body>
 
@@ -224,11 +224,17 @@
     </ul>
   </div>
   <div class="db-card">
-    <h3 class="db-t">How to book</h3>
-    <ol class="db-steps"><li>Tell us about your sites.</li><li>We email you to agree a time.</li><li>Meet our engineers on a video call.</li></ol>
-    <a href="discovery-call.html" class="btn db-cta">Book my free demo →</a>
-    <p class="db-trust"><span>Free</span><span>30 minutes</span><span>Online</span></p>
-    <p class="db-proof">Trusted by 400+ customers across 18 countries.</p>
+    <form class="dform">
+      <h3>Book a free demo</h3>
+      <input type="text" name="website" class="aphp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label>Name<input name="name" required maxlength="100" autocomplete="name"></label>
+      <label>Work email<input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+      <label>Company<input name="company" required maxlength="150" autocomplete="organization"></label>
+      <label>Phone (optional)<input name="phone" type="tel" maxlength="40" autocomplete="tel"></label>
+      <label>Message (optional)<textarea name="notes" rows="3" maxlength="1500"></textarea></label>
+      <button class="btn">Book a free demo</button>
+      <p class="df-n">We'll use your details to contact you about the demo.</p>
+    </form>
   </div>
 </section>
 
@@ -255,7 +261,7 @@
 </div>
 <button data-open-playbook id="pbTrig" hidden aria-hidden="true" tabindex="-1"></button>
 <script>(function(){const q=[...document.querySelectorAll('#tstage .tq')],d=[...document.querySelectorAll('#tdots button')];if(!q.length)return;let i=0,t;const go=n=>{i=(n+q.length)%q.length;q.forEach((e,k)=>e.classList.toggle('active',k===i));d.forEach((e,k)=>e.classList.toggle('on',k===i))},run=()=>{clearInterval(t);t=setInterval(()=>go(i+1),6500)};d.forEach((b,k)=>b.onclick=()=>{go(k);run()});run()})()</script>
-<script src="leads.js?v=l2"></script>
+<script src="leads.js?v=l3"></script>
 <script>
 (()=>{const el=document.querySelector('.hv');if(!el)return;const clk=document.getElementById('hvclk'),st=document.getElementById('hvst'),hd=document.getElementById('hvhead');let t0=null,vis=false;
 new IntersectionObserver(e=>{vis=e[0].isIntersecting},{threshold:.2}).observe(el);

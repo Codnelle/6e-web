@@ -38,8 +38,7 @@ function hubspotFields(lead) {
     const d = [
       ['Request', LABELS[lead.type] || lead.type],
       ['Resource', lead.resource],
-      ['Locations run', lead.size],
-      ['What matters most', (lead.focus || []).join(', ')],
+      ['Phone', lead.phone],
       ['Notes', lead.notes],
       ['Source', lead.source]
     ].filter(([, v]) => v).map(([k, v]) => k + ': ' + v).join('\n');
@@ -56,7 +55,7 @@ window.sendLead = async lead => {
   if (!HUBSPOT.portalId || !formId) {
     try {
       const body = new FormData();
-      for (const [k, v] of Object.entries(lead)) body.append(k, Array.isArray(v) ? v.join(', ') : v);
+      for (const [k, v] of Object.entries(lead)) body.append(k, v);
       const r = await fetch(LEADS_API, { method: 'POST', body });
       return r.ok && (await r.json()).ok === true;
     } catch (e) { console.error('Could not send the request', e); return false; }
@@ -91,3 +90,15 @@ window.submitLead = async (form, lead) => {
   }
   return ok;
 };
+
+// The demo form, on every page that has one.
+document.addEventListener('submit', async e => {
+  const form = e.target;
+  if (!form.matches('.dform')) return;
+  e.preventDefault();
+  if (!await window.submitLead(form, { type: 'demo', ...Object.fromEntries(new FormData(form)) })) return;
+  const done = document.createElement('div');
+  done.className = 'dform-ok'; done.tabIndex = -1; done.setAttribute('role', 'status');
+  done.innerHTML = '<h3>Thank you.</h3><p>We have your request and will email you to agree a time.</p>';
+  form.replaceWith(done); done.focus({ preventScroll: true });
+});

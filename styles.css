@@ -352,19 +352,6 @@ header{align-items:center}
 .bring{margin-top:36px}.bring h4{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
 .bring li{color:var(--t-c9d2ec,#c9d2ec);font-weight:300;margin:0 0 8px 18px}
 .booker{background:var(--ink-2);border:1px solid var(--line);border-radius:12px;padding:28px;align-self:start;position:sticky;top:100px}
-.booker h2{font-size:1.4rem;font-weight:400;margin-bottom:4px}.booker .meta{color:var(--muted);font-size:.9rem;margin-bottom:22px}
-.bstep{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:18px 0 10px}
-.focus{display:flex;flex-wrap:wrap;gap:8px}
-.focus button{font:inherit;font-size:.88rem;background:transparent;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px 13px;cursor:pointer;transition:.2s}
-.focus button:hover{border-color:var(--accent)}
-.focus button.on{background:var(--accent);color:var(--ink);border-color:var(--accent)}
-.booker form{display:grid;gap:14px;margin-top:6px}
-.booker .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.booker .btn{justify-content:center;margin-top:6px}
-.booker .btn[disabled]{opacity:.4;cursor:not-allowed;transform:none}
-.tz{font-size:.75rem;color:var(--muted);margin-top:8px}
-.done{text-align:center;padding:20px 0}.done .tick{width:60px;height:60px;border-radius:50%;background:var(--accent);color:var(--ink);display:grid;place-items:center;margin:0 auto 18px;font-size:1.8rem}
-.done h2{margin-bottom:10px}.done p{color:#c9d2ec;font-weight:300}.done .btn{margin:22px 6px 0}
 .note{font-size:.75rem;color:#6d7aa0;margin-top:14px}
 /* resources */
 .rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:60px var(--pad) clamp(80px,10vw,140px);background:var(--paper);color:var(--ink)}
@@ -399,7 +386,7 @@ header{align-items:center}
 .lm .more{margin-top:34px}
 .dband{padding:clamp(60px,8vw,100px) var(--pad);background:linear-gradient(120deg,var(--ink-3),var(--ink) 70%);display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
 .dband h2{font-size:clamp(1.6rem,3vw,2.5rem);max-width:24ch;font-weight:300}.dband p{color:#c9d2ec;margin-top:10px;font-weight:300}
-@media(max-width:960px){.dc{grid-template-columns:1fr}.booker{position:static}.rgrid,.lm .lgrid,.tgrid{grid-template-columns:1fr}.booker .row{grid-template-columns:1fr}}
+@media(max-width:960px){.dc{grid-template-columns:1fr}.booker{position:static}.rgrid,.lm .lgrid,.tgrid{grid-template-columns:1fr}}
 header .btn{white-space:nowrap;padding:12px 18px;font-size:.78rem}
 header nav{margin:0 auto}
 @media(max-width:1280px){.login{display:none}nav ul{gap:20px}}
@@ -701,10 +688,6 @@ a.link:hover{text-decoration:underline;text-underline-offset:4px}
 .db-get li::before{content:"✓";grid-row:span 2;width:24px;height:24px;border-radius:50%;background:rgba(82,213,106,.16);color:var(--accent);display:grid;place-items:center;font-size:.8rem;font-weight:700;margin-top:2px}
 .db-get b{font-weight:500;color:#fff}.db-get span{color:#aab6dd;font-weight:300;font-size:.95rem}
 .db-card{position:relative;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:clamp(22px,2.6vw,34px);backdrop-filter:blur(8px);box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
-.db-cta{display:block;width:100%;text-align:center;padding-block:18px;font-size:.95rem}
-.db-trust{display:flex;justify-content:center;gap:18px;margin-top:14px;font-size:.82rem;color:#aab6dd}
-.db-trust span::before{content:"✓ ";color:var(--accent)}
-.db-proof{text-align:center;font-size:.82rem;color:#7f8bb6;margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:14px}
 @media(max-width:960px){.dband{grid-template-columns:1fr}}
 .hs-cal{margin-top:18px;background:#fff;border-radius:8px;overflow:hidden;min-height:640px}.hs-cal iframe{width:100%!important;min-height:640px}
 /* loader: wordmark + by-line, then flies into the navbar logo */
@@ -954,8 +937,6 @@ header .logo span{display:block!important;margin:0!important;font-size:.62rem!im
 
 /* booking card: white */
 .db-card{background:#fff;border-color:#fff;backdrop-filter:none;color:var(--ink)}
-.db-card .db-trust{color:#4a5684}.db-card .db-trust span::before{color:#2c8f3c}
-.db-card .db-proof{color:#7b86a8;border-top-color:rgba(8,20,63,.1)}
 .indg{margin:0 var(--pad)}
 .trust[hidden]{display:none!important}
 .ind::before,.ind::after{content:none}
@@ -2225,7 +2206,7 @@ i.apd-p{background:#52d56a}i.apd-n{background:#2f7bff}i.apd-o{background:#ffc35a
 :is(.sg-sec,.pg-sec,.role-wrap,.dc){--text:#08143f;--muted:#4a5680;--line:rgba(8,20,63,.16);--accent:#1a6e2f;background:#fff;color:var(--text);--b-0a1544:#eaeffa;--b-0a1650:#eaeffa;--b-0b1747:#eaeffa;--b-0c1b57:#eaeffa;--b-0d1d5a:#eaeffa;--b-0f2268:#eaeffa;--b-122a80:#eaeffa;--b-132a7d:#eaeffa;--b-14298a:#eaeffa;--b-142b83:#eaeffa;--b-f3f6ff:#08143f;--b-fff:#08143f;--bk-10-22-80:234 239 250;--bk-13-29-90:234 239 250;--bk-20-41-138:234 239 250;--bk-255-255-255:8 20 63;--bk-5-13-46:234 239 250;--bk-6-14-48:234 239 250;--bk-8-20-63:234 239 250;--t-2c8f3c:#1f7a35;--t-2f7bff:#3f5fb5;--t-52d56a:#1f7a35;--t-7f97dc:#3f5fb5;--t-8e9bc8:#3f5fb5;--t-9fb1e6:#3f5fb5;--t-a9bdf5:#3f5fb5;--t-a9caff:#33406b;--t-c8d6ff:#33406b;--t-c9d2ec:#33406b;--t-c9d3f0:#33406b;--t-d6defa:#33406b;--t-dfe7ff:#33406b;--t-e2e8fb:#33406b;--t-e3e9ff:#33406b;--t-e6ebfa:#33406b;--t-eaf0ff:#33406b;--t-ff8a5a:#b83426;--t-ff8a7a:#b83426;--t-ff9d85:#b83426;--t-ffb3a8:#b83426;--t-ffc35a:#925400;--t-ffd587:#925400;--t-fff:#08143f;--tk-0-0-0:70 88 140;--tk-160-185-255:63 95 181;--tk-169-189-245:63 95 181;--tk-200-210-240:51 64 107;--tk-200-214-255:51 64 107;--tk-255-138-122:184 52 38;--tk-255-138-90:184 52 38;--tk-255-195-90:146 84 0;--tk-255-255-255:8 20 63;--tk-255-90-70:184 52 38;--tk-47-123-255:63 95 181;--tk-82-213-106:31 122 53;--t-b7c3ea:#33406b}
 .sg-sec:nth-of-type(odd){background:#f4f6fb}
 /* parts that stay dark inside a white section */
-:is(.sg-sec,.pg-sec,.role-wrap,.dc) :is(.sx-core,.sg-steps i,.bcv,.pd-mdc,.ba .cam,.mdx-draw,.mdx-door svg,.apd-d svg,.booker,.role-apply){--text:#e8ecf8;--muted:#9aa6c7;--line:rgba(255,255,255,.14);--accent:#52d56a;color:var(--text);--b-0a1544:initial;--b-0a1650:initial;--b-0b1747:initial;--b-0c1b57:initial;--b-0d1d5a:initial;--b-0f2268:initial;--b-122a80:initial;--b-132a7d:initial;--b-14298a:initial;--b-142b83:initial;--b-f3f6ff:initial;--b-fff:initial;--bk-10-22-80:initial;--bk-13-29-90:initial;--bk-20-41-138:initial;--bk-255-255-255:initial;--bk-5-13-46:initial;--bk-6-14-48:initial;--bk-8-20-63:initial;--t-2c8f3c:initial;--t-2f7bff:initial;--t-52d56a:initial;--t-7f97dc:initial;--t-8e9bc8:initial;--t-9fb1e6:initial;--t-a9bdf5:initial;--t-a9caff:initial;--t-c8d6ff:initial;--t-c9d2ec:initial;--t-c9d3f0:initial;--t-d6defa:initial;--t-dfe7ff:initial;--t-e2e8fb:initial;--t-e3e9ff:initial;--t-e6ebfa:initial;--t-eaf0ff:initial;--t-ff8a5a:initial;--t-ff8a7a:initial;--t-ff9d85:initial;--t-ffb3a8:initial;--t-ffc35a:initial;--t-ffd587:initial;--t-fff:initial;--tk-0-0-0:initial;--tk-160-185-255:initial;--tk-169-189-245:initial;--tk-200-210-240:initial;--tk-200-214-255:initial;--tk-255-138-122:initial;--tk-255-138-90:initial;--tk-255-195-90:initial;--tk-255-255-255:initial;--tk-255-90-70:initial;--tk-47-123-255:initial;--tk-82-213-106:initial;--t-b7c3ea:initial}
+:is(.sg-sec,.pg-sec,.role-wrap,.dc) :is(.sx-core,.sg-steps i,.bcv,.pd-mdc,.ba .cam,.mdx-draw,.mdx-door svg,.apd-d svg,.role-apply){--text:#e8ecf8;--muted:#9aa6c7;--line:rgba(255,255,255,.14);--accent:#52d56a;color:var(--text);--b-0a1544:initial;--b-0a1650:initial;--b-0b1747:initial;--b-0c1b57:initial;--b-0d1d5a:initial;--b-0f2268:initial;--b-122a80:initial;--b-132a7d:initial;--b-14298a:initial;--b-142b83:initial;--b-f3f6ff:initial;--b-fff:initial;--bk-10-22-80:initial;--bk-13-29-90:initial;--bk-20-41-138:initial;--bk-255-255-255:initial;--bk-5-13-46:initial;--bk-6-14-48:initial;--bk-8-20-63:initial;--t-2c8f3c:initial;--t-2f7bff:initial;--t-52d56a:initial;--t-7f97dc:initial;--t-8e9bc8:initial;--t-9fb1e6:initial;--t-a9bdf5:initial;--t-a9caff:initial;--t-c8d6ff:initial;--t-c9d2ec:initial;--t-c9d3f0:initial;--t-d6defa:initial;--t-dfe7ff:initial;--t-e2e8fb:initial;--t-e3e9ff:initial;--t-e6ebfa:initial;--t-eaf0ff:initial;--t-ff8a5a:initial;--t-ff8a7a:initial;--t-ff9d85:initial;--t-ffb3a8:initial;--t-ffc35a:initial;--t-ffd587:initial;--t-fff:initial;--tk-0-0-0:initial;--tk-160-185-255:initial;--tk-169-189-245:initial;--tk-200-210-240:initial;--tk-200-214-255:initial;--tk-255-138-122:initial;--tk-255-138-90:initial;--tk-255-195-90:initial;--tk-255-255-255:initial;--tk-255-90-70:initial;--tk-47-123-255:initial;--tk-82-213-106:initial;--t-b7c3ea:initial}
 :is(.sg-sec,.pg-sec,.role-wrap,.dc) .btn{--accent:#52d56a}
 .sg-sec :is(.bk-tog,.sl-tog,.tb-b,.pd-sw) button.on{color:#fff}
 .sg-sec .chips2 span{color:#33406b}
@@ -2257,9 +2238,16 @@ i.apd-p{background:#52d56a}i.apd-n{background:#2f7bff}i.apd-o{background:#ffc35a
 /* the heading margin was pushing the section down and showing the dark page behind it */
 .impact>h2{margin-top:0}
 
-/* booking card: how it works, no fixed times */
-.db-t{font-size:1.5rem;font-weight:300;margin:0 0 18px}
-.db-steps{list-style:none;counter-reset:s;margin:0 0 26px;padding:0}
-.db-steps li{counter-increment:s;display:flex;gap:16px;padding:14px 0;border-top:1px solid rgba(8,20,63,.12);font-weight:300;font-size:1.05rem;color:#33406b}
-.db-steps li::before{content:counter(s);color:#2c8f3c;font-weight:500}
-.booker textarea::placeholder{color:#9aa6c7;opacity:1}
+/* the demo form: plain, the same on every page */
+.booker{background:#fff;border:1px solid rgba(8,20,63,.14);border-radius:8px;padding:clamp(22px,2.6vw,34px)}
+.dform{display:grid;gap:16px;color:#08143f;text-align:left}
+.dform h3,.dform-ok h3{font-size:1.6rem;font-weight:300;margin:0 0 4px;color:#08143f}
+.dform label{display:grid;gap:6px;font-size:.95rem;letter-spacing:0;text-transform:none;color:#33406b}
+.dform label input,.dform textarea{width:100%;background:#fff;color:#08143f;border:1px solid #8a94b3;border-radius:6px;padding:11px 12px;font-size:1rem}
+.dform textarea{resize:vertical}
+.dform label input:focus,.dform textarea:focus{border-color:#2c8f3c;box-shadow:0 0 0 2px rgba(44,143,60,.25)}
+.dform .btn{justify-content:center;width:100%;margin-top:4px}
+.dform .btn[disabled]{opacity:.6;cursor:wait}
+.dform .df-n{margin:0;font-size:.85rem;color:#5a6588}
+.dform .lead-err{margin:0!important;color:#a63a00!important}
+.dform-ok{outline:0;color:#33406b}.dform-ok p{margin:0;font-size:1.05rem;font-weight:300}
