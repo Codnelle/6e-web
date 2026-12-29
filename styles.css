@@ -354,11 +354,10 @@ header{align-items:center}
 .booker{background:var(--ink-2);border:1px solid var(--line);border-radius:12px;padding:28px;align-self:start;position:sticky;top:100px}
 .booker h2{font-size:1.4rem;font-weight:400;margin-bottom:4px}.booker .meta{color:var(--muted);font-size:.9rem;margin-bottom:22px}
 .bstep{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:18px 0 10px}
-.days,.slots,.focus{display:flex;flex-wrap:wrap;gap:8px}
-.days button,.slots button,.focus button{font:inherit;font-size:.88rem;background:transparent;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px 13px;cursor:pointer;transition:.2s}
-.days button small{display:block;font-size:.68rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
-.days button:hover,.slots button:hover,.focus button:hover{border-color:var(--accent)}
-.days button.on,.slots button.on,.focus button.on{background:var(--accent);color:var(--ink);border-color:var(--accent)}.days button.on small{color:var(--ink)}
+.focus{display:flex;flex-wrap:wrap;gap:8px}
+.focus button{font:inherit;font-size:.88rem;background:transparent;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px 13px;cursor:pointer;transition:.2s}
+.focus button:hover{border-color:var(--accent)}
+.focus button.on{background:var(--accent);color:var(--ink);border-color:var(--accent)}
 .booker form{display:grid;gap:14px;margin-top:6px}
 .booker .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .booker .btn{justify-content:center;margin-top:6px}
@@ -702,14 +701,6 @@ a.link:hover{text-decoration:underline;text-underline-offset:4px}
 .db-get li::before{content:"✓";grid-row:span 2;width:24px;height:24px;border-radius:50%;background:rgba(82,213,106,.16);color:var(--accent);display:grid;place-items:center;font-size:.8rem;font-weight:700;margin-top:2px}
 .db-get b{font-weight:500;color:#fff}.db-get span{color:#aab6dd;font-weight:300;font-size:.95rem}
 .db-card{position:relative;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:clamp(22px,2.6vw,34px);backdrop-filter:blur(8px);box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
-.db-head{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#c9d2ec;display:flex;align-items:center;gap:10px;margin-bottom:16px}
-.db-head .db-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(82,213,106,.6);animation:dbpulse 1.8s infinite}
-@keyframes dbpulse{70%{box-shadow:0 0 0 8px rgba(82,213,106,0)}100%{box-shadow:0 0 0 0 rgba(82,213,106,0)}}
-.db-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
-.db-slots a{display:flex;flex-direction:column;gap:2px;padding:14px 12px;border:1px solid rgba(255,255,255,.18);border-radius:6px;color:#fff;text-decoration:none;transition:border-color .25s,background .25s,transform .25s}
-.db-slots a small{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#8e9bc8}
-.db-slots a b{font-weight:500;font-size:1.05rem}.db-slots a span{font-size:.82rem;color:var(--accent)}
-.db-slots a:hover{border-color:var(--accent);background:rgba(82,213,106,.1);transform:translateY(-2px)}
 .db-cta{display:block;width:100%;text-align:center;padding-block:18px;font-size:.95rem}
 .db-trust{display:flex;justify-content:center;gap:18px;margin-top:14px;font-size:.82rem;color:#aab6dd}
 .db-trust span::before{content:"✓ ";color:var(--accent)}
@@ -963,10 +954,6 @@ header .logo span{display:block!important;margin:0!important;font-size:.62rem!im
 
 /* booking card: white */
 .db-card{background:#fff;border-color:#fff;backdrop-filter:none;color:var(--ink)}
-.db-card .db-head{color:#4a5684}
-.db-card .db-slots a{border-color:rgba(8,20,63,.14);color:var(--ink)}
-.db-card .db-slots a small{color:#7b86a8}.db-card .db-slots a span{color:#2c8f3c}
-.db-card .db-slots a:hover{border-color:#2c8f3c;background:rgba(82,213,106,.1)}
 .db-card .db-trust{color:#4a5684}.db-card .db-trust span::before{color:#2c8f3c}
 .db-card .db-proof{color:#7b86a8;border-top-color:rgba(8,20,63,.1)}
 .indg{margin:0 var(--pad)}
@@ -2269,3 +2256,10 @@ i.apd-p{background:#52d56a}i.apd-n{background:#2f7bff}i.apd-o{background:#ffc35a
 
 /* the heading margin was pushing the section down and showing the dark page behind it */
 .impact>h2{margin-top:0}
+
+/* booking card: how it works, no fixed times */
+.db-t{font-size:1.5rem;font-weight:300;margin:0 0 18px}
+.db-steps{list-style:none;counter-reset:s;margin:0 0 26px;padding:0}
+.db-steps li{counter-increment:s;display:flex;gap:16px;padding:14px 0;border-top:1px solid rgba(8,20,63,.12);font-weight:300;font-size:1.05rem;color:#33406b}
+.db-steps li::before{content:counter(s);color:#2c8f3c;font-weight:500}
+.booker textarea::placeholder{color:#9aa6c7;opacity:1}

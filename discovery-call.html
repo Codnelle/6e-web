@@ -3,7 +3,7 @@
 <title>Book a free demo | UNiLENZ by 6th Energy</title><meta name="description" content="Thirty minutes with the UNiLENZ team: map the locations you run and see what UNiLENZ would find.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@200;300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=hw145"></head><body>
+<link rel="stylesheet" href="styles.css?v=hw146"></head><body>
 <div id="bar"></div>
 <header id="top">
   <a href="index.html" class="logo"><img class="wm" src="brand/unilenz-white.svg" alt="UNiLENZ" width="132" height="25"> <span style="font-weight:300;font-size:.75rem;letter-spacing:.14em;color:var(--muted);margin-left:4px">by <img class="by6" src="brand/6th-energy-white.png" alt="6th Energy" width="443" height="207"></span></a>
@@ -33,19 +33,16 @@
   </div>
   <div class="booker" id="booker">
     <div id="bk">
-      <h2>Choose a time</h2><div class="meta">30 minutes · video call · times in India Standard Time</div>
-      <div class="bstep">1 · Day</div><div class="days" id="days"></div>
-      <div class="bstep">2 · Time</div><div class="slots" id="slots"></div>
-      <div class="bstep">3 · Your details</div>
+      <h2>Request your free demo</h2><div class="meta">A free 30-minute video call. Send us your details and we'll email you to agree a time.</div>
       <form id="bform"><input type="text" name="website" class="aphp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="row"><label>Name<input name="name" required autocomplete="name"></label><label>Work email<input name="email" type="email" required autocomplete="email"></label></div>
         <div class="row"><label>Company<input name="company" required autocomplete="organization"></label><label>Your role<select name="role"><option>CEO / Founder</option><option>CFO / Finance</option><option>COO / Operations</option><option>CIO / IT</option><option>Admin / Facilities / ESG</option><option>Other</option></select></label></div>
         <label>Locations you run<select name="size"><option>Under 100</option><option>100 – 1,000</option><option>1,000 – 10,000</option><option>10,000+</option></select></label>
         <div><div class="bstep" style="margin-top:0">What matters most</div><div class="focus" id="focus"><button type="button">Operating cost</button><button type="button">Downtime</button><button type="button">Energy &amp; ESG</button><button type="button">Integration</button><button type="button">Safety &amp; security</button></div></div>
-        <label>Anything we should know? <textarea name="notes" rows="2"></textarea></label>
-        <button class="btn" id="bsubmit" disabled>Pick a day and time</button>
+        <label>Anything we should know? <textarea name="notes" rows="2" placeholder="For example, days and times that suit you"></textarea></label>
+        <button class="btn" id="bsubmit">Request my free demo</button>
       </form>
-      <p class="tz">By booking you agree we may contact you about this call.<!-- Placeholder availability: connect your calendar before launch. --></p>
+      <p class="tz">By sending this you agree we may contact you about this call.</p>
     </div>
     <div class="done" id="done" hidden></div>
   </div>
@@ -60,26 +57,17 @@
   <div class="legal"><span>© 2026 Sixth Energy Technologies Pvt Ltd. All rights reserved.</span><span>Legal · Privacy</span></div>
 </footer>
 <script src="booking.js"></script>
-<script src="leads.js?v=l1"></script>
+<script src="leads.js?v=l2"></script>
 <script src="page.js?v=p3"></script>
 <script>
-(()=>{const days=document.getElementById('days'),slots=document.getElementById('slots'),btn=document.getElementById('bsubmit');let day=null,time=null;
-const T=['10:00','11:30','14:00','15:30','17:00'],fmt=d=>d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
-let d=new Date();d.setHours(0,0,0,0);let n=0;
-while(n<10){d.setDate(d.getDate()+1);if(d.getDay()===0||d.getDay()===6)continue;n++;const c=new Date(d),b=document.createElement('button');b.type='button';b.innerHTML='<small>'+c.toLocaleDateString('en-IN',{weekday:'short'})+'</small>'+c.getDate()+' '+c.toLocaleDateString('en-IN',{month:'short'});b.dataset.d=c.getFullYear()+'-'+String(c.getMonth()+1).padStart(2,'0')+'-'+String(c.getDate()).padStart(2,'0');b.onclick=()=>{[...days.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');day=c;upd()};days.appendChild(b)}
-T.forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t+' IST';b.dataset.t=t;b.onclick=()=>{[...slots.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');time=t;upd()};slots.appendChild(b)});
-{const q=new URLSearchParams(location.search),qd=days.querySelector('[data-d="'+q.get('d')+'"]'),qt=slots.querySelector('[data-t="'+q.get('t')+'"]');if(qd)qd.click();if(qt)qt.click();}
-document.querySelectorAll('#focus button').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
-function upd(){btn.disabled=!(day&&time);btn.textContent=day&&time?'Request '+fmt(day)+' at '+time+' IST':'Pick a day and time'}
-document.getElementById('bform').addEventListener('submit',async e=>{e.preventDefault();if(!(day&&time))return;
+(()=>{
+document.querySelectorAll('#focus button').forEach(b=>{b.setAttribute('aria-pressed','false');b.onclick=()=>b.setAttribute('aria-pressed',b.classList.toggle('on'))});
+document.getElementById('bform').addEventListener('submit',async e=>{e.preventDefault();
   const f=Object.fromEntries(new FormData(e.target)),focus=[...document.querySelectorAll('#focus .on')].map(b=>b.textContent);
-  const [h,mi]=time.split(':').map(Number),utc=Date.UTC(day.getFullYear(),day.getMonth(),day.getDate(),h-5,mi-30);
-  const lead={type:'discovery_call',slot:fmt(day)+' '+time+' IST',focus,...f};
-  if(!await window.submitLead(e.target,lead)){upd();return}
-  const z=t=>new Date(t).toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
-  const ics=['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','STATUS:TENTATIVE','DTSTART:'+z(utc),'DTEND:'+z(utc+30*60000),'SUMMARY:UNiLENZ discovery call','DESCRIPTION:30-minute discovery call with 6th Energy','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  if(!await window.submitLead(e.target,{type:'discovery_call',focus,...f}))return;
   const dn=document.getElementById('done');dn.hidden=false;document.getElementById('bk').hidden=true;
-  dn.innerHTML='<div class="tick">✓</div><h2>Request received, '+f.name.split(' ')[0].replace(/[<&]/g,'')+'.</h2><p>'+fmt(day)+' at '+time+' IST · 30 minutes<br>We\'ll confirm this time by email at '+f.email.replace(/[<&]/g,'')+'.</p><a class="btn" download="unilenz-discovery-call.ics" href="data:text/calendar;charset=utf-8,'+encodeURIComponent(ics.replace(/\\n/g,'\r\n'))+'">Add to calendar</a><a class="btn ghost" href="resources.html">Browse resources while you wait</a>'})})();
+  dn.innerHTML='<div class="tick">✓</div><h2>Request received.</h2><p></p><a class="btn ghost" href="resources.html">Browse resources while you wait</a>';
+  dn.querySelector('p').textContent='We\'ll email you at '+f.email+' to agree a time.'})})();
 
 /* HubSpot Meetings: when a link is set in booking.js, show the live calendar instead of the request form */
 (function(){const u=(window.HUBSPOT_MEETING_URL||'').trim();if(!u)return;

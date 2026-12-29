@@ -38,7 +38,6 @@ function hubspotFields(lead) {
     const d = [
       ['Request', LABELS[lead.type] || lead.type],
       ['Resource', lead.resource],
-      ['Requested slot', lead.slot],
       ['Locations run', lead.size],
       ['What matters most', (lead.focus || []).join(', ')],
       ['Notes', lead.notes],

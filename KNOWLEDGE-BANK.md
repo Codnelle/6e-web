@@ -447,7 +447,7 @@ Yes. In a live retail deployment, AHU scheduling cut store energy by 7.5% to 29.
 
 ### How do I contact you?
 
-Write to sales@6thenergy.com, or book a free demo and pick a time.
+Write to sales@6thenergy.com, or book a free demo.
 
 - Also asked as: speak to human; speak to a human; talk to a person; real person; call me back; email address; contact number; phone number; mobile number; contact details; email you
 - Follow-ups: Book a free demo; Where are you based?; What happens on the call?
@@ -481,7 +481,7 @@ Most programmes start with a pilot on a handful of your sites. Because UNiLENZ r
 
 ### Book a free demo
 
-It is a free 30-minute online call. Tell us about the locations you run, and we will show you what UNiLENZ would connect and where to start. Book a free demo and pick a time.
+It is a free 30-minute online call. Tell us about the locations you run, and we will show you what UNiLENZ would connect and where to start. Book a free demo, and we will email you to agree a time.
 
 - Also asked as: speak to sales; contact you; demo; request a demo; get in touch; call me; talk to sales
 - Follow-ups: What happens on the call?; How much does it cost?; How do I contact you?
